@@ -4,218 +4,217 @@
 (function () {
     class MenuPanelsMixin {
     showCharacterSelect() {
-        const cx = this.scale.width / 2;
-        const cy = this.scale.height / 2;
-        const W  = this.scale.width;
-        const H  = this.scale.height;
-        const isCompact = this.game.canvas.getBoundingClientRect().width <= 600;
-        const panelElements = [];
-        const closeAll = () => {
-            panelElements.forEach(el => { if (el && el.destroy) el.destroy(); });
-            this.hideDOMForPanel();
+        document.getElementById('party-formation-overlay')?.remove();
+        const menuDom = document.getElementById('menu-dom-overlay');
+        if (menuDom) menuDom.style.display = 'none';
+        if (this.input) this.input.enabled = false;
+        window.ThreeVFX?.setAmbient(this, 'formation');
+
+        const overlay = document.createElement('div');
+        overlay.id = 'party-formation-overlay';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', '角色編成');
+        ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click'].forEach(evt => {
+            overlay.addEventListener(evt, (e) => e.stopPropagation());
+        });
+        document.body.appendChild(overlay);
+
+        const closeModal = () => {
+            overlay.remove();
+            if (menuDom) menuDom.style.display = '';
+            if (this.input) this.input.enabled = true;
+            window.ThreeVFX?.setAmbient(this, 'menu');
         };
-        this.showDOMForPanel(closeAll);
-
-        // 全螢幕遮罩（不透明，沿用學院典藏的深綠色系）
-        const overlay = this.add.rectangle(cx, cy, W, H, 0x030b09, 1)
-            .setInteractive().setDepth(200);
-        panelElements.push(overlay);
-
-        panelElements.push(this.add.text(cx, H * 0.028, 'PARTY  FORMATION', {
-            fontSize: TYPE_SCALE.caption, fontFamily: LATIN_DISPLAY_FONT, color: UI_THEME.muted,
-            letterSpacing: 7
-        }).setOrigin(0.5).setDepth(202));
-        panelElements.push(this.add.text(cx, H * 0.064, '角色編成', {
-            fontSize: '72px', fontFamily: DISPLAY_FONT, color: UI_THEME.goldBright,
-            fontStyle: 'bold', stroke: '#000', strokeThickness: 3
-        }).setOrigin(0.5).setDepth(202));
-
-        const partyLimit = this.charManager.getPartyLimit();
-        const partyCount = this.charManager.getActiveParty().length;
-        panelElements.push(this.add.text(cx, H * 0.094,
-            `上陣 ${partyCount} / ${partyLimit}　·　隊長決定主動技能`, {
-            fontSize: '34px', fontFamily: FONT, color: '#b8cbc2',
-            backgroundColor: '#0b1c17', padding: { x: 22, y: 10 }
-        }).setOrigin(0.5).setDepth(202));
-
-        // 像成熟消除 RPG 一樣，直接顯示目前能有效利用哪些寶石顏色。
-        const coverage = new Set(this.charManager.getActiveParty().map(char => char.element));
-        const coverageOrder = ['wood', 'fire', 'water', 'light', 'dark'];
-        const coverageStartX = cx - 260;
-        coverageOrder.forEach((element, index) => {
-            const active = coverage.has(element);
-            const colors = ELEMENT_COLORS[element] || ELEMENT_COLORS['null'];
-            panelElements.push(this.add.text(coverageStartX + index * 130, H * 0.116, ELEMENT_LABELS[element], {
-                fontSize: '34px', fontFamily: FONT, fontStyle: 'bold',
-                color: active ? colors.light : '#52615b',
-                backgroundColor: active ? '#17372e' : '#0a1512', padding: { x: 18, y: 8 }
-            }).setOrigin(0.5).setDepth(202));
+        this.events.once('shutdown', () => {
+            overlay.remove();
+            if (this.input) this.input.enabled = true;
         });
 
-        const reopenWithPreset = preferredIds => {
-            this.charManager.applyPartyPreset(preferredIds);
-            panelElements.forEach(el => { if (el?.destroy) el.destroy(); });
-            this.hideDOMForPanel();
-            this.showCharacterSelect();
+        const showToast = (msg) => {
+            document.querySelectorAll('.pf-toast').forEach(el => el.remove());
+            const toast = document.createElement('div');
+            toast.className = 'pf-toast';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2200);
         };
-        const makePreset = (x, label, ids) => {
-            const button = this.add.text(x, H * 0.139, label, {
-                fontSize: '32px', fontFamily: FONT, fontStyle: 'bold', color: '#dbe7e1',
-                backgroundColor: '#18352c', padding: { x: 28, y: 10 }
-            }).setOrigin(0.5).setDepth(203).setInteractive({ useHandCursor: true });
-            button.on('pointerdown', () => reopenWithPreset(ids));
-            panelElements.push(button);
-        };
-        makePreset(cx - 160, '均衡編成', ['marina', 'flora', 'volt', 'ember', 'shadow']);
-        makePreset(cx + 160, '強攻編成', ['ember', 'shadow', 'volt', 'flora', 'marina']);
 
-        // 屬性順序：木→火→水→光→暗
-        const ORDER = ['flora', 'ember', 'marina', 'volt', 'shadow'];
-        const allChars = this.charManager.getAllCharacters();
-        const charMap  = {};
-        allChars.forEach(c => charMap[c.id] = c);
-        const orderedChars = ORDER.map(id => charMap[id]).filter(Boolean);
-
-        // 手機底部保留獨立的關閉鍵與安全區，五張角色卡不得延伸進去。
-        const listTop = H * (isCompact ? 0.162 : 0.166);
-        const listBottom = isCompact ? H - 430 : listTop + H * 0.82;
-        const rowH = Math.floor((listBottom - listTop) / orderedChars.length);
-        const imgX      = W * 0.20;
-        const infoX     = W * 0.42;
-        const ELEM_LABEL = { wood:'WOOD · 木', fire:'FIRE · 火', water:'WATER · 水', light:'LIGHT · 光', dark:'DARK · 暗' };
-
-        orderedChars.forEach((char, i) => {
-            const rowY      = listTop + rowH * i + rowH / 2;
-            const isLeader = char.id === this.charManager.currentCharacter;
-            const isInParty = this.charManager.isInParty(char.id);
+        const openUnlockConfirm = (char) => {
             const elemColors = ELEMENT_COLORS[char.element] || ELEMENT_COLORS['null'];
-            const borderHex  = Phaser.Display.Color.HexStringToColor(elemColors.border).color;
-
-            // 統一用深色卡片，屬性色只負責邊框與狀態，避免五列變成高飽和彩色方塊。
-            const rowBg = this.add.rectangle(cx, rowY, W - 72, rowH - 24, isInParty ? 0x173a30 : 0x10251f, 0.98)
-                .setStrokeStyle(isInParty ? 4 : 2, borderHex, isInParty ? 1 : 0.58)
-                .setDepth(201);
-            panelElements.push(rowBg);
-
-            // 分隔線
-            const lineGr = this.add.graphics().setDepth(201);
-            lineGr.lineStyle(1, 0x5c7469, 0.28);
-            lineGr.lineBetween(36, rowY + rowH/2 - 10, W - 36, rowY + rowH/2 - 10);
-            panelElements.push(lineGr);
-
-            // 左側：角色圖片（contain）
-            const imgKey = 'char_' + char.id;
-            if (this.textures.exists(imgKey)) {
-                const orig  = this.textures.get(imgKey).getSourceImage();
-                const origW = orig.width  || 768;
-                const origH = orig.height || 1024;
-                const maxImgW = W * 0.28;
-                const maxImgH = rowH - 24;
-                const scale = Math.min(maxImgW / origW, maxImgH / origH);
-                const img = this.add.image(imgX, rowY, imgKey)
-                    .setDisplaySize(Math.round(origW * scale), Math.round(origH * scale))
-                    .setOrigin(0.5).setDepth(203)
-                    .setAlpha(char.unlocked ? 1.0 : 0.20);
-                panelElements.push(img);
-            }
-            if (!char.unlocked) {
-                panelElements.push(this.add.text(imgX, rowY, '🔒', { fontSize: '64px' }).setOrigin(0.5).setDepth(204));
-            }
-
-            // 右側：屬性標籤
-            const elemLabel = ELEM_LABEL[char.element] || ELEM_LABEL['null'];
-            panelElements.push(this.add.text(infoX, rowY - rowH*0.30, `${elemLabel}  ·  ${CHARACTER_ROLES[char.id] || '法師'}`, {
-                fontSize: '40px', fontFamily: FONT, fontStyle: 'bold', color: elemColors.light || '#ffffff'
-            }).setDepth(203));
-
-            // 右側：名字
-            panelElements.push(this.add.text(infoX, rowY - rowH*0.06, char.name, {
-                fontSize: '50px', fontFamily: FONT, color: char.unlocked ? '#ffffff' : '#555555',
-                fontStyle: 'bold'
-            }).setDepth(203));
-
-            // 右側：簡介
             const skill = ACTIVE_SKILLS[char.id] || ACTIVE_SKILLS.flora;
-            panelElements.push(this.add.text(infoX, rowY + rowH*0.13, `隊長技：${skill.name}｜${skill.detail}`, {
-                fontSize: '34px', fontFamily: FONT, color: '#cbd6d0',
-                wordWrap: { width: W - infoX - 50 }
-            }).setDepth(203));
+            const backdrop = document.createElement('div');
+            backdrop.className = 'pf-confirm-backdrop';
+            backdrop.innerHTML = `
+                <div class="pf-confirm-card" style="border-color:${elemColors.border};">
+                    <div class="pf-confirm-eyebrow">UNLOCK CHARACTER</div>
+                    <div class="pf-confirm-portrait" style="border-color:${elemColors.border};">
+                        <img src="assets/characters/${char.id}.webp" alt="${char.name}">
+                    </div>
+                    <div class="pf-confirm-title">解鎖 ${char.name}</div>
+                    <div class="pf-confirm-skill">
+                        <div style="color:${elemColors.light || '#fff'};font-weight:700;margin-bottom:4px;">${CHARACTER_ROLES[char.id] || '法師'} · 隊長技：${skill.name}</div>
+                        <div>${skill.detail}</div>
+                    </div>
+                    <div class="pf-confirm-cost">花費 <strong style="color:#ffd700;">${char.unlockCost}</strong> 金幣（目前持有 ${this.charManager.getGold()} 金幣）</div>
+                    <div class="pf-confirm-btns">
+                        <button class="pf-btn" id="pf-unlock-cancel" style="color:#cbd6d0;">取消</button>
+                        <button class="pf-btn" id="pf-unlock-ok" style="color:#8ff0bc;border-color:#72d89b;background:rgba(22,64,49,0.95);">確認解鎖</button>
+                    </div>
+                </div>
+            `;
+            overlay.appendChild(backdrop);
+            backdrop.querySelector('#pf-unlock-cancel').addEventListener('click', () => backdrop.remove());
+            backdrop.querySelector('#pf-unlock-ok').addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const unlocked = this.charManager.unlockCharacter(char.id);
+                backdrop.remove();
+                if (unlocked === true || unlocked?.success || char.unlocked) {
+                    showToast(`✨ 已解鎖 ${char.name}！`);
+                    render();
+                } else {
+                    showToast('💰 金幣不足！');
+                }
+            });
+        };
 
-            // 右側：隊伍狀態與操作。隊長和上陣是兩個不同概念。
-            if (char.unlocked) {
-                panelElements.push(this.add.text(infoX, rowY + rowH*0.36,
-                    isLeader ? '隊長 · 上陣中' : (isInParty ? '上陣中' : '待命'), {
-                    fontSize: '40px', fontFamily: FONT, fontStyle: 'bold',
-                    color: isLeader ? '#ffd700' : (isInParty ? '#8ff0bc' : '#8ba098')
-                }).setDepth(203));
+        const ORDER = ['flora', 'ember', 'marina', 'volt', 'shadow'];
+        const ELEM_LABEL = { wood: 'WOOD · 木', fire: 'FIRE · 火', water: 'WATER · 水', light: 'LIGHT · 光', dark: 'DARK · 暗' };
+        const coverageOrder = ['wood', 'fire', 'water', 'light', 'dark'];
 
-                const makeAction = (x, label, color, action) => {
-                    const button = this.add.text(x, rowY + rowH*0.36, label, {
-                        fontSize: '34px', fontFamily: FONT, fontStyle: 'bold', color,
-                        backgroundColor: '#091713', padding: { x: 18, y: 10 }
-                    }).setOrigin(0.5, 0).setDepth(204).setInteractive({ useHandCursor: true });
-                    button.on('pointerdown', action);
-                    panelElements.push(button);
-                };
-                const reopen = () => {
-                    panelElements.forEach(el => { if (el?.destroy) el.destroy(); });
-                    this.hideDOMForPanel();
-                    this.showCharacterSelect();
-                };
-                if (!isInParty) {
-                    makeAction(W - 170, '加入隊伍', '#8ff0bc', () => {
-                        const result = this.charManager.setPartyMember(char.id, true);
+        const render = () => {
+            const partyLimit = this.charManager.getPartyLimit();
+            const activeParty = this.charManager.getActiveParty();
+            const coverage = new Set(activeParty.map(c => c.element));
+            const allChars = this.charManager.getAllCharacters();
+            const charMap = {};
+            allChars.forEach(c => { charMap[c.id] = c; });
+            const orderedChars = ORDER.map(id => charMap[id]).filter(Boolean);
+
+            const coverageHtml = coverageOrder.map(el => {
+                const active = coverage.has(el);
+                const colors = ELEMENT_COLORS[el] || ELEMENT_COLORS['null'];
+                return `<span class="pf-elem-chip ${active ? 'is-active' : ''}" style="${active ? `color:${colors.light}` : ''}">${ELEMENT_LABELS[el]}</span>`;
+            }).join('');
+
+            const cardsHtml = orderedChars.map(char => {
+                const isLeader = char.id === this.charManager.currentCharacter;
+                const isInParty = this.charManager.isInParty(char.id);
+                const elemColors = ELEMENT_COLORS[char.element] || ELEMENT_COLORS['null'];
+                const elemLabel = ELEM_LABEL[char.element] || '';
+                const skill = ACTIVE_SKILLS[char.id] || ACTIVE_SKILLS.flora;
+                const borderColor = isInParty ? elemColors.border : 'rgba(92,116,105,0.42)';
+
+                let statusHtml = '';
+                let btnsHtml = '';
+                if (char.unlocked) {
+                    const statusText = isLeader ? '★ 隊長 · 上陣中' : (isInParty ? '✓ 上陣中' : '待命');
+                    const statusColor = isLeader ? '#ffd700' : (isInParty ? '#8ff0bc' : '#8ba098');
+                    statusHtml = `<span class="pf-status" style="color:${statusColor}">${statusText}</span>`;
+                    if (!isInParty) {
+                        btnsHtml = `<button class="pf-btn" data-action="join" data-id="${char.id}" style="color:#8ff0bc;border-color:rgba(143,240,188,0.45);">加入隊伍</button>`;
+                    } else if (!isLeader) {
+                        btnsHtml = `
+                            <button class="pf-btn" data-action="leader" data-id="${char.id}" style="color:#ffe58a;border-color:rgba(255,229,138,0.45);">設為隊長</button>
+                            <button class="pf-btn" data-action="remove" data-id="${char.id}" style="color:#f0aaa2;border-color:rgba(240,170,162,0.45);">撤下</button>
+                        `;
+                    }
+                } else {
+                    statusHtml = `<span class="pf-status" style="color:#ffd700;">💰 解鎖費用 ${char.unlockCost}</span>`;
+                    btnsHtml = `<button class="pf-btn" data-action="unlock" data-id="${char.id}" style="color:#ffd700;border-color:rgba(255,215,0,0.45);">解鎖</button>`;
+                }
+
+                return `
+                    <div class="pf-card ${isInParty ? 'is-party' : ''} ${!char.unlocked ? 'is-locked' : ''}" data-card-id="${char.id}" style="border-color:${borderColor};">
+                        <div class="pf-portrait">
+                            <img src="assets/characters/${char.id}.webp" alt="${char.name}">
+                            ${!char.unlocked ? '<span class="pf-lock">🔒</span>' : ''}
+                        </div>
+                        <div class="pf-body">
+                            <div class="pf-meta">
+                                <span style="color:${elemColors.light || '#fff'};">${elemLabel}</span>
+                                <span class="pf-role">${CHARACTER_ROLES[char.id] || '法師'}</span>
+                            </div>
+                            <div class="pf-name">${char.name}</div>
+                            <div class="pf-skill">隊長技：${skill.name}｜${skill.detail}</div>
+                            <div class="pf-actions">
+                                ${statusHtml}
+                                <div class="pf-btn-group">${btnsHtml}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            overlay.innerHTML = `
+                <div class="pf-shell">
+                    <div class="pf-header">
+                        <div class="pf-eyebrow">PARTY  FORMATION</div>
+                        <div class="pf-title">角色編成</div>
+                        <div class="pf-sub">上陣 ${activeParty.length} / ${partyLimit}　·　隊長決定主動技能</div>
+                        <div class="pf-toolbar">
+                            <div class="pf-coverage">${coverageHtml}</div>
+                            <div class="pf-presets">
+                                <button class="pf-preset-btn" data-preset="balanced">✦ 均衡編成</button>
+                                <button class="pf-preset-btn" data-preset="offense">⚔ 強攻編成</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pf-list">${cardsHtml}</div>
+                    <div class="pf-footer">
+                        <button class="pf-close" id="pf-close-btn">✕ 關閉</button>
+                    </div>
+                </div>
+            `;
+
+            overlay.querySelector('#pf-close-btn').addEventListener('click', closeModal);
+            overlay.querySelector('[data-preset="balanced"]').addEventListener('click', () => {
+                this.charManager.applyPartyPreset(['marina', 'flora', 'volt', 'ember', 'shadow']);
+                render();
+            });
+            overlay.querySelector('[data-preset="offense"]').addEventListener('click', () => {
+                this.charManager.applyPartyPreset(['ember', 'shadow', 'volt', 'flora', 'marina']);
+                render();
+            });
+
+            overlay.querySelectorAll('.pf-btn[data-action]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const action = btn.dataset.action;
+                    const id = btn.dataset.id;
+                    const char = charMap[id];
+                    if (action === 'join') {
+                        const result = this.charManager.setPartyMember(id, true);
                         if (!result.ok && result.reason === 'full') {
-                            this.showNotification(`隊伍最多 ${partyLimit} 人，請先撤下一名隊員。`);
+                            showToast(`隊伍最多 ${partyLimit} 人，請先撤下一名隊員。`);
                             return;
                         }
-                        reopen();
-                    });
-                } else if (!isLeader) {
-                    makeAction(W - 330, '設為隊長', '#ffe58a', () => {
-                        this.charManager.selectCharacter(char.id);
-                        reopen();
-                    });
-                    makeAction(W - 105, '撤下', '#f0aaa2', () => {
-                        this.charManager.setPartyMember(char.id, false);
-                        reopen();
-                    });
-                }
-            } else {
-                panelElements.push(this.add.text(infoX, rowY + rowH*0.36, `解鎖費用  ${char.unlockCost}`, {
-                    fontSize: '40px', fontFamily: FONT, fontStyle: 'bold', color: '#ffd700'
-                }).setDepth(203));
-            }
-
-            // 未解鎖角色維持整列可點；已解鎖角色改用明確的隊伍操作鍵。
-            if (!char.unlocked) {
-                rowBg.setInteractive({ useHandCursor: true });
-                rowBg.on('pointerdown', () => {
-                    const playerGold = this.charManager.getGold();
-                    const cost = char.unlockCost;
-                    
-                    if (playerGold >= cost) {
-                        // 足夠金幣，顯示確認對話
-                        this.showUnlockConfirm(char, panelElements);
-                    } else {
-                        // 金幣不足
-                        this.showNotification(`💰 金幣不足！\n需要 ${cost}，目前有 ${playerGold}`);
+                        render();
+                    } else if (action === 'leader') {
+                        this.charManager.selectCharacter(id);
+                        render();
+                    } else if (action === 'remove') {
+                        this.charManager.setPartyMember(id, false);
+                        render();
+                    } else if (action === 'unlock' && char) {
+                        if (this.charManager.getGold() >= char.unlockCost) openUnlockConfirm(char);
+                        else showToast(`💰 金幣不足！需要 ${char.unlockCost}，目前有 ${this.charManager.getGold()}`);
                     }
                 });
-                rowBg.on('pointerover', () => rowBg.setFillStyle(0x1b4437, 1));
-                rowBg.on('pointerout',  () => rowBg.setFillStyle(0x10251f, 0.98));
-            }
-        });
+            });
 
-        // 關閉按鈕
-        // Phaser 關閉按鈕（桌面用）
-        // Phaser 關閉按鈕（隱形，桌面 pointerdown 備用；手機由 DOM closeBtn 處理）
-        const closeBtn = this.add.text(cx, H * 0.962, '✕ 關閉', {
-            fontSize: '52px', fontFamily: FONT, color: '#ffffff',
-            backgroundColor: '#3a3a5a', padding: { x: 80, y: 24 }
-        }).setOrigin(0.5).setDepth(202).setInteractive({ useHandCursor: true }).setAlpha(0);
-        panelElements.push(closeBtn);
-        closeBtn.on('pointerdown', closeAll);
+            overlay.querySelectorAll('.pf-card.is-locked').forEach(card => {
+                card.addEventListener('click', () => {
+                    const char = charMap[card.dataset.cardId];
+                    if (!char) return;
+                    if (this.charManager.getGold() >= char.unlockCost) openUnlockConfirm(char);
+                    else showToast(`💰 金幣不足！需要 ${char.unlockCost}，目前有 ${this.charManager.getGold()}`);
+                });
+            });
+        };
+
+        render();
     }
 
     showUnlockConfirm(char, panelElements) {
@@ -408,10 +407,10 @@
         });
 
         const listPanelTop = isCompact ? 650 : 410;
-        const listPanelBottom = isCompact ? H - 540 : H - 410;
+        const listPanelBottom = isCompact ? H - 540 : H - 500;
         const listPanel = this.add.rectangle(cx, (listPanelTop + listPanelBottom) / 2,
-            W - 70, listPanelBottom - listPanelTop, 0x071715, 0.94)
-            .setStrokeStyle(2, 0x55766a, 0.65).setDepth(201);
+            W - 70, listPanelBottom - listPanelTop, 0x071715, 0.35)
+            .setDepth(201);
         panelElements.push(listPanel);
 
         const emptyHint = this.add.text(cx, (listPanelTop + listPanelBottom) / 2, '開始遊戲後，\n每個練習過的單字都會記錄在這裡', {
@@ -419,8 +418,8 @@
         }).setOrigin(0.5).setDepth(202);
         panelElements.push(emptyHint);
 
-        const pageText = this.add.text(cx, H - 475, '', {
-            fontSize: '32px', fontFamily: F, color: UI_THEME.textSoft
+        const pageText = this.add.text(cx, H - 450, '', {
+            fontSize: '34px', fontFamily: F, color: UI_THEME.textSoft
         }).setOrigin(0.5).setDepth(202);
         panelElements.push(pageText);
 
@@ -489,11 +488,11 @@
             pageText.setText(`${currentPage + 1} / ${totalPages}　·　${filteredWords.length} 個單字`);
         };
 
-        const prevBtn = this.add.text(cx - 245, H - 385, '‹  上一頁', {
+        const prevBtn = this.add.text(cx - 245, H - 365, '‹  上一頁', {
             fontSize: '38px', fontFamily: DISPLAY_FONT, color: UI_THEME.text,
             backgroundColor: '#173a30', padding: { x: 42, y: 20 }
         }).setOrigin(0.5).setDepth(202).setInteractive({ useHandCursor: true });
-        const nextBtn = this.add.text(cx + 245, H - 385, '下一頁  ›', {
+        const nextBtn = this.add.text(cx + 245, H - 365, '下一頁  ›', {
             fontSize: '38px', fontFamily: DISPLAY_FONT, color: UI_THEME.text,
             backgroundColor: '#173a30', padding: { x: 42, y: 20 }
         }).setOrigin(0.5).setDepth(202).setInteractive({ useHandCursor: true });

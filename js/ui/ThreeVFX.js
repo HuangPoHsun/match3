@@ -21,6 +21,7 @@
             this.canvas = null;
             this.glowTexture = null;
             this._effects = [];
+            this._ambient = null;
             this._rafId = null;
             this._lastTime = 0;
             this._disabled = false;
@@ -150,9 +151,13 @@
                     }
                 }
 
+                if (this._ambient) {
+                    this._ambient.update(dt);
+                }
+
                 this.renderer.render(this.scene, this.camera);
 
-                if (this._effects.length > 0) {
+                if (this._effects.length > 0 || this._ambient) {
                     this._rafId = requestAnimationFrame(tick);
                 } else {
                     this._rafId = null;
@@ -1284,6 +1289,158 @@
 
             this._startLoop();
             return true;
+        }
+
+        // 常駐低調 3D 魔法星塵氛圍（單一 Points Draw Call，供主選單 / 地圖 / 戰鬥背景使用）
+        setAmbient(phaserScene, theme = 'menu') {
+            this.clearAmbient();
+            if (!this._ensureInit()) return false;
+
+            const themeMap = {
+                menu:      [0xf0dc89, 0x8bea96],
+                academy:   [0xf0dc89, 0x8bea96],
+                formation: [0xf0dc89, 0x72d89b],
+                worldmap:  [0x9ee7ff, 0xf0dc89],
+                forest:    [0x8bea96, 0xd8f5a2],
+                ice:       [0xb8eaff, 0xffffff],
+                lava:      [0xff8a42, 0xffd166],
+                castle:    [0xb987ff, 0xe3a8ff],
+                heaven:    [0xffef9a, 0xffffff]
+            };
+            const hexPair = themeMap[theme] || themeMap.menu;
+            const cA = new THREE.Color(hexPair[0]);
+            const cB = new THREE.Color(hexPair[1]);
+
+            const isCompact = typeof getEffectsMode === 'function' && getEffectsMode() === 'compact';
+            const count = isCompact ? 14 : 30;
+            const w = window.innerWidth || 1280;
+            const h = window.innerHeight || 720;
+
+            const positions = new Float32Array(count * 3);
+            const colors = new Float32Array(count * 3);
+            const velocities = new Float32Array(count * 2);
+            const phases = new Float32Array(count);
+
+            for (let i = 0; i < count; i++) {
+                positions[i * 3]     = (Math.random() - 0.5) * w * 0.9;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * h;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 180;
+                const col = i % 2 === 0 ? cA : cB;
+                colors[i * 3] = col.r;
+                colors[i * 3 + 1] = col.g;
+                colors[i * 3 + 2] = col.b;
+                velocities[i * 2]     = (Math.random() - 0.5) * 14;
+                velocities[i * 2 + 1] = 16 + Math.random() * 24;
+                phases[i] = Math.random() * Math.PI * 2;
+            }
+
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const mat = new THREE.PointsMaterial({
+                map: this.glowTexture,
+                size: isCompact ? 14 : 18,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.42,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+
+            const points = new THREE.Points(geo, mat);
+            this.scene.add(points);
+
+            // 角色編成專用：背景緩慢旋轉的 3D 魔法星盤
+            let astrolabe = null;
+            if (theme === 'formation') {
+                astrolabe = new THREE.Group();
+                const minDim = Math.min(w, h);
+                const rBase = minDim * 0.34;
+                const makeRing = (r, tube, color, opacity, rx, ry) => {
+                    const m = new THREE.Mesh(
+                        new THREE.TorusGeometry(r, tube, 10, 64),
+                        new THREE.MeshBasicMaterial({
+                            color,
+                            transparent: true,
+                            opacity,
+                            blending: THREE.AdditiveBlending,
+                            depthWrite: false
+                        })
+                    );
+                    m.rotation.set(rx, ry, 0);
+                    return m;
+                };
+                astrolabe.add(makeRing(rBase, 2.2, 0xd8c57a, 0.24, 0.95, 0.25));
+                astrolabe.add(makeRing(rBase * 0.78, 1.8, 0x72d89b, 0.22, -0.75, 0.45));
+                astrolabe.add(makeRing(rBase * 0.56, 1.5, 0xf0dc89, 0.18, 0.45, -0.85));
+                const crystal = new THREE.Mesh(
+                    new THREE.OctahedronGeometry(rBase * 0.22, 0),
+                    new THREE.MeshBasicMaterial({
+                        color: 0xf0dc89,
+                        wireframe: true,
+                        transparent: true,
+                        opacity: 0.16,
+                        blending: THREE.AdditiveBlending,
+                        depthWrite: false
+                    })
+                );
+                astrolabe.add(crystal);
+                astrolabe.position.set(0, 0, -80);
+                this.scene.add(astrolabe);
+            }
+
+            let elapsed = 0;
+            this._ambient = {
+                update: (dt) => {
+                    elapsed += dt;
+                    if (astrolabe) {
+                        astrolabe.rotation.y += dt * 0.16;
+                        astrolabe.rotation.x += dt * 0.07;
+                        astrolabe.children.forEach((child, idx) => {
+                            child.rotation.z += dt * (idx % 2 === 0 ? 0.18 : -0.14);
+                        });
+                    }
+                    const halfW = (window.innerWidth || 1280) * 0.48;
+                    const halfH = (window.innerHeight || 720) * 0.54;
+                    const posAttr = geo.attributes.position;
+                    for (let i = 0; i < count; i++) {
+                        let x = posAttr.array[i * 3] + (velocities[i * 2] + Math.sin(elapsed * 0.9 + phases[i]) * 10) * dt;
+                        let y = posAttr.array[i * 3 + 1] + velocities[i * 2 + 1] * dt;
+                        if (y > halfH) {
+                            y = -halfH;
+                            x = (Math.random() - 0.5) * halfW * 2;
+                        }
+                        if (x > halfW) x = -halfW;
+                        else if (x < -halfW) x = halfW;
+                        posAttr.array[i * 3] = x;
+                        posAttr.array[i * 3 + 1] = y;
+                    }
+                    posAttr.needsUpdate = true;
+                },
+                dispose: () => {
+                    this.scene.remove(points);
+                    geo.dispose();
+                    mat.dispose();
+                    if (astrolabe) this._disposeGroup(astrolabe);
+                }
+            };
+
+            if (phaserScene?.events?.once) {
+                phaserScene.events.once('shutdown', () => this.clearAmbient());
+            }
+
+            this._startLoop();
+            return true;
+        }
+
+        clearAmbient() {
+            if (!this._ambient) return;
+            this._ambient.dispose();
+            this._ambient = null;
+            if (this._effects.length === 0 && this.renderer) {
+                this.renderer.clear();
+            }
         }
     }
 

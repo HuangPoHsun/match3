@@ -4,6 +4,9 @@
 (function () {
     class BattleFXMixin {
     _createAmbientEffects(worldId) {
+        if (window.ThreeVFX?.setAmbient(this, worldId || 'forest')) {
+            return;
+        }
         const palettes = {
             forest: 0x8bea96, ice: 0xb8eaff, lava: 0xff8a42,
             castle: 0xb987ff, heaven: 0xffef9a

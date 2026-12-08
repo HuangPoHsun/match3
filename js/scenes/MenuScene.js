@@ -30,6 +30,7 @@ class MenuScene extends Phaser.Scene {
 
         this.createBackground();
         this.createTitle();
+        window.ThreeVFX?.setAmbient(this, 'menu');
         // this.createPlayerInfo();  // 暫時隱藏玩家資訊框，讓菜單有更多空間
         this.createMenuButtons();
         // DOM workaround 已移除（Phaser input 在 iOS 已修復，touch-action: none fix）

@@ -22,6 +22,11 @@ class WorldMapScene extends Phaser.Scene {
 
     preload() {
         // 世界地圖需要怪物縮圖；每次只載入目前世界，不一次解碼全部 30 種。
+        const initWorldId = WORLDS[this.currentWorld]?.id || 'forest';
+        const initMapKey = `map_${initWorldId}`;
+        if (!this.textures.exists(initMapKey)) {
+            this.load.image(initMapKey, `assets/backgrounds/${initMapKey}.webp`);
+        }
         this._worldTextureKeys = this.getWorldEnemyTextureKeys(this.currentWorld);
         this._worldTextureKeys.forEach(key => {
             if (!this.textures.exists(key)) {
@@ -61,17 +66,17 @@ class WorldMapScene extends Phaser.Scene {
             this.worldMap.unlockNextStage('stage_1');
         }
 
-        // 背景圖
-        if (this.textures.exists('worldmap_bg')) {
-            this.add.image(W / 2, H / 2, 'worldmap_bg')
-                .setDisplaySize(W, H)
-                .setAlpha(0.7)
-                .setDepth(-3);
-        }
+        // 背景圖（依世界切換 5 張專屬同風格手繪垂直地圖）
+        const initialBgKey = `map_${WORLDS[this.currentWorld]?.id || 'forest'}`;
+        this.bgImage = this.add.image(W / 2, (H + 412) / 2, this.textures.exists(initialBgKey) ? initialBgKey : 'worldmap_bg')
+            .setDisplaySize(W, H - 412)
+            .setAlpha(1)
+            .setDepth(-3);
 
-        // 背景底色（會隨世界切換）
+        // 保留 bgRect 供切換時參考，但預設完全隱藏，不再蓋住原本的插畫底圖
         this.bgRect = this.add.rectangle(W / 2, H / 2, W, H, WORLDS[0].color)
-            .setAlpha(0.82).setDepth(-2);
+            .setAlpha(0).setVisible(false).setDepth(-2);
+        window.ThreeVFX?.setAmbient(this, 'worldmap');
 
         // 建立 Tab 列
         // 順序：Tab（含返回按鈕整合在左） → 關卡
@@ -354,179 +359,141 @@ class WorldMapScene extends Phaser.Scene {
         this.updateTabs();
     }
 
-    // ── 任務卡：一般遭遇、目前任務、鎖定任務與世界終章 ──
+    // ── 地圖節點式關卡：沿插畫小路擺放 5 個精緻徽章節點 ──
     createStageButtons() {
         const W = this.scale.width;
         const H = this.scale.height;
-        const cx = W / 2;
         const world = WORLDS[this.currentWorld];
         const stages = this.worldMap.getWorldStages(world.id);
         const nextStageId = stages.find(stage => stage.unlocked && !stage.stars)?.id || null;
 
-        const tabH    = 420;
-        const padding = 30;
-        const listH   = H - tabH - padding * 2;
-        const gap     = 22;
-        const btnH    = Math.floor((listH - gap * (stages.length - 1)) / stages.length);
-        const btnW    = W - 120;
-        const startY  = tabH + padding + btnH / 2;
-        const spacing = btnH + gap;
-        const routeX  = cx - btnW / 2 + 14;
+        // 由下往上沿著地圖蜿蜒小路通往上方神殿
+        const nodeCoords = [
+            { x: Math.round(W * 0.38), y: Math.round(H * 0.84) },
+            { x: Math.round(W * 0.62), y: Math.round(H * 0.70) },
+            { x: Math.round(W * 0.36), y: Math.round(H * 0.56) },
+            { x: Math.round(W * 0.65), y: Math.round(H * 0.42) },
+            { x: Math.round(W * 0.50), y: Math.round(H * 0.27) }
+        ];
 
+        // 繪製節點之間的蜿蜒路徑線
         const route = this.add.graphics().setDepth(3);
-        route.lineStyle(4, 0xcbbd7a, 0.22);
-        route.lineBetween(routeX, startY, routeX, startY + spacing * (stages.length - 1));
+        for (let i = 0; i < stages.length - 1; i++) {
+            const a = nodeCoords[i] || nodeCoords[nodeCoords.length - 1];
+            const b = nodeCoords[i + 1] || nodeCoords[nodeCoords.length - 1];
+            const segUnlocked = Boolean(stages[i + 1]?.unlocked);
+            const ctrlX = (a.x + b.x) / 2 + (i % 2 === 0 ? 110 : -110);
+            const ctrlY = (a.y + b.y) / 2;
+            const curve = new Phaser.Curves.QuadraticBezier(
+                new Phaser.Math.Vector2(a.x, a.y),
+                new Phaser.Math.Vector2(ctrlX, ctrlY),
+                new Phaser.Math.Vector2(b.x, b.y)
+            );
+            route.lineStyle(14, 0x05110e, 0.55);
+            curve.draw(route, 24);
+            route.lineStyle(6, segUnlocked ? 0xf0dc89 : 0x6f847b, segUnlocked ? 0.88 : 0.45);
+            curve.draw(route, 24);
+        }
         this.stageButtons.push(route);
 
         stages.forEach((stage, index) => {
-            const y = startY + index * spacing;
+            const pos = nodeCoords[index] || nodeCoords[nodeCoords.length - 1];
+            const nx = pos.x;
+            const ny = pos.y;
             const isUnlocked = stage.unlocked;
             const isBoss = stage.isBoss;
             const isNext = stage.id === nextStageId;
-            const bossLabel = String(stage.bossName || 'Boss').replace(/^[^\p{L}\p{N}]+/u, '').trim();
-
             const isCleared = stage.stars > 0;
-            const cardLeft = cx - btnW / 2;
-            const cardRight = cx + btnW / 2;
-            const panel = this.add.graphics().setDepth(5);
+            const bossLabel = String(stage.bossName || 'Boss').replace(/^[^\p{L}\p{N}]+/u, '').trim();
+            const radius = isBoss ? 102 : 82;
+
+            const fillColor = isBoss
+                ? (isUnlocked ? 0x3b171d : 0x1a1618)
+                : (isNext ? 0x1d4d3a : (isUnlocked ? 0x102921 : 0x111a17));
+            const borderColor = isBoss
+                ? (isUnlocked ? 0xff746b : 0x6c5156)
+                : (isNext ? 0xf0dc89 : (isCleared ? 0x72d89b : 0x5c7469));
+
+            // 下一關脈動外環
+            if (isNext) {
+                const pulseRing = this.add.circle(nx, ny, radius + 16, 0xf0dc89, 0.16)
+                    .setStrokeStyle(4, 0xf0dc89, 0.85).setDepth(4);
+                this.tweens.add({
+                    targets: pulseRing,
+                    scale: { from: 0.96, to: 1.18 },
+                    alpha: { from: 0.9, to: 0.15 },
+                    duration: 1100,
+                    yoyo: true,
+                    repeat: -1,
+                    ease: 'Sine.easeInOut'
+                });
+                const nextBadge = this.add.text(nx, ny - radius - 26, 'NEXT', {
+                    fontSize: '26px', fontFamily: LATIN_DISPLAY_FONT, fontStyle: 'bold',
+                    color: '#231b08', backgroundColor: '#ffe27a', padding: { x: 14, y: 5 }
+                }).setOrigin(0.5).setDepth(8);
+                this.stageButtons.push(pulseRing, nextBadge);
+            }
+
+            const medallion = this.add.graphics().setDepth(5);
             let hovering = false;
-            const renderCard = () => {
-                panel.clear();
-                const fillColor = isBoss
-                    ? (isUnlocked ? 0x3b1f24 : 0x181719)
-                    : (isNext ? 0x264d3c : (isUnlocked ? 0x112921 : 0x101815));
-                const borderColor = isBoss
-                    ? (isUnlocked ? 0xc66b63 : 0x5f4c50)
-                    : (isNext ? 0xe4cf78 : (isCleared ? 0x6e9c7d : 0x465950));
-                panel.fillStyle(0x000000, 0.32);
-                panel.fillRoundedRect(cardLeft + 8, y - btnH / 2 + 10, btnW, btnH, 28);
-                panel.fillStyle(hovering && isUnlocked ? fillColor + 0x080808 : fillColor, 0.985);
-                panel.fillRoundedRect(cardLeft, y - btnH / 2, btnW, btnH, 28);
-                panel.lineStyle(isNext ? 5 : 2, borderColor, isUnlocked ? 0.95 : 0.68);
-                panel.strokeRoundedRect(cardLeft, y - btnH / 2, btnW, btnH, 28);
-                panel.fillStyle(borderColor, isUnlocked ? 0.95 : 0.45);
-                panel.fillRoundedRect(cardLeft, y - btnH / 2 + 26, 8, btnH - 52, 4);
+            const renderNode = () => {
+                medallion.clear();
+                medallion.fillStyle(0x000000, 0.45);
+                medallion.fillCircle(nx + 6, ny + 10, radius);
+                medallion.fillStyle(hovering && isUnlocked ? fillColor + 0x0a100d : fillColor, 0.96);
+                medallion.fillCircle(nx, ny, radius);
+                medallion.lineStyle(isNext ? 6 : 4, borderColor, isUnlocked ? 0.98 : 0.72);
+                medallion.strokeCircle(nx, ny, radius);
+                medallion.lineStyle(2, 0xffffff, isUnlocked ? 0.18 : 0.06);
+                medallion.strokeCircle(nx, ny, radius - 10);
             };
-            renderCard();
-            const zone = this.add.zone(cx, y, btnW, btnH)
+            renderNode();
+
+            const stageNum = parseInt(stage.id.replace('stage_', ''));
+            const coreLabel = isUnlocked
+                ? (isBoss ? '👑' : String(stageNum).padStart(2, '0'))
+                : '🔒';
+            const coreText = this.add.text(nx, ny, coreLabel, {
+                fontSize: isBoss ? '64px' : (isUnlocked ? '54px' : '46px'),
+                fontFamily: LATIN_DISPLAY_FONT,
+                fontStyle: 'bold',
+                color: isNext ? '#ffe88c' : (isUnlocked ? '#ffffff' : '#8da199')
+            }).setOrigin(0.5).setDepth(6);
+
+            // 節點下方名牌（深色膠囊底，確保在淺綠地圖上依然清晰）
+            const titleStr = isBoss ? `BOSS · ${bossLabel}` : stage.name;
+            const subStr = isUnlocked
+                ? ('★'.repeat(stage.stars) + '☆'.repeat(3 - stage.stars))
+                : '未解鎖';
+            const pillW = Math.max(250, titleStr.length * 42 + 64);
+            const pillH = 104;
+            const pillY = ny + radius + 62;
+            const pillBg = this.add.graphics().setDepth(5);
+            pillBg.fillStyle(0x05110e, 0.90);
+            pillBg.fillRoundedRect(nx - pillW / 2, pillY - pillH / 2, pillW, pillH, 22);
+            pillBg.lineStyle(2, borderColor, isUnlocked ? 0.75 : 0.42);
+            pillBg.strokeRoundedRect(nx - pillW / 2, pillY - pillH / 2, pillW, pillH, 22);
+
+            const nameText = this.add.text(nx, pillY - 20, titleStr, {
+                fontSize: '36px', fontFamily: DISPLAY_FONT, fontStyle: 'bold',
+                color: isBoss ? (isUnlocked ? '#ffb0aa' : '#a88990') : (isUnlocked ? '#f3efe1' : '#96aba2')
+            }).setOrigin(0.5).setDepth(6);
+            const subText = this.add.text(nx, pillY + 24, subStr, {
+                fontSize: isUnlocked ? '34px' : '28px',
+                fontFamily: isUnlocked ? LATIN_DISPLAY_FONT : FONT,
+                color: isUnlocked ? UI_THEME.goldBright : UI_THEME.muted
+            }).setOrigin(0.5).setDepth(6);
+
+            const hitZone = this.add.zone(nx, ny + 34, Math.max(pillW, radius * 2), radius * 2 + pillH)
                 .setInteractive({ useHandCursor: isUnlocked }).setDepth(9);
 
-            // 關卡名
-            const stageNum = parseInt(stage.id.replace('stage_', ''));
-            const nameText = isBoss
-                ? `BOSS · ${bossLabel}`
-                : stage.name;
-            const nameColor = isBoss
-                ? (isUnlocked ? '#ffb0aa' : '#a88990')
-                : (isUnlocked ? '#ffffff' : '#a9b8b1');
-            const node = this.add.graphics().setDepth(6);
-            node.fillStyle(isNext ? 0xe4cf78 : (isCleared ? 0x77a98a : 0x253a32), 1);
-            node.fillCircle(routeX, y, isNext ? 24 : 18);
-            node.lineStyle(4, 0x07110e, 1);
-            node.strokeCircle(routeX, y, isNext ? 24 : 18);
-
-            const missionCode = isBoss ? 'FINAL  ENCOUNTER' : `MISSION  ${String(stageNum).padStart(2, '0')}`;
-            const contentLeft = cardLeft + 58;
-            const codeLabel = this.add.text(contentLeft, y - btnH * 0.31, missionCode, {
-                fontSize: TYPE_SCALE.label, fontFamily: LATIN_DISPLAY_FONT,
-                color: isBoss ? '#d98d87' : UI_THEME.muted, letterSpacing: 4
-            }).setOrigin(0, 0.5).setDepth(6);
-            const nameLabel = this.add.text(contentLeft, y - btnH * 0.15, nameText, {
-                fontSize: TYPE_SCALE.heading, fontFamily: DISPLAY_FONT, fontStyle: 'bold',
-                color: nameColor
-            }).setOrigin(0, 0.5).setDepth(6);
-
-            // 明確切開「任務名稱／編成標籤／角色縮圖」三個垂直安全區。
-            const rosterY = y + btnH * 0.065;
-            const descY = y + btnH * 0.31;
-            const thumbH = Math.min(124, Math.round(btnH * 0.30));
-            const thumbW = Math.round(thumbH * 0.72);
-            const nameFontSizeSmall = 36;
-            const descColor = isUnlocked ? UI_THEME.textSoft : '#83968e';
-            const descLabel = this.add.text(0, 0, '', { fontSize: '1px' }).setVisible(false); // 佔位，供 stageButtons 清除用
-
-            const enemyList = stage.isBoss
-                ? (stage.waveConfigs
-                    ? [{ type: null, label: `${stage.waveConfigs.length} 波終章戰` }]
-                    : [{ type: null, label: 'Boss 戰' }])
-                : [...new Set((stage.waveConfigs?.flat() || stage.enemies || []).map(enemy => enemy.type))]
-                    .map(type => ({ type, label: (EnemyFactory.CONFIGS?.[type]?.name || type) }));
-
-            const rosterLabel = this.add.text(contentLeft, rosterY, isBoss ? '終章情報' : '敵方編成', {
-                fontSize: TYPE_SCALE.caption, fontFamily: FONT, fontStyle: 'bold', color: descColor
-            }).setOrigin(0, 0.5).setDepth(6);
-            // 左側是固定寬度的敵方名單欄；右側完整保留給狀態、星級與操作提示。
-            const rosterRight = cardRight - 350;
-            const rosterWidth = Math.max(240, rosterRight - contentLeft);
-            const unitW = Math.min(214, Math.floor(rosterWidth / Math.max(1, enemyList.length)));
-            enemyList.forEach(({ type, label }, enemyIndex) => {
-                const unitX = contentLeft + enemyIndex * unitW;
-                const imgKey = type ? 'enemy_' + type : null;
-                if (imgKey && this.textures.exists(imgKey)) {
-                    const thumb = this.add.image(unitX + thumbW / 2, descY, imgKey)
-                        .setOrigin(0.5)
-                        .setDepth(6)
-                        .setAlpha(isUnlocked ? 1 : 0.5);
-                    // 保持比例：以 thumbH 為基準縮放
-                    const tRatio = thumb.width / thumb.height;
-                    thumb.setDisplaySize(Math.round(thumbH * tRatio), thumbH);
-                    this.stageButtons.push(thumb);
-                }
-                const hasPortrait = Boolean(imgKey && this.textures.exists(imgKey));
-                const labelX = hasPortrait ? unitX + thumbW + 12 : unitX;
-                const labelW = Math.max(64, unitW - (hasPortrait ? thumbW + 18 : 0));
-                const nameTag = this.add.text(labelX, descY, label, {
-                    fontSize: `${nameFontSizeSmall}px`, fontFamily: FONT, color: descColor,
-                    wordWrap: { width: labelW, useAdvancedWrap: true }, lineSpacing: 4
-                }).setOrigin(0, 0.5).setDepth(6);
-                this.stageButtons.push(nameTag);
-            });
-
-            // 右側：星星或鎖
-            let starLabel;
             if (isUnlocked) {
-                const starStr = '★'.repeat(stage.stars) + '☆'.repeat(3 - stage.stars);
-                starLabel = this.add.text(cardRight - 46, y - btnH * 0.04, starStr, {
-                    fontSize: TYPE_SCALE.title, fontFamily: LATIN_DISPLAY_FONT, color: UI_THEME.goldBright
-                }).setOrigin(1, 0.5).setDepth(6);
-            } else {
-                starLabel = this.add.text(cardRight - 46, y - btnH * 0.04, 'LOCKED', {
-                    fontSize: TYPE_SCALE.caption, fontFamily: FONT, color: '#91a39b',
-                    backgroundColor: '#0b1512aa', padding: { x: 18, y: 10 }
-                }).setOrigin(1, 0.5).setDepth(6);
+                hitZone.on('pointerdown', () => this.showStageIntro(stage));
+                hitZone.on('pointerover', () => { hovering = true; renderNode(); });
+                hitZone.on('pointerout', () => { hovering = false; renderNode(); });
             }
 
-            let statusLabel = null;
-            if (isNext) {
-                statusLabel = this.add.text(cardRight - 46, y - btnH * 0.29, 'NEXT  MISSION', {
-                    fontSize: TYPE_SCALE.caption, fontFamily: FONT, fontStyle: 'bold',
-                    color: '#231b08', backgroundColor: '#ffe27a', padding: { x: 18, y: 9 }
-                }).setOrigin(1, 0.5).setDepth(7);
-            } else if (isCleared) {
-                statusLabel = this.add.text(cardRight - 46, y - btnH * 0.29, 'CLEARED', {
-                    fontSize: TYPE_SCALE.caption, fontFamily: LATIN_DISPLAY_FONT, fontStyle: 'bold',
-                    color: '#c5ead3', backgroundColor: '#224b38', padding: { x: 18, y: 9 }
-                }).setOrigin(1, 0.5).setDepth(7);
-            }
-
-            const actionHint = this.add.text(cardRight - 46, y + btnH * 0.29,
-                isUnlocked ? '點擊查看任務  ›' : '完成上一關後解鎖', {
-                    fontSize: TYPE_SCALE.caption, fontFamily: FONT,
-                    color: isUnlocked ? UI_THEME.textSoft : UI_THEME.muted
-                }).setOrigin(1, 0.5).setDepth(6);
-
-            if (isUnlocked) {
-                zone.on('pointerdown', () => {
-                    this.showStageIntro(stage);
-                });
-                zone.on('pointerover', () => { hovering = true; renderCard(); });
-                zone.on('pointerout', () => { hovering = false; renderCard(); });
-            }
-
-            this.stageButtons.push(
-                panel, zone, node, codeLabel, nameLabel, rosterLabel,
-                descLabel, starLabel, statusLabel, actionHint
-            );
+            this.stageButtons.push(medallion, coreText, pillBg, nameText, subText, hitZone);
         });
     }
 
@@ -535,16 +502,23 @@ class WorldMapScene extends Phaser.Scene {
         if (worldIndex === this.currentWorld) return;
         if (this._loadingWorldTextures) return;
 
+        const world = WORLDS[worldIndex] || WORLDS[0];
+        const worldBgKey = `map_${world.id}`;
         const targetKeys = this.getWorldEnemyTextureKeys(worldIndex);
+        if (!this.textures.exists(worldBgKey)) targetKeys.push(worldBgKey);
         const missingKeys = targetKeys.filter(key => !this.textures.exists(key));
         if (missingKeys.length > 0) {
             this._loadingWorldTextures = true;
-            const loading = this.add.text(this.scale.width / 2, this.scale.height / 2, '正在準備怪物圖鑑…', {
+            const loading = this.add.text(this.scale.width / 2, this.scale.height / 2, '正在準備世界地圖…', {
                 fontSize: '48px', fontFamily: FONT, color: '#f2e8bd',
                 backgroundColor: '#071715', padding: { x: 60, y: 34 }
             }).setOrigin(0.5).setDepth(450);
             missingKeys.forEach(key => {
-                this.load.image(key, `assets/enemies/${key.replace('enemy_', '')}.webp`);
+                if (key.startsWith('map_') || key === 'worldmap_bg' || key.endsWith('_bg')) {
+                    this.load.image(key, `assets/backgrounds/${key}.webp`);
+                } else {
+                    this.load.image(key, `assets/enemies/${key.replace('enemy_', '')}.webp`);
+                }
             });
             this.load.once('complete', () => {
                 loading.destroy();
@@ -561,8 +535,11 @@ class WorldMapScene extends Phaser.Scene {
         this.releaseWorldTextures(targetKeys);
         this.currentWorld = worldIndex;
 
-        // 更新背景色
-        this.bgRect.setFillStyle(WORLDS[this.currentWorld].color);
+        // 切換各世界專屬底圖（無額外遮罩層）
+        if (this.bgImage && this.textures.exists(worldBgKey)) {
+            this.bgImage.setTexture(worldBgKey);
+            this.bgImage.setDisplaySize(this.scale.width, this.scale.height - 412);
+        }
 
         // 重繪關卡按鈕（Phaser 文字裝飾用）
         this.createStageButtons();
