@@ -163,8 +163,8 @@
         line.lineBetween(x - w / 2 + 8, lineY, x + w / 2 - 8, lineY);
 
         // 名稱列 — depth 11
-        const nameText = this.add.text(x, lineY + 10, char.name, {
-            fontSize: `${Math.max(40, Math.round(44 * scale))}px`,
+        const nameText = this.add.text(x, lineY + 6, char.name, {
+            fontSize: `${Math.max(30, Math.round(38 * scale))}px`,
             fontFamily: FONT,
             fontStyle: 'bold',
             color: '#f4f1e8',
@@ -174,15 +174,25 @@
         const maxNameWidth = w - Math.round(18 * scale);
         if (nameText.width > maxNameWidth) nameText.setScale(maxNameWidth / nameText.width);
 
-        // 底部 HP 條 — depth 12/13
+        // 底部 HP 條與數值 — depth 12/13/14
         let hpBarBg = null, hpBarTrail = null, hpBarFill = null;
-        const hpY = y + h / 2 - 18;
+        const hpY = y + h / 2 - 20;
         const hpW = w - 24;
-        hpBarBg = this.add.rectangle(x, hpY, hpW, 18, 0x333333).setOrigin(0.5).setDepth(12);
-        hpBarTrail = this.add.rectangle(x - hpW / 2, hpY, hpW, 14, 0xffc84a)
+        hpBarBg = this.add.rectangle(x, hpY, hpW, 24, 0x242c29).setOrigin(0.5).setDepth(12);
+        hpBarTrail = this.add.rectangle(x - hpW / 2, hpY, hpW, 20, 0xffc84a)
             .setOrigin(0, 0.5).setDepth(12);
         const hpColor = isEnemy ? 0xff4444 : 0x44ff44;
-        hpBarFill = this.add.rectangle(x - hpW / 2, hpY, hpW, 14, hpColor).setOrigin(0, 0.5).setDepth(13);
+        hpBarFill = this.add.rectangle(x - hpW / 2, hpY, hpW, 20, hpColor).setOrigin(0, 0.5).setDepth(13);
+        const initMaxHp = Math.max(1, Math.round(Number(char.maxHp) || 100));
+        const initHp = Math.max(0, Math.round(Number(isEnemy ? char.hp : (char.currentHp ?? char.maxHp)) ?? initMaxHp));
+        const hpText = this.add.text(x, hpY, `${initHp} / ${initMaxHp}`, {
+            fontSize: `${Math.max(18, Math.round(22 * scale))}px`,
+            fontFamily: FONT,
+            fontStyle: 'bold',
+            color: '#ffffff',
+            stroke: '#000000',
+            strokeThickness: Math.max(3, Math.round(4 * scale))
+        }).setOrigin(0.5).setDepth(14);
 
         let weaknessText = null;
         let roleText = null;
@@ -217,12 +227,12 @@
             }
         }
 
-        return { bg, sprite, line, nameText, hpBarBg, hpBarTrail, hpBarFill, weaknessText, roleText, x, y, w, h };
+        return { bg, sprite, line, nameText, hpBarBg, hpBarTrail, hpBarFill, hpText, weaknessText, roleText, x, y, w, h };
     }
 
     animateCardEntrance(card, index = 0) {
         if (!card) return;
-        const targets = [card.bg, card.sprite, card.line, card.nameText, card.hpBarBg, card.hpBarTrail, card.hpBarFill, card.weaknessText, card.roleText].filter(Boolean);
+        const targets = [card.bg, card.sprite, card.line, card.nameText, card.hpBarBg, card.hpBarTrail, card.hpBarFill, card.hpText, card.weaknessText, card.roleText].filter(Boolean);
         // 卡框、名稱與血條必須立即可見。iOS Safari 上把 Graphics、Text、Image
         // 混在同一個透明度 tween，偶爾會停留在 alpha=0。
         targets.forEach(target => target.setAlpha?.(1));
@@ -255,7 +265,7 @@
 
         const movable = [
             card.bg, card.sprite, card.line, card.nameText,
-            card.hpBarBg, card.hpBarTrail, card.hpBarFill, card.weaknessText, card.roleText
+            card.hpBarBg, card.hpBarTrail, card.hpBarFill, card.hpText, card.weaknessText, card.roleText
         ].filter(Boolean);
         const baseline = movable.map(target => ({ target, x: target.x }));
         const shakeToken = Symbol('card-shake');
@@ -467,6 +477,7 @@
         if (card.nameText) card.nameText.setAlpha(0.4);
         if (card.line) card.line.setAlpha(0.3);
         if (card.hpBarTrail) card.hpBarTrail.setAlpha(0.25);
+        if (card.hpText) card.hpText.setAlpha(0.45);
         if (card.weaknessText) card.weaknessText.setAlpha(0.2);
         if (card.roleText) card.roleText.setAlpha(0.2);
     }

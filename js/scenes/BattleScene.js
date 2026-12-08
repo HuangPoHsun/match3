@@ -581,12 +581,17 @@ class BattleScene extends Phaser.Scene {
     // 更新怪物卡片內的 HP 條
     _updateEnemyCardHp(card, current, max) {
         if (!card || !card.hpBarFill) return;
-        const pct = max > 0 ? Math.max(0, current / max) : 0;
+        const safeMax = Math.max(1, Math.round(Number(max) || 1));
+        const safeCurrent = Math.max(0, Math.round(Number(current) || 0));
+        const pct = Math.max(0, Math.min(1, safeCurrent / safeMax));
         const maxW = card.w - 24;
         const oldWidth = card.hpBarFill.width;
         card.hpBarFill.width = Math.floor(maxW * pct);
         const color = pct > 0.5 ? 0x44ff44 : (pct > 0.25 ? 0xffff44 : 0xff4444);
         card.hpBarFill.fillColor = color;
+        if (card.hpText) {
+            card.hpText.setText(`${safeCurrent} / ${safeMax}`);
+        }
         if (card.hpBarTrail) {
             card.hpBarTrail.width = Math.max(card.hpBarTrail.width || oldWidth, oldWidth);
             this.tweens.killTweensOf(card.hpBarTrail);

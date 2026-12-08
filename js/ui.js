@@ -40,8 +40,11 @@ const SFX = (() => {
         _lastPlayed.set(key, now);
         return true;
     };
+    const isMuted = () => (typeof isMatch3Muted === 'function'
+        ? isMatch3Muted()
+        : localStorage.getItem('match3Muted') === 'true');
     function playTone(freq, type, duration, vol = 0.3, fadeOut = true, delaySec = 0) {
-        if (localStorage.getItem('match3Muted') === 'true') return;
+        if (isMuted()) return;
         try {
             const ac = getCtx();
             const startTime = ac.currentTime + Math.max(0, delaySec);
@@ -60,7 +63,7 @@ const SFX = (() => {
 
     // 播放 .wav（允許短音效重疊播放，不互相打斷）；若不存在則跑 fallback
     function playWav(key, fallbackFn, volume = 0.5, config = {}) {
-        if (localStorage.getItem('match3Muted') === 'true') return;
+        if (isMuted()) return;
         if (!canPlay(key, config.cooldown ?? 40)) return;
         const soundKey = 'sfx_' + key;
         if (_scene?.cache?.audio?.exists(soundKey) && _scene?.sound?.play) {
@@ -126,7 +129,7 @@ const SFX = (() => {
             playWav('enemy_hit', () => this.impactNoise(2300, 0.12, 0.34), 0.46, { cooldown: 70 });
         },
         impactNoise(frequency = 2200, duration = 0.12, volume = 0.35, delaySec = 0) {
-            if (localStorage.getItem('match3Muted') === 'true') return;
+            if (isMuted()) return;
             try {
                 const ac = getCtx();
                 const t = ac.currentTime + Math.max(0, delaySec);
@@ -308,16 +311,16 @@ class GameUI {
         hud.fillStyle(0xd8c36e, 0.78);
         hud.fillRect(0, HUD_H - 5, W, 5);
 
-        this.scene.add.text(44, 40, 'BATTLE', {
-            fontSize: '30px', fontFamily: LATIN_DISPLAY_FONT, color: '#a8bdb2', letterSpacing: 4
+        this.scene.add.text(44, 38, 'BATTLE', {
+            fontSize: TYPE_SCALE.micro, fontFamily: LATIN_DISPLAY_FONT, color: '#a8bdb2', letterSpacing: 4
         }).setOrigin(0, 0.5).setDepth(21);
-        this.scene.add.text(W / 2, 40, 'MISSION', {
-            fontSize: '30px', fontFamily: LATIN_DISPLAY_FONT, color: '#a8bdb2', letterSpacing: 4
+        this.scene.add.text(W / 2, 38, 'MISSION', {
+            fontSize: TYPE_SCALE.micro, fontFamily: LATIN_DISPLAY_FONT, color: '#a8bdb2', letterSpacing: 4
         }).setOrigin(0.5, 0.5).setDepth(21);
 
         // 左：波次
         this.elements.waveText = this.scene.add.text(44, 102, '波次 1 / 1', {
-            fontSize: '42px', fontFamily: F, fontStyle: 'bold', color: '#f0f5f2'
+            fontSize: TYPE_SCALE.body, fontFamily: F, fontStyle: 'bold', color: '#f0f5f2'
         }).setOrigin(0, 0.5).setDepth(21);
 
         // 中：顯示真正的關卡編號與名稱，不再固定寫「第1關」。
@@ -325,19 +328,19 @@ class GameUI {
         const stageNumber = Number(String(stage?.id || 'stage_1').replace(/\D/g, '')) || 1;
         const stageLabel = `${String(stageNumber).padStart(2, '0')}  ·  ${stage?.name || '冒險'}`;
         this.elements.stageText = this.scene.add.text(W / 2, 102, stageLabel, {
-            fontSize: '44px', fontFamily: F, fontStyle: 'bold', color: '#f5da7b'
+            fontSize: TYPE_SCALE.body, fontFamily: F, fontStyle: 'bold', color: '#f5da7b'
         }).setOrigin(0.5, 0.5).setDepth(21);
 
         // 右：金幣顯示
         const gold = this.scene.charManager ? this.scene.charManager.getGold() : 0;
-        this.scene.add.text(W - 414, 40, 'REWARD', {
-            fontSize: '30px', fontFamily: LATIN_DISPLAY_FONT, color: '#a8bdb2', letterSpacing: 4
+        this.scene.add.text(W - 414, 38, 'REWARD', {
+            fontSize: TYPE_SCALE.micro, fontFamily: LATIN_DISPLAY_FONT, color: '#a8bdb2', letterSpacing: 4
         }).setOrigin(0, 0.5).setDepth(21);
         this.elements.goldText = this.scene.add.text(W - 414, 102, `${gold}`, {
-            fontSize: '42px', fontFamily: F, fontStyle: 'bold', color: '#f5da7b'
+            fontSize: TYPE_SCALE.body, fontFamily: F, fontStyle: 'bold', color: '#f5da7b'
         }).setOrigin(0, 0.5).setDepth(21);
         this.scene.add.text(W - 326, 102, '金幣', {
-            fontSize: '32px', fontFamily: F, color: '#c1d0c8'
+            fontSize: TYPE_SCALE.micro, fontFamily: F, color: '#c1d0c8'
         }).setOrigin(0, 0.5).setDepth(21);
 
         // 右：⏸ 暫停 + 🔊 靜音

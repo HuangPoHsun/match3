@@ -98,6 +98,7 @@ const MATCH3_STORAGE_KEYS = window.Match3SaveManager?.storageKeys || Object.free
 ]);
 
 function isMatch3Muted() {
+    if (typeof MATCH3_QUERY !== 'undefined' && MATCH3_QUERY.get('mute') === '1') return true;
     return localStorage.getItem('match3Muted') === 'true';
 }
 
