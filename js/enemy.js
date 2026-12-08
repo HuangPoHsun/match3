@@ -160,6 +160,7 @@ class Enemy {
             const cardTargets = [
                 this._card.bg, this._card.sprite, this._card.line,
                 this._card.nameText, this._card.hpBarBg, this._card.hpBarTrail, this._card.hpBarFill,
+                this._card.hpText,
                 this._card.weaknessText, this._card.roleText, this._card.hitArea
             ].filter(Boolean);
             this.scene.tweens.add({
@@ -224,7 +225,7 @@ class Enemy {
         // 清理卡片元素
         if (this._card) {
             const c = this._card;
-            [c.bg, c.sprite, c.line, c.nameText, c.hpBarBg, c.hpBarTrail, c.hpBarFill, c.weaknessText, c.roleText, c.hitArea].forEach(el => {
+            [c.bg, c.sprite, c.line, c.nameText, c.hpBarBg, c.hpBarTrail, c.hpBarFill, c.hpText, c.weaknessText, c.roleText, c.hitArea].forEach(el => {
                 if (el && el.destroy) el.destroy();
             });
             this._card = null;
