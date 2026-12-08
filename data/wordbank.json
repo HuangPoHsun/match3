@@ -1,0 +1,7065 @@
+[
+  {
+    "id": 1,
+    "word": "zero",
+    "meaning": "零",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 2,
+    "word": "one",
+    "meaning": "一",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 3,
+    "word": "two",
+    "meaning": "二",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 4,
+    "word": "three",
+    "meaning": "三",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 5,
+    "word": "four",
+    "meaning": "四",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 6,
+    "word": "five",
+    "meaning": "五",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 7,
+    "word": "six",
+    "meaning": "六",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 8,
+    "word": "seven",
+    "meaning": "七",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 9,
+    "word": "eight",
+    "meaning": "八",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 10,
+    "word": "nine",
+    "meaning": "九",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 11,
+    "word": "ten",
+    "meaning": "十",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 12,
+    "word": "eleven",
+    "meaning": "十一",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 13,
+    "word": "twelve",
+    "meaning": "十二",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 14,
+    "word": "thirteen",
+    "meaning": "十三",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 15,
+    "word": "fourteen",
+    "meaning": "十四",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 16,
+    "word": "fifteen",
+    "meaning": "十五",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 17,
+    "word": "sixteen",
+    "meaning": "十六",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 18,
+    "word": "seventeen",
+    "meaning": "十七",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 19,
+    "word": "eighteen",
+    "meaning": "十八",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 20,
+    "word": "nineteen",
+    "meaning": "十九",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 21,
+    "word": "twenty",
+    "meaning": "二十",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 22,
+    "word": "thirty",
+    "meaning": "三十",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 23,
+    "word": "forty",
+    "meaning": "四十",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 24,
+    "word": "fifty",
+    "meaning": "五十",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 25,
+    "word": "sixty",
+    "meaning": "六十",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 26,
+    "word": "seventy",
+    "meaning": "七十",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 27,
+    "word": "eighty",
+    "meaning": "八十",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 28,
+    "word": "ninety",
+    "meaning": "九十",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 29,
+    "word": "hundred",
+    "meaning": "百",
+    "level": 1,
+    "category": "number"
+  },
+  {
+    "id": 30,
+    "word": "i",
+    "meaning": "我",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 31,
+    "word": "you",
+    "meaning": "你",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 32,
+    "word": "we",
+    "meaning": "我們",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 33,
+    "word": "they",
+    "meaning": "他們",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 34,
+    "word": "he",
+    "meaning": "他",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 35,
+    "word": "she",
+    "meaning": "她",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 36,
+    "word": "it",
+    "meaning": "它",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 37,
+    "word": "my",
+    "meaning": "我的",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 38,
+    "word": "your",
+    "meaning": "你的",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 39,
+    "word": "his",
+    "meaning": "他的",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 40,
+    "word": "her",
+    "meaning": "她的",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 41,
+    "word": "its",
+    "meaning": "它的",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 42,
+    "word": "grandmother",
+    "meaning": "阿嬤",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 43,
+    "word": "grandfather",
+    "meaning": "阿公",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 44,
+    "word": "mother",
+    "meaning": "媽媽",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 45,
+    "word": "father",
+    "meaning": "爸爸",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 46,
+    "word": "sister",
+    "meaning": "姊妹",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 47,
+    "word": "brother",
+    "meaning": "兄弟",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 48,
+    "word": "baby",
+    "meaning": "嬰兒",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 49,
+    "word": "girl",
+    "meaning": "女孩",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 50,
+    "word": "boy",
+    "meaning": "男孩",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 51,
+    "word": "woman",
+    "meaning": "女人",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 52,
+    "word": "man",
+    "meaning": "男人",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 53,
+    "word": "cook",
+    "meaning": "廚師",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 54,
+    "word": "teacher",
+    "meaning": "老師",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 55,
+    "word": "student",
+    "meaning": "學生",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 56,
+    "word": "farmer",
+    "meaning": "農夫",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 57,
+    "word": "doctor",
+    "meaning": "醫生",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 58,
+    "word": "nurse",
+    "meaning": "護理師",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 59,
+    "word": "driver",
+    "meaning": "司機",
+    "level": 1,
+    "category": "people"
+  },
+  {
+    "id": 60,
+    "word": "head",
+    "meaning": "頭",
+    "level": 1,
+    "category": "body"
+  },
+  {
+    "id": 61,
+    "word": "hair",
+    "meaning": "頭髮",
+    "level": 1,
+    "category": "body"
+  },
+  {
+    "id": 62,
+    "word": "eye",
+    "meaning": "眼睛",
+    "level": 1,
+    "category": "body"
+  },
+  {
+    "id": 63,
+    "word": "ear",
+    "meaning": "耳朵",
+    "level": 1,
+    "category": "body"
+  },
+  {
+    "id": 64,
+    "word": "nose",
+    "meaning": "鼻子",
+    "level": 1,
+    "category": "body"
+  },
+  {
+    "id": 65,
+    "word": "mouth",
+    "meaning": "嘴巴",
+    "level": 1,
+    "category": "body"
+  },
+  {
+    "id": 66,
+    "word": "hand",
+    "meaning": "手",
+    "level": 1,
+    "category": "body"
+  },
+  {
+    "id": 67,
+    "word": "leg",
+    "meaning": "腿",
+    "level": 1,
+    "category": "body"
+  },
+  {
+    "id": 68,
+    "word": "foot",
+    "meaning": "腳",
+    "level": 1,
+    "category": "body"
+  },
+  {
+    "id": 69,
+    "word": "hat",
+    "meaning": "帽子",
+    "level": 1,
+    "category": "clothing"
+  },
+  {
+    "id": 70,
+    "word": "glasses",
+    "meaning": "眼鏡",
+    "level": 1,
+    "category": "clothing"
+  },
+  {
+    "id": 71,
+    "word": "shirt",
+    "meaning": "襯衫",
+    "level": 1,
+    "category": "clothing"
+  },
+  {
+    "id": 72,
+    "word": "shorts",
+    "meaning": "短褲",
+    "level": 1,
+    "category": "clothing"
+  },
+  {
+    "id": 73,
+    "word": "pants",
+    "meaning": "長褲",
+    "level": 1,
+    "category": "clothing"
+  },
+  {
+    "id": 74,
+    "word": "skirt",
+    "meaning": "裙子",
+    "level": 1,
+    "category": "clothing"
+  },
+  {
+    "id": 75,
+    "word": "dress",
+    "meaning": "洋裝",
+    "level": 1,
+    "category": "clothing"
+  },
+  {
+    "id": 76,
+    "word": "socks",
+    "meaning": "襪子",
+    "level": 1,
+    "category": "clothing"
+  },
+  {
+    "id": 77,
+    "word": "shoes",
+    "meaning": "鞋子",
+    "level": 1,
+    "category": "clothing"
+  },
+  {
+    "id": 78,
+    "word": "boots",
+    "meaning": "靴子",
+    "level": 1,
+    "category": "clothing"
+  },
+  {
+    "id": 79,
+    "word": "bear",
+    "meaning": "熊",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 80,
+    "word": "dog",
+    "meaning": "狗",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 81,
+    "word": "cat",
+    "meaning": "貓",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 82,
+    "word": "bird",
+    "meaning": "鳥",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 83,
+    "word": "rabbit",
+    "meaning": "兔子",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 84,
+    "word": "frog",
+    "meaning": "青蛙",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 85,
+    "word": "fish",
+    "meaning": "魚",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 86,
+    "word": "chicken",
+    "meaning": "雞",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 87,
+    "word": "turtle",
+    "meaning": "烏龜",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 88,
+    "word": "lion",
+    "meaning": "獅子",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 89,
+    "word": "tiger",
+    "meaning": "虎",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 90,
+    "word": "monkey",
+    "meaning": "猴子",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 91,
+    "word": "giraffe",
+    "meaning": "長頸鹿",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 92,
+    "word": "fox",
+    "meaning": "狐狸",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 93,
+    "word": "zebra",
+    "meaning": "斑馬",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 94,
+    "word": "pig",
+    "meaning": "豬",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 95,
+    "word": "elephant",
+    "meaning": "大象",
+    "level": 1,
+    "category": "animal"
+  },
+  {
+    "id": 96,
+    "word": "pen",
+    "meaning": "原子筆",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 97,
+    "word": "pencil",
+    "meaning": "鉛筆",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 98,
+    "word": "marker",
+    "meaning": "麥克筆",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 99,
+    "word": "eraser",
+    "meaning": "橡皮擦",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 100,
+    "word": "ruler",
+    "meaning": "尺",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 101,
+    "word": "book",
+    "meaning": "書",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 102,
+    "word": "bag",
+    "meaning": "袋子",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 103,
+    "word": "desk",
+    "meaning": "書桌",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 104,
+    "word": "table",
+    "meaning": "餐桌",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 105,
+    "word": "chair",
+    "meaning": "椅子",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 106,
+    "word": "crayon",
+    "meaning": "蠟筆",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 107,
+    "word": "box",
+    "meaning": "箱子",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 108,
+    "word": "door",
+    "meaning": "門",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 109,
+    "word": "window",
+    "meaning": "窗戶",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 110,
+    "word": "picture",
+    "meaning": "圖片",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 111,
+    "word": "TV",
+    "meaning": "電視",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 112,
+    "word": "sofa",
+    "meaning": "沙發",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 113,
+    "word": "light",
+    "meaning": "光",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 114,
+    "word": "bed",
+    "meaning": "床",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 115,
+    "word": "lamp",
+    "meaning": "燈",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 116,
+    "word": "clock",
+    "meaning": "時鐘",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 117,
+    "word": "cell phone",
+    "meaning": "手機",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 118,
+    "word": "video game",
+    "meaning": "電動",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 119,
+    "word": "computer",
+    "meaning": "電腦",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 120,
+    "word": "cup",
+    "meaning": "杯子",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 121,
+    "word": "mug",
+    "meaning": "馬克杯",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 122,
+    "word": "bowl",
+    "meaning": "碗",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 123,
+    "word": "ball",
+    "meaning": "球",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 124,
+    "word": "yo-yo",
+    "meaning": "溜溜球",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 125,
+    "word": "bat",
+    "meaning": "球棒",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 126,
+    "word": "robot",
+    "meaning": "機器人",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 127,
+    "word": "kite",
+    "meaning": "風箏",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 128,
+    "word": "doll",
+    "meaning": "娃娃",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 129,
+    "word": "mop",
+    "meaning": "拖把",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 130,
+    "word": "map",
+    "meaning": "地圖",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 131,
+    "word": "weather",
+    "meaning": "天氣",
+    "level": 1,
+    "category": "nature"
+  },
+  {
+    "id": 132,
+    "word": "sun",
+    "meaning": "太陽",
+    "level": 1,
+    "category": "nature"
+  },
+  {
+    "id": 133,
+    "word": "cloud",
+    "meaning": "雲",
+    "level": 1,
+    "category": "nature"
+  },
+  {
+    "id": 134,
+    "word": "wind",
+    "meaning": "風",
+    "level": 1,
+    "category": "nature"
+  },
+  {
+    "id": 135,
+    "word": "rain",
+    "meaning": "雨",
+    "level": 1,
+    "category": "nature"
+  },
+  {
+    "id": 136,
+    "word": "snow",
+    "meaning": "雪",
+    "level": 1,
+    "category": "nature"
+  },
+  {
+    "id": 137,
+    "word": "river",
+    "meaning": "河",
+    "level": 1,
+    "category": "nature"
+  },
+  {
+    "id": 138,
+    "word": "flower",
+    "meaning": "花",
+    "level": 1,
+    "category": "nature"
+  },
+  {
+    "id": 139,
+    "word": "grass",
+    "meaning": "草",
+    "level": 1,
+    "category": "nature"
+  },
+  {
+    "id": 140,
+    "word": "tree",
+    "meaning": "樹",
+    "level": 1,
+    "category": "nature"
+  },
+  {
+    "id": 141,
+    "word": "bicycle",
+    "meaning": "腳踏車",
+    "level": 1,
+    "category": "transport"
+  },
+  {
+    "id": 142,
+    "word": "car",
+    "meaning": "車",
+    "level": 1,
+    "category": "transport"
+  },
+  {
+    "id": 143,
+    "word": "bus",
+    "meaning": "公車",
+    "level": 1,
+    "category": "transport"
+  },
+  {
+    "id": 144,
+    "word": "train",
+    "meaning": "火車",
+    "level": 1,
+    "category": "transport"
+  },
+  {
+    "id": 145,
+    "word": "taxi",
+    "meaning": "計程車",
+    "level": 1,
+    "category": "transport"
+  },
+  {
+    "id": 146,
+    "word": "breakfast",
+    "meaning": "早餐",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 147,
+    "word": "lunch",
+    "meaning": "午餐",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 148,
+    "word": "dinner",
+    "meaning": "晚餐",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 149,
+    "word": "cookie",
+    "meaning": "餅乾",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 150,
+    "word": "ice cream",
+    "meaning": "冰淇淋",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 151,
+    "word": "candy",
+    "meaning": "糖果",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 152,
+    "word": "hamburger",
+    "meaning": "漢堡",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 153,
+    "word": "hot dog",
+    "meaning": "熱狗",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 154,
+    "word": "pizza",
+    "meaning": "比薩",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 155,
+    "word": "bread",
+    "meaning": "麵包",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 156,
+    "word": "sandwich",
+    "meaning": "三明治",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 157,
+    "word": "cake",
+    "meaning": "蛋糕",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 158,
+    "word": "rice",
+    "meaning": "飯",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 159,
+    "word": "noodles",
+    "meaning": "麵",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 160,
+    "word": "spaghetti",
+    "meaning": "義大利麵",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 161,
+    "word": "tea",
+    "meaning": "茶",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 162,
+    "word": "coke",
+    "meaning": "可樂",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 163,
+    "word": "soda",
+    "meaning": "汽水",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 164,
+    "word": "water",
+    "meaning": "水",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 165,
+    "word": "juice",
+    "meaning": "果汁",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 166,
+    "word": "milk",
+    "meaning": "牛奶",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 167,
+    "word": "egg",
+    "meaning": "蛋",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 168,
+    "word": "ham",
+    "meaning": "火腿",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 169,
+    "word": "salad",
+    "meaning": "沙拉",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 170,
+    "word": "tomato",
+    "meaning": "番茄",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 171,
+    "word": "banana",
+    "meaning": "香蕉",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 172,
+    "word": "apple",
+    "meaning": "蘋果",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 173,
+    "word": "pear",
+    "meaning": "梨子",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 174,
+    "word": "grape",
+    "meaning": "葡萄",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 175,
+    "word": "peach",
+    "meaning": "桃子",
+    "level": 1,
+    "category": "food"
+  },
+  {
+    "id": 176,
+    "word": "home",
+    "meaning": "家",
+    "level": 1,
+    "category": "places"
+  },
+  {
+    "id": 177,
+    "word": "school",
+    "meaning": "學校",
+    "level": 1,
+    "category": "places"
+  },
+  {
+    "id": 178,
+    "word": "park",
+    "meaning": "公園",
+    "level": 1,
+    "category": "places"
+  },
+  {
+    "id": 179,
+    "word": "zoo",
+    "meaning": "動物園",
+    "level": 1,
+    "category": "places"
+  },
+  {
+    "id": 180,
+    "word": "store",
+    "meaning": "商店",
+    "level": 1,
+    "category": "places"
+  },
+  {
+    "id": 181,
+    "word": "shop",
+    "meaning": "商店",
+    "level": 1,
+    "category": "places"
+  },
+  {
+    "id": 182,
+    "word": "house",
+    "meaning": "房子",
+    "level": 1,
+    "category": "places"
+  },
+  {
+    "id": 183,
+    "word": "garage",
+    "meaning": "車庫",
+    "level": 1,
+    "category": "places"
+  },
+  {
+    "id": 184,
+    "word": "living room",
+    "meaning": "客廳",
+    "level": 1,
+    "category": "places"
+  },
+  {
+    "id": 185,
+    "word": "dining room",
+    "meaning": "飯廳",
+    "level": 1,
+    "category": "places"
+  },
+  {
+    "id": 186,
+    "word": "kitchen",
+    "meaning": "廚房",
+    "level": 1,
+    "category": "places"
+  },
+  {
+    "id": 187,
+    "word": "bedroom",
+    "meaning": "臥室",
+    "level": 1,
+    "category": "places"
+  },
+  {
+    "id": 188,
+    "word": "bathroom",
+    "meaning": "浴室",
+    "level": 1,
+    "category": "places"
+  },
+  {
+    "id": 189,
+    "word": "yard",
+    "meaning": "庭院",
+    "level": 1,
+    "category": "places"
+  },
+  {
+    "id": 190,
+    "word": "garden",
+    "meaning": "花園",
+    "level": 1,
+    "category": "places"
+  },
+  {
+    "id": 191,
+    "word": "o'clock",
+    "meaning": "點鐘",
+    "level": 1,
+    "category": "time"
+  },
+  {
+    "id": 192,
+    "word": "now",
+    "meaning": "現在",
+    "level": 1,
+    "category": "time"
+  },
+  {
+    "id": 193,
+    "word": "morning",
+    "meaning": "早上",
+    "level": 1,
+    "category": "time"
+  },
+  {
+    "id": 194,
+    "word": "afternoon",
+    "meaning": "下午",
+    "level": 1,
+    "category": "time"
+  },
+  {
+    "id": 195,
+    "word": "evening",
+    "meaning": "傍晚",
+    "level": 1,
+    "category": "time"
+  },
+  {
+    "id": 196,
+    "word": "night",
+    "meaning": "晚上",
+    "level": 1,
+    "category": "time"
+  },
+  {
+    "id": 197,
+    "word": "today",
+    "meaning": "今天",
+    "level": 1,
+    "category": "time"
+  },
+  {
+    "id": 198,
+    "word": "Sunday",
+    "meaning": "星期天",
+    "level": 1,
+    "category": "time"
+  },
+  {
+    "id": 199,
+    "word": "Monday",
+    "meaning": "星期一",
+    "level": 1,
+    "category": "time"
+  },
+  {
+    "id": 200,
+    "word": "Tuesday",
+    "meaning": "星期二",
+    "level": 1,
+    "category": "time"
+  },
+  {
+    "id": 201,
+    "word": "Wednesday",
+    "meaning": "星期三",
+    "level": 1,
+    "category": "time"
+  },
+  {
+    "id": 202,
+    "word": "Thursday",
+    "meaning": "星期四",
+    "level": 1,
+    "category": "time"
+  },
+  {
+    "id": 203,
+    "word": "Friday",
+    "meaning": "星期五",
+    "level": 1,
+    "category": "time"
+  },
+  {
+    "id": 204,
+    "word": "Saturday",
+    "meaning": "星期六",
+    "level": 1,
+    "category": "time"
+  },
+  {
+    "id": 205,
+    "word": "red",
+    "meaning": "紅色",
+    "level": 1,
+    "category": "color"
+  },
+  {
+    "id": 206,
+    "word": "blue",
+    "meaning": "藍色",
+    "level": 1,
+    "category": "color"
+  },
+  {
+    "id": 207,
+    "word": "yellow",
+    "meaning": "黃色",
+    "level": 1,
+    "category": "color"
+  },
+  {
+    "id": 208,
+    "word": "green",
+    "meaning": "綠色",
+    "level": 1,
+    "category": "color"
+  },
+  {
+    "id": 209,
+    "word": "orange",
+    "meaning": "橘色",
+    "level": 1,
+    "category": "color"
+  },
+  {
+    "id": 210,
+    "word": "purple",
+    "meaning": "紫色",
+    "level": 1,
+    "category": "color"
+  },
+  {
+    "id": 211,
+    "word": "pink",
+    "meaning": "粉紅色",
+    "level": 1,
+    "category": "color"
+  },
+  {
+    "id": 212,
+    "word": "white",
+    "meaning": "白色",
+    "level": 1,
+    "category": "color"
+  },
+  {
+    "id": 213,
+    "word": "black",
+    "meaning": "黑色",
+    "level": 1,
+    "category": "color"
+  },
+  {
+    "id": 214,
+    "word": "brown",
+    "meaning": "棕色",
+    "level": 1,
+    "category": "color"
+  },
+  {
+    "id": 215,
+    "word": "gray",
+    "meaning": "灰色",
+    "level": 1,
+    "category": "color"
+  },
+  {
+    "id": 216,
+    "word": "hello",
+    "meaning": "你好",
+    "level": 1,
+    "category": "other"
+  },
+  {
+    "id": 217,
+    "word": "hi",
+    "meaning": "嗨",
+    "level": 1,
+    "category": "other"
+  },
+  {
+    "id": 218,
+    "word": "bye",
+    "meaning": "再見",
+    "level": 1,
+    "category": "other"
+  },
+  {
+    "id": 219,
+    "word": "yes",
+    "meaning": "是的",
+    "level": 1,
+    "category": "other"
+  },
+  {
+    "id": 220,
+    "word": "no",
+    "meaning": "不",
+    "level": 1,
+    "category": "other"
+  },
+  {
+    "id": 221,
+    "word": "please",
+    "meaning": "請",
+    "level": 1,
+    "category": "other"
+  },
+  {
+    "id": 222,
+    "word": "thank you",
+    "meaning": "謝謝",
+    "level": 1,
+    "category": "other"
+  },
+  {
+    "id": 223,
+    "word": "sorry",
+    "meaning": "對不起",
+    "level": 1,
+    "category": "other"
+  },
+  {
+    "id": 224,
+    "word": "welcome",
+    "meaning": "歡迎",
+    "level": 1,
+    "category": "other"
+  },
+  {
+    "id": 225,
+    "word": "be",
+    "meaning": "是",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 226,
+    "word": "do",
+    "meaning": "做",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 227,
+    "word": "can",
+    "meaning": "能",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 228,
+    "word": "may",
+    "meaning": "可能",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 229,
+    "word": "must",
+    "meaning": "必須",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 230,
+    "word": "will",
+    "meaning": "將",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 231,
+    "word": "should",
+    "meaning": "應該",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 232,
+    "word": "have",
+    "meaning": "有",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 233,
+    "word": "like",
+    "meaning": "喜歡",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 234,
+    "word": "meet",
+    "meaning": "遇見",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 235,
+    "word": "share",
+    "meaning": "分享",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 236,
+    "word": "this",
+    "meaning": "這個",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 237,
+    "word": "that",
+    "meaning": "那個",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 238,
+    "word": "these",
+    "meaning": "這些",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 239,
+    "word": "those",
+    "meaning": "那些",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 240,
+    "word": "what",
+    "meaning": "什麼",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 241,
+    "word": "when",
+    "meaning": "何時",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 242,
+    "word": "where",
+    "meaning": "哪裡",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 243,
+    "word": "which",
+    "meaning": "哪一個",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 244,
+    "word": "how",
+    "meaning": "如何",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 245,
+    "word": "why",
+    "meaning": "為什麼",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 246,
+    "word": "who",
+    "meaning": "誰",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 247,
+    "word": "and",
+    "meaning": "和",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 248,
+    "word": "or",
+    "meaning": "或",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 249,
+    "word": "but",
+    "meaning": "但是",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 250,
+    "word": "because",
+    "meaning": "因為",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 251,
+    "word": "if",
+    "meaning": "如果",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 252,
+    "word": "very",
+    "meaning": "非常",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 253,
+    "word": "also",
+    "meaning": "也",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 254,
+    "word": "never",
+    "meaning": "從不",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 255,
+    "word": "always",
+    "meaning": "總是",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 256,
+    "word": "sometimes",
+    "meaning": "有時候",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 257,
+    "word": "often",
+    "meaning": "時常",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 258,
+    "word": "usually",
+    "meaning": "通常",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 259,
+    "word": "tooth",
+    "meaning": "牙齒",
+    "level": 2,
+    "category": "body"
+  },
+  {
+    "id": 260,
+    "word": "body",
+    "meaning": "身體",
+    "level": 2,
+    "category": "body"
+  },
+  {
+    "id": 261,
+    "word": "neck",
+    "meaning": "脖子",
+    "level": 2,
+    "category": "body"
+  },
+  {
+    "id": 262,
+    "word": "shoulder",
+    "meaning": "肩膀",
+    "level": 2,
+    "category": "body"
+  },
+  {
+    "id": 263,
+    "word": "arm",
+    "meaning": "手臂",
+    "level": 2,
+    "category": "body"
+  },
+  {
+    "id": 264,
+    "word": "finger",
+    "meaning": "手指",
+    "level": 2,
+    "category": "body"
+  },
+  {
+    "id": 265,
+    "word": "heart",
+    "meaning": "心臟",
+    "level": 2,
+    "category": "body"
+  },
+  {
+    "id": 266,
+    "word": "stomach",
+    "meaning": "胃",
+    "level": 2,
+    "category": "body"
+  },
+  {
+    "id": 267,
+    "word": "knee",
+    "meaning": "膝蓋",
+    "level": 2,
+    "category": "body"
+  },
+  {
+    "id": 268,
+    "word": "see",
+    "meaning": "看見",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 269,
+    "word": "look",
+    "meaning": "看起來",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 270,
+    "word": "hear",
+    "meaning": "聽見",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 271,
+    "word": "listen",
+    "meaning": "聆聽",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 272,
+    "word": "smell",
+    "meaning": "聞",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 273,
+    "word": "say",
+    "meaning": "說",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 274,
+    "word": "speak",
+    "meaning": "講話",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 275,
+    "word": "talk",
+    "meaning": "談話",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 276,
+    "word": "tell",
+    "meaning": "告訴",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 277,
+    "word": "walk",
+    "meaning": "走路",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 278,
+    "word": "sit",
+    "meaning": "坐",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 279,
+    "word": "think",
+    "meaning": "思考",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 280,
+    "word": "smile",
+    "meaning": "微笑",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 281,
+    "word": "laugh",
+    "meaning": "笑",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 282,
+    "word": "hold",
+    "meaning": "握住",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 283,
+    "word": "touch",
+    "meaning": "觸碰",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 284,
+    "word": "time",
+    "meaning": "時間",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 285,
+    "word": "minute",
+    "meaning": "分鐘",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 286,
+    "word": "hour",
+    "meaning": "小時",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 287,
+    "word": "noon",
+    "meaning": "中午",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 288,
+    "word": "tonight",
+    "meaning": "今晚",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 289,
+    "word": "day",
+    "meaning": "天",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 290,
+    "word": "week",
+    "meaning": "星期",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 291,
+    "word": "month",
+    "meaning": "月",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 292,
+    "word": "year",
+    "meaning": "年",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 293,
+    "word": "yesterday",
+    "meaning": "昨天",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 294,
+    "word": "tomorrow",
+    "meaning": "明天",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 295,
+    "word": "weekend",
+    "meaning": "週末",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 296,
+    "word": "January",
+    "meaning": "一月",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 297,
+    "word": "February",
+    "meaning": "二月",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 298,
+    "word": "March",
+    "meaning": "三月",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 299,
+    "word": "April",
+    "meaning": "四月",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 300,
+    "word": "June",
+    "meaning": "六月",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 301,
+    "word": "July",
+    "meaning": "七月",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 302,
+    "word": "August",
+    "meaning": "八月",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 303,
+    "word": "September",
+    "meaning": "九月",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 304,
+    "word": "October",
+    "meaning": "十月",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 305,
+    "word": "November",
+    "meaning": "十一月",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 306,
+    "word": "December",
+    "meaning": "十二月",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 307,
+    "word": "spring",
+    "meaning": "春天",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 308,
+    "word": "summer",
+    "meaning": "夏天",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 309,
+    "word": "autumn",
+    "meaning": "秋天",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 310,
+    "word": "winter",
+    "meaning": "冬天",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 311,
+    "word": "season",
+    "meaning": "季節",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 312,
+    "word": "birthday",
+    "meaning": "生日",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 313,
+    "word": "holiday",
+    "meaning": "節日",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 314,
+    "word": "vacation",
+    "meaning": "假期",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 315,
+    "word": "Christmas",
+    "meaning": "聖誕節",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 316,
+    "word": "gift",
+    "meaning": "禮物",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 317,
+    "word": "festival",
+    "meaning": "節慶",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 318,
+    "word": "before",
+    "meaning": "以前",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 319,
+    "word": "after",
+    "meaning": "之後",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 320,
+    "word": "early",
+    "meaning": "早",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 321,
+    "word": "late",
+    "meaning": "晚",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 322,
+    "word": "already",
+    "meaning": "已經",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 323,
+    "word": "still",
+    "meaning": "仍然",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 324,
+    "word": "soon",
+    "meaning": "不久",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 325,
+    "word": "finally",
+    "meaning": "最後",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 326,
+    "word": "again",
+    "meaning": "再一次",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 327,
+    "word": "once",
+    "meaning": "一次",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 328,
+    "word": "apartment",
+    "meaning": "公寓",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 329,
+    "word": "room",
+    "meaning": "房間",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 330,
+    "word": "floor",
+    "meaning": "地板",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 331,
+    "word": "wall",
+    "meaning": "牆壁",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 332,
+    "word": "towel",
+    "meaning": "毛巾",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 333,
+    "word": "couch",
+    "meaning": "睡椅",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 334,
+    "word": "machine",
+    "meaning": "機器",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 335,
+    "word": "telephone",
+    "meaning": "電話",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 336,
+    "word": "fan",
+    "meaning": "電風扇",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 337,
+    "word": "piano",
+    "meaning": "鋼琴",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 338,
+    "word": "radio",
+    "meaning": "收音機",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 339,
+    "word": "refrigerator",
+    "meaning": "冰箱",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 340,
+    "word": "bath",
+    "meaning": "洗澡",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 341,
+    "word": "knock",
+    "meaning": "敲打",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 342,
+    "word": "build",
+    "meaning": "建造",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 343,
+    "word": "fix",
+    "meaning": "修理",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 344,
+    "word": "call",
+    "meaning": "打電話",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 345,
+    "word": "menu",
+    "meaning": "菜單",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 346,
+    "word": "food",
+    "meaning": "食物",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 347,
+    "word": "meal",
+    "meaning": "一餐",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 348,
+    "word": "pie",
+    "meaning": "派",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 349,
+    "word": "meat",
+    "meaning": "肉",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 350,
+    "word": "beef",
+    "meaning": "牛肉",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 351,
+    "word": "pork",
+    "meaning": "豬肉",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 352,
+    "word": "steak",
+    "meaning": "牛排",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 353,
+    "word": "butter",
+    "meaning": "奶油",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 354,
+    "word": "cheese",
+    "meaning": "起士",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 355,
+    "word": "salt",
+    "meaning": "鹽巴",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 356,
+    "word": "sugar",
+    "meaning": "糖",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 357,
+    "word": "oil",
+    "meaning": "油",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 358,
+    "word": "snack",
+    "meaning": "點心",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 359,
+    "word": "chocolate",
+    "meaning": "巧克力",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 360,
+    "word": "popcorn",
+    "meaning": "爆米花",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 361,
+    "word": "lemon",
+    "meaning": "檸檬",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 362,
+    "word": "coffee",
+    "meaning": "咖啡",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 363,
+    "word": "soup",
+    "meaning": "湯",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 364,
+    "word": "bottle",
+    "meaning": "瓶子",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 365,
+    "word": "knife",
+    "meaning": "刀",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 366,
+    "word": "glass",
+    "meaning": "玻璃杯",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 367,
+    "word": "spoon",
+    "meaning": "湯匙",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 368,
+    "word": "fork",
+    "meaning": "叉子",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 369,
+    "word": "chopsticks",
+    "meaning": "筷子",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 370,
+    "word": "guava",
+    "meaning": "芭樂",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 371,
+    "word": "papaya",
+    "meaning": "木瓜",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 372,
+    "word": "strawberry",
+    "meaning": "草莓",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 373,
+    "word": "watermelon",
+    "meaning": "西瓜",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 374,
+    "word": "pineapple",
+    "meaning": "鳳梨",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 375,
+    "word": "kiwi",
+    "meaning": "奇異果",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 376,
+    "word": "mango",
+    "meaning": "芒果",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 377,
+    "word": "fruit",
+    "meaning": "水果",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 378,
+    "word": "vegetable",
+    "meaning": "蔬菜",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 379,
+    "word": "hungry",
+    "meaning": "飢餓的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 380,
+    "word": "thirsty",
+    "meaning": "口渴的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 381,
+    "word": "delicious",
+    "meaning": "美味的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 382,
+    "word": "sweet",
+    "meaning": "甜的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 383,
+    "word": "hot",
+    "meaning": "熱的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 384,
+    "word": "fresh",
+    "meaning": "新鮮的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 385,
+    "word": "full",
+    "meaning": "吃飽的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 386,
+    "word": "eat",
+    "meaning": "吃",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 387,
+    "word": "drink",
+    "meaning": "喝",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 388,
+    "word": "order",
+    "meaning": "點餐",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 389,
+    "word": "taste",
+    "meaning": "嚐",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 390,
+    "word": "bite",
+    "meaning": "咬",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 391,
+    "word": "begin",
+    "meaning": "開始",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 392,
+    "word": "start",
+    "meaning": "開始",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 393,
+    "word": "stop",
+    "meaning": "停",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 394,
+    "word": "end",
+    "meaning": "結束",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 395,
+    "word": "give",
+    "meaning": "給",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 396,
+    "word": "take",
+    "meaning": "拿",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 397,
+    "word": "open",
+    "meaning": "打開",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 398,
+    "word": "close",
+    "meaning": "關上",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 399,
+    "word": "remember",
+    "meaning": "記得",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 400,
+    "word": "forget",
+    "meaning": "忘記",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 401,
+    "word": "help",
+    "meaning": "幫助",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 402,
+    "word": "want",
+    "meaning": "要",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 403,
+    "word": "make",
+    "meaning": "做",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 404,
+    "word": "get",
+    "meaning": "得到",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 405,
+    "word": "grow",
+    "meaning": "成長",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 406,
+    "word": "fall",
+    "meaning": "掉落",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 407,
+    "word": "keep",
+    "meaning": "保持",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 408,
+    "word": "stay",
+    "meaning": "停留",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 409,
+    "word": "let",
+    "meaning": "讓",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 410,
+    "word": "join",
+    "meaning": "參加",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 411,
+    "word": "cut",
+    "meaning": "割",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 412,
+    "word": "borrow",
+    "meaning": "借用",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 413,
+    "word": "lend",
+    "meaning": "借給",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 414,
+    "word": "turn",
+    "meaning": "轉動",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 415,
+    "word": "special",
+    "meaning": "特別的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 416,
+    "word": "different",
+    "meaning": "不同的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 417,
+    "word": "same",
+    "meaning": "相同的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 418,
+    "word": "easy",
+    "meaning": "簡單的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 419,
+    "word": "difficult",
+    "meaning": "困難的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 420,
+    "word": "safe",
+    "meaning": "安全的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 421,
+    "word": "dangerous",
+    "meaning": "危險的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 422,
+    "word": "common",
+    "meaning": "普通的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 423,
+    "word": "helpful",
+    "meaning": "有用的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 424,
+    "word": "real",
+    "meaning": "真正的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 425,
+    "word": "true",
+    "meaning": "真實的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 426,
+    "word": "basic",
+    "meaning": "基本的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 427,
+    "word": "classroom",
+    "meaning": "教室",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 428,
+    "word": "playground",
+    "meaning": "操場",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 429,
+    "word": "lesson",
+    "meaning": "課程",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 430,
+    "word": "rule",
+    "meaning": "規定",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 431,
+    "word": "group",
+    "meaning": "團體",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 432,
+    "word": "blackboard",
+    "meaning": "黑板",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 433,
+    "word": "chalk",
+    "meaning": "粉筆",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 434,
+    "word": "math",
+    "meaning": "數學",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 435,
+    "word": "paper",
+    "meaning": "紙",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 436,
+    "word": "dictionary",
+    "meaning": "字典",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 437,
+    "word": "word",
+    "meaning": "單字",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 438,
+    "word": "homework",
+    "meaning": "家庭作業",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 439,
+    "word": "knowledge",
+    "meaning": "知識",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 440,
+    "word": "workbook",
+    "meaning": "習作本",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 441,
+    "word": "example",
+    "meaning": "例子",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 442,
+    "word": "English",
+    "meaning": "英文",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 443,
+    "word": "sentence",
+    "meaning": "句子",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 444,
+    "word": "history",
+    "meaning": "歷史",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 445,
+    "word": "answer",
+    "meaning": "答案",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 446,
+    "word": "language",
+    "meaning": "語言",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 447,
+    "word": "PE",
+    "meaning": "體育課",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 448,
+    "word": "notebook",
+    "meaning": "筆記本",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 449,
+    "word": "scissors",
+    "meaning": "剪刀",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 450,
+    "word": "glue",
+    "meaning": "膠水",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 451,
+    "word": "colored pencil",
+    "meaning": "色鉛筆",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 452,
+    "word": "test",
+    "meaning": "測驗",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 453,
+    "word": "ask",
+    "meaning": "詢問",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 454,
+    "word": "learn",
+    "meaning": "學習",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 455,
+    "word": "teach",
+    "meaning": "教導",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 456,
+    "word": "read",
+    "meaning": "閱讀",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 457,
+    "word": "write",
+    "meaning": "寫",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 458,
+    "word": "study",
+    "meaning": "研讀",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 459,
+    "word": "pass",
+    "meaning": "及格",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 460,
+    "word": "check",
+    "meaning": "檢查",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 461,
+    "word": "finish",
+    "meaning": "完成",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 462,
+    "word": "enter",
+    "meaning": "進入",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 463,
+    "word": "copy",
+    "meaning": "複製",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 464,
+    "word": "prepare",
+    "meaning": "準備",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 465,
+    "word": "know",
+    "meaning": "知道",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 466,
+    "word": "spell",
+    "meaning": "拼單字",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 467,
+    "word": "repeat",
+    "meaning": "重複",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 468,
+    "word": "understand",
+    "meaning": "了解",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 469,
+    "word": "correct",
+    "meaning": "正確的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 470,
+    "word": "wrong",
+    "meaning": "錯誤的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 471,
+    "word": "excellent",
+    "meaning": "傑出的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 472,
+    "word": "ready",
+    "meaning": "準備好的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 473,
+    "word": "grade",
+    "meaning": "成績",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 474,
+    "word": "question",
+    "meaning": "疑問",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 475,
+    "word": "mistake",
+    "meaning": "錯誤",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 476,
+    "word": "problem",
+    "meaning": "問題",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 477,
+    "word": "fact",
+    "meaning": "事實",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 478,
+    "word": "friend",
+    "meaning": "朋友",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 479,
+    "word": "classmate",
+    "meaning": "同班同學",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 480,
+    "word": "person",
+    "meaning": "人",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 481,
+    "word": "teenager",
+    "meaning": "青少年",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 482,
+    "word": "stranger",
+    "meaning": "陌生人",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 483,
+    "word": "foreigner",
+    "meaning": "外國人",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 484,
+    "word": "name",
+    "meaning": "名字",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 485,
+    "word": "family",
+    "meaning": "家庭",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 486,
+    "word": "parent",
+    "meaning": "父母",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 487,
+    "word": "child",
+    "meaning": "小孩",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 488,
+    "word": "age",
+    "meaning": "年齡",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 489,
+    "word": "beautiful",
+    "meaning": "美麗的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 490,
+    "word": "cute",
+    "meaning": "可愛的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 491,
+    "word": "handsome",
+    "meaning": "英俊的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 492,
+    "word": "tall",
+    "meaning": "高大的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 493,
+    "word": "short",
+    "meaning": "矮的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 494,
+    "word": "thin",
+    "meaning": "瘦的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 495,
+    "word": "fat",
+    "meaning": "胖的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 496,
+    "word": "strong",
+    "meaning": "強壯的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 497,
+    "word": "old",
+    "meaning": "老的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 498,
+    "word": "young",
+    "meaning": "年輕的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 499,
+    "word": "healthy",
+    "meaning": "健康的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 500,
+    "word": "funny",
+    "meaning": "有趣的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 501,
+    "word": "kind",
+    "meaning": "親切的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 502,
+    "word": "friendly",
+    "meaning": "友善的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 503,
+    "word": "nice",
+    "meaning": "好的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 504,
+    "word": "quiet",
+    "meaning": "安靜的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 505,
+    "word": "shy",
+    "meaning": "害羞的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 506,
+    "word": "busy",
+    "meaning": "忙碌的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 507,
+    "word": "lazy",
+    "meaning": "懶惰的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 508,
+    "word": "smart",
+    "meaning": "聰明的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 509,
+    "word": "hard-working",
+    "meaning": "勤勉的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 510,
+    "word": "boring",
+    "meaning": "無聊的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 511,
+    "word": "polite",
+    "meaning": "有禮貌的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 512,
+    "word": "honest",
+    "meaning": "誠實的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 513,
+    "word": "careful",
+    "meaning": "小心的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 514,
+    "word": "crazy",
+    "meaning": "瘋狂的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 515,
+    "word": "serious",
+    "meaning": "嚴肅的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 516,
+    "word": "wise",
+    "meaning": "有智慧的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 517,
+    "word": "popular",
+    "meaning": "受歡迎的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 518,
+    "word": "rich",
+    "meaning": "有錢的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 519,
+    "word": "poor",
+    "meaning": "貧窮的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 520,
+    "word": "famous",
+    "meaning": "有名的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 521,
+    "word": "heavy",
+    "meaning": "重的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 522,
+    "word": "long",
+    "meaning": "長的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 523,
+    "word": "good",
+    "meaning": "好的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 524,
+    "word": "bad",
+    "meaning": "壞的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 525,
+    "word": "airport",
+    "meaning": "機場",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 526,
+    "word": "hospital",
+    "meaning": "醫院",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 527,
+    "word": "library",
+    "meaning": "圖書館",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 528,
+    "word": "church",
+    "meaning": "教堂",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 529,
+    "word": "restaurant",
+    "meaning": "餐廳",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 530,
+    "word": "hotel",
+    "meaning": "旅館",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 531,
+    "word": "office",
+    "meaning": "辦公室",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 532,
+    "word": "market",
+    "meaning": "市場",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 533,
+    "word": "street",
+    "meaning": "街道",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 534,
+    "word": "city",
+    "meaning": "城市",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 535,
+    "word": "country",
+    "meaning": "國家",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 536,
+    "word": "island",
+    "meaning": "島嶼",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 537,
+    "word": "mountain",
+    "meaning": "山",
+    "level": 2,
+    "category": "nature"
+  },
+  {
+    "id": 538,
+    "word": "sea",
+    "meaning": "海",
+    "level": 2,
+    "category": "nature"
+  },
+  {
+    "id": 539,
+    "word": "beach",
+    "meaning": "海灘",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 540,
+    "word": "forest",
+    "meaning": "森林",
+    "level": 2,
+    "category": "nature"
+  },
+  {
+    "id": 541,
+    "word": "lake",
+    "meaning": "湖",
+    "level": 2,
+    "category": "nature"
+  },
+  {
+    "id": 542,
+    "word": "sky",
+    "meaning": "天空",
+    "level": 2,
+    "category": "nature"
+  },
+  {
+    "id": 543,
+    "word": "moon",
+    "meaning": "月亮",
+    "level": 2,
+    "category": "nature"
+  },
+  {
+    "id": 544,
+    "word": "star",
+    "meaning": "星星",
+    "level": 2,
+    "category": "nature"
+  },
+  {
+    "id": 545,
+    "word": "earth",
+    "meaning": "地球",
+    "level": 2,
+    "category": "nature"
+  },
+  {
+    "id": 546,
+    "word": "airplane",
+    "meaning": "飛機",
+    "level": 2,
+    "category": "transport"
+  },
+  {
+    "id": 547,
+    "word": "ship",
+    "meaning": "船",
+    "level": 2,
+    "category": "transport"
+  },
+  {
+    "id": 548,
+    "word": "truck",
+    "meaning": "卡車",
+    "level": 2,
+    "category": "transport"
+  },
+  {
+    "id": 549,
+    "word": "motorcycle",
+    "meaning": "摩托車",
+    "level": 2,
+    "category": "transport"
+  },
+  {
+    "id": 550,
+    "word": "boat",
+    "meaning": "小船",
+    "level": 2,
+    "category": "transport"
+  },
+  {
+    "id": 551,
+    "word": "horse",
+    "meaning": "馬",
+    "level": 2,
+    "category": "animal"
+  },
+  {
+    "id": 552,
+    "word": "cow",
+    "meaning": "牛",
+    "level": 2,
+    "category": "animal"
+  },
+  {
+    "id": 553,
+    "word": "sheep",
+    "meaning": "羊",
+    "level": 2,
+    "category": "animal"
+  },
+  {
+    "id": 554,
+    "word": "duck",
+    "meaning": "鴨子",
+    "level": 2,
+    "category": "animal"
+  },
+  {
+    "id": 555,
+    "word": "snake",
+    "meaning": "蛇",
+    "level": 2,
+    "category": "animal"
+  },
+  {
+    "id": 556,
+    "word": "whale",
+    "meaning": "鯨魚",
+    "level": 2,
+    "category": "animal"
+  },
+  {
+    "id": 557,
+    "word": "dolphin",
+    "meaning": "海豚",
+    "level": 2,
+    "category": "animal"
+  },
+  {
+    "id": 558,
+    "word": "butterfly",
+    "meaning": "蝴蝶",
+    "level": 2,
+    "category": "animal"
+  },
+  {
+    "id": 559,
+    "word": "bee",
+    "meaning": "蜜蜂",
+    "level": 2,
+    "category": "animal"
+  },
+  {
+    "id": 560,
+    "word": "ant",
+    "meaning": "螞蟻",
+    "level": 2,
+    "category": "animal"
+  },
+  {
+    "id": 561,
+    "word": "wolf",
+    "meaning": "狼",
+    "level": 2,
+    "category": "animal"
+  },
+  {
+    "id": 562,
+    "word": "deer",
+    "meaning": "鹿",
+    "level": 2,
+    "category": "animal"
+  },
+  {
+    "id": 563,
+    "word": "run",
+    "meaning": "跑",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 564,
+    "word": "jump",
+    "meaning": "跳",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 565,
+    "word": "swim",
+    "meaning": "游泳",
+    "level": 1,
+    "category": "verb"
+  },
+  {
+    "id": 566,
+    "word": "fly",
+    "meaning": "飛",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 567,
+    "word": "sleep",
+    "meaning": "睡覺",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 568,
+    "word": "play",
+    "meaning": "玩",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 569,
+    "word": "draw",
+    "meaning": "畫",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 570,
+    "word": "sing",
+    "meaning": "唱歌",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 571,
+    "word": "dance",
+    "meaning": "跳舞",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 572,
+    "word": "go",
+    "meaning": "去",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 573,
+    "word": "come",
+    "meaning": "來",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 574,
+    "word": "love",
+    "meaning": "愛",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 575,
+    "word": "need",
+    "meaning": "需要",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 576,
+    "word": "use",
+    "meaning": "使用",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 577,
+    "word": "find",
+    "meaning": "找到",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 578,
+    "word": "bring",
+    "meaning": "帶來",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 579,
+    "word": "buy",
+    "meaning": "買",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 580,
+    "word": "sell",
+    "meaning": "賣",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 581,
+    "word": "pay",
+    "meaning": "付錢",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 582,
+    "word": "work",
+    "meaning": "工作",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 583,
+    "word": "live",
+    "meaning": "住",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 584,
+    "word": "move",
+    "meaning": "移動",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 585,
+    "word": "carry",
+    "meaning": "攜帶",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 586,
+    "word": "clean",
+    "meaning": "清潔",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 587,
+    "word": "wash",
+    "meaning": "洗",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 588,
+    "word": "send",
+    "meaning": "送",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 589,
+    "word": "wait",
+    "meaning": "等待",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 590,
+    "word": "win",
+    "meaning": "贏",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 591,
+    "word": "lose",
+    "meaning": "輸",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 592,
+    "word": "break",
+    "meaning": "打破",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 593,
+    "word": "catch",
+    "meaning": "抓",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 594,
+    "word": "throw",
+    "meaning": "丟",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 595,
+    "word": "push",
+    "meaning": "推",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 596,
+    "word": "pull",
+    "meaning": "拉",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 597,
+    "word": "try",
+    "meaning": "嘗試",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 598,
+    "word": "hope",
+    "meaning": "希望",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 599,
+    "word": "enjoy",
+    "meaning": "享受",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 600,
+    "word": "visit",
+    "meaning": "拜訪",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 601,
+    "word": "travel",
+    "meaning": "旅行",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 602,
+    "word": "return",
+    "meaning": "回去",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 603,
+    "word": "choose",
+    "meaning": "選擇",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 604,
+    "word": "change",
+    "meaning": "改變",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 605,
+    "word": "show",
+    "meaning": "展示",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 606,
+    "word": "big",
+    "meaning": "大的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 607,
+    "word": "small",
+    "meaning": "小的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 608,
+    "word": "fast",
+    "meaning": "快的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 609,
+    "word": "slow",
+    "meaning": "慢的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 610,
+    "word": "new",
+    "meaning": "新的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 611,
+    "word": "cold",
+    "meaning": "冷的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 612,
+    "word": "warm",
+    "meaning": "溫暖的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 613,
+    "word": "cool",
+    "meaning": "涼的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 614,
+    "word": "dark",
+    "meaning": "黑暗的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 615,
+    "word": "bright",
+    "meaning": "明亮的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 616,
+    "word": "soft",
+    "meaning": "柔軟的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 617,
+    "word": "loud",
+    "meaning": "吵鬧的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 618,
+    "word": "happy",
+    "meaning": "快樂的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 619,
+    "word": "sad",
+    "meaning": "難過的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 620,
+    "word": "angry",
+    "meaning": "生氣的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 621,
+    "word": "afraid",
+    "meaning": "害怕的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 622,
+    "word": "tired",
+    "meaning": "疲倦的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 623,
+    "word": "excited",
+    "meaning": "興奮的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 624,
+    "word": "sick",
+    "meaning": "生病的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 625,
+    "word": "right",
+    "meaning": "對的",
+    "level": 1,
+    "category": "adjective"
+  },
+  {
+    "id": 626,
+    "word": "simple",
+    "meaning": "簡單的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 627,
+    "word": "color",
+    "meaning": "顏色",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 628,
+    "word": "size",
+    "meaning": "大小",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 629,
+    "word": "shape",
+    "meaning": "形狀",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 630,
+    "word": "sport",
+    "meaning": "運動",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 631,
+    "word": "music",
+    "meaning": "音樂",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 632,
+    "word": "art",
+    "meaning": "藝術",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 633,
+    "word": "game",
+    "meaning": "遊戲",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 634,
+    "word": "money",
+    "meaning": "錢",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 635,
+    "word": "hobby",
+    "meaning": "興趣",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 636,
+    "word": "job",
+    "meaning": "工作",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 637,
+    "word": "idea",
+    "meaning": "想法",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 638,
+    "word": "way",
+    "meaning": "方式",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 639,
+    "word": "story",
+    "meaning": "故事",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 640,
+    "word": "news",
+    "meaning": "新聞",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 641,
+    "word": "reason",
+    "meaning": "理由",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 642,
+    "word": "information",
+    "meaning": "資訊",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 643,
+    "word": "achieve",
+    "meaning": "達成",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 644,
+    "word": "acknowledge",
+    "meaning": "承認",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 645,
+    "word": "adapt",
+    "meaning": "適應",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 646,
+    "word": "admire",
+    "meaning": "欽佩",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 647,
+    "word": "advertise",
+    "meaning": "廣告",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 648,
+    "word": "afford",
+    "meaning": "負擔得起",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 649,
+    "word": "analyze",
+    "meaning": "分析",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 650,
+    "word": "apologize",
+    "meaning": "道歉",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 651,
+    "word": "appreciate",
+    "meaning": "感謝",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 652,
+    "word": "argue",
+    "meaning": "爭論",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 653,
+    "word": "arrange",
+    "meaning": "安排",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 654,
+    "word": "avoid",
+    "meaning": "避免",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 655,
+    "word": "celebrate",
+    "meaning": "慶祝",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 656,
+    "word": "communicate",
+    "meaning": "溝通",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 657,
+    "word": "compare",
+    "meaning": "比較",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 658,
+    "word": "complain",
+    "meaning": "抱怨",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 659,
+    "word": "concentrate",
+    "meaning": "專注",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 660,
+    "word": "confuse",
+    "meaning": "使困惑",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 661,
+    "word": "consider",
+    "meaning": "考慮",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 662,
+    "word": "convince",
+    "meaning": "說服",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 663,
+    "word": "criticize",
+    "meaning": "批評",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 664,
+    "word": "decide",
+    "meaning": "決定",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 665,
+    "word": "describe",
+    "meaning": "描述",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 666,
+    "word": "develop",
+    "meaning": "發展",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 667,
+    "word": "disappear",
+    "meaning": "消失",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 668,
+    "word": "disagree",
+    "meaning": "不同意",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 669,
+    "word": "discuss",
+    "meaning": "討論",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 670,
+    "word": "earn",
+    "meaning": "賺取",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 671,
+    "word": "encourage",
+    "meaning": "鼓勵",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 672,
+    "word": "estimate",
+    "meaning": "估計",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 673,
+    "word": "exist",
+    "meaning": "存在",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 674,
+    "word": "expect",
+    "meaning": "期待",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 675,
+    "word": "experience",
+    "meaning": "經歷",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 676,
+    "word": "explain",
+    "meaning": "解釋",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 677,
+    "word": "fail",
+    "meaning": "失敗",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 678,
+    "word": "frighten",
+    "meaning": "使恐懼",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 679,
+    "word": "imagine",
+    "meaning": "想像",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 680,
+    "word": "improve",
+    "meaning": "改進",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 681,
+    "word": "include",
+    "meaning": "包含",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 682,
+    "word": "increase",
+    "meaning": "增加",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 683,
+    "word": "introduce",
+    "meaning": "介紹",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 684,
+    "word": "involve",
+    "meaning": "涉及",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 685,
+    "word": "manage",
+    "meaning": "管理",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 686,
+    "word": "mention",
+    "meaning": "提到",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 687,
+    "word": "notice",
+    "meaning": "注意",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 688,
+    "word": "occur",
+    "meaning": "發生",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 689,
+    "word": "perform",
+    "meaning": "表演",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 690,
+    "word": "prevent",
+    "meaning": "阻止",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 691,
+    "word": "produce",
+    "meaning": "生產",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 692,
+    "word": "protect",
+    "meaning": "保護",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 693,
+    "word": "provide",
+    "meaning": "提供",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 694,
+    "word": "realize",
+    "meaning": "意識到",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 695,
+    "word": "receive",
+    "meaning": "接收",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 696,
+    "word": "recognize",
+    "meaning": "認識",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 697,
+    "word": "reduce",
+    "meaning": "減少",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 698,
+    "word": "refuse",
+    "meaning": "拒絕",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 699,
+    "word": "rely",
+    "meaning": "依靠",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 700,
+    "word": "require",
+    "meaning": "需要",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 701,
+    "word": "respect",
+    "meaning": "尊重",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 702,
+    "word": "reveal",
+    "meaning": "揭示",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 703,
+    "word": "suggest",
+    "meaning": "建議",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 704,
+    "word": "support",
+    "meaning": "支持",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 705,
+    "word": "survive",
+    "meaning": "存活",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 706,
+    "word": "adventure",
+    "meaning": "冒險",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 707,
+    "word": "advantage",
+    "meaning": "優勢",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 708,
+    "word": "amount",
+    "meaning": "數量",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 709,
+    "word": "behavior",
+    "meaning": "行為",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 710,
+    "word": "challenge",
+    "meaning": "挑戰",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 711,
+    "word": "character",
+    "meaning": "性格",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 712,
+    "word": "choice",
+    "meaning": "選擇",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 713,
+    "word": "circumstance",
+    "meaning": "情況",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 714,
+    "word": "community",
+    "meaning": "社區",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 715,
+    "word": "competition",
+    "meaning": "競爭",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 716,
+    "word": "confidence",
+    "meaning": "信心",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 717,
+    "word": "conversation",
+    "meaning": "對話",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 718,
+    "word": "culture",
+    "meaning": "文化",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 719,
+    "word": "danger",
+    "meaning": "危險",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 720,
+    "word": "decision",
+    "meaning": "決定",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 721,
+    "word": "description",
+    "meaning": "描述",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 722,
+    "word": "difference",
+    "meaning": "差異",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 723,
+    "word": "difficulty",
+    "meaning": "困難",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 724,
+    "word": "direction",
+    "meaning": "方向",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 725,
+    "word": "discovery",
+    "meaning": "發現",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 726,
+    "word": "distance",
+    "meaning": "距離",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 727,
+    "word": "education",
+    "meaning": "教育",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 728,
+    "word": "effect",
+    "meaning": "效果",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 729,
+    "word": "emotion",
+    "meaning": "情感",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 730,
+    "word": "environment",
+    "meaning": "環境",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 731,
+    "word": "generation",
+    "meaning": "世代",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 732,
+    "word": "government",
+    "meaning": "政府",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 733,
+    "word": "health",
+    "meaning": "健康",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 734,
+    "word": "imagination",
+    "meaning": "想像力",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 735,
+    "word": "importance",
+    "meaning": "重要性",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 736,
+    "word": "improvement",
+    "meaning": "進步",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 737,
+    "word": "independence",
+    "meaning": "獨立",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 738,
+    "word": "industry",
+    "meaning": "工業",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 739,
+    "word": "intelligence",
+    "meaning": "智慧",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 740,
+    "word": "invitation",
+    "meaning": "邀請",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 741,
+    "word": "memory",
+    "meaning": "記憶",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 742,
+    "word": "midnight",
+    "meaning": "午夜",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 743,
+    "word": "neighbor",
+    "meaning": "鄰居",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 744,
+    "word": "opportunity",
+    "meaning": "機會",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 745,
+    "word": "patience",
+    "meaning": "耐心",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 746,
+    "word": "personality",
+    "meaning": "個性",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 747,
+    "word": "pollution",
+    "meaning": "污染",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 748,
+    "word": "population",
+    "meaning": "人口",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 749,
+    "word": "possibility",
+    "meaning": "可能性",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 750,
+    "word": "pressure",
+    "meaning": "壓力",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 751,
+    "word": "relationship",
+    "meaning": "關係",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 752,
+    "word": "religion",
+    "meaning": "宗教",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 753,
+    "word": "responsibility",
+    "meaning": "責任",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 754,
+    "word": "result",
+    "meaning": "結果",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 755,
+    "word": "satisfaction",
+    "meaning": "滿足",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 756,
+    "word": "situation",
+    "meaning": "情況",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 757,
+    "word": "society",
+    "meaning": "社會",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 758,
+    "word": "solution",
+    "meaning": "解決方案",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 759,
+    "word": "success",
+    "meaning": "成功",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 760,
+    "word": "technology",
+    "meaning": "科技",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 761,
+    "word": "tradition",
+    "meaning": "傳統",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 762,
+    "word": "understanding",
+    "meaning": "理解",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 763,
+    "word": "anxious",
+    "meaning": "焦慮的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 764,
+    "word": "awkward",
+    "meaning": "尷尬的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 765,
+    "word": "brilliant",
+    "meaning": "聰明的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 766,
+    "word": "capable",
+    "meaning": "有能力的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 767,
+    "word": "cheerful",
+    "meaning": "開朗的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 768,
+    "word": "confident",
+    "meaning": "有自信的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 769,
+    "word": "confused",
+    "meaning": "困惑的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 770,
+    "word": "creative",
+    "meaning": "有創意的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 771,
+    "word": "curious",
+    "meaning": "好奇的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 772,
+    "word": "desperate",
+    "meaning": "絕望的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 773,
+    "word": "determined",
+    "meaning": "堅定的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 774,
+    "word": "disappointed",
+    "meaning": "失望的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 775,
+    "word": "embarrassed",
+    "meaning": "尷尬的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 776,
+    "word": "enormous",
+    "meaning": "巨大的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 777,
+    "word": "enthusiastic",
+    "meaning": "熱情的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 778,
+    "word": "flexible",
+    "meaning": "靈活的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 779,
+    "word": "generous",
+    "meaning": "慷慨的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 780,
+    "word": "grateful",
+    "meaning": "感激的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 781,
+    "word": "impressive",
+    "meaning": "令人印象深刻的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 782,
+    "word": "independent",
+    "meaning": "獨立的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 783,
+    "word": "innocent",
+    "meaning": "無辜的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 784,
+    "word": "intelligent",
+    "meaning": "聰明的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 785,
+    "word": "jealous",
+    "meaning": "嫉妒的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 786,
+    "word": "logical",
+    "meaning": "邏輯的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 787,
+    "word": "miserable",
+    "meaning": "悲慘的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 788,
+    "word": "mysterious",
+    "meaning": "神秘的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 789,
+    "word": "nervous",
+    "meaning": "緊張的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 790,
+    "word": "obedient",
+    "meaning": "順從的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 791,
+    "word": "ordinary",
+    "meaning": "普通的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 792,
+    "word": "passionate",
+    "meaning": "熱情的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 793,
+    "word": "patient",
+    "meaning": "有耐心的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 794,
+    "word": "peaceful",
+    "meaning": "平靜的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 795,
+    "word": "practical",
+    "meaning": "實用的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 796,
+    "word": "precious",
+    "meaning": "珍貴的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 797,
+    "word": "proud",
+    "meaning": "驕傲的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 798,
+    "word": "relieved",
+    "meaning": "放心的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 799,
+    "word": "ridiculous",
+    "meaning": "荒謬的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 800,
+    "word": "sensitive",
+    "meaning": "敏感的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 801,
+    "word": "sincere",
+    "meaning": "真誠的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 802,
+    "word": "stubborn",
+    "meaning": "固執的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 803,
+    "word": "suspicious",
+    "meaning": "可疑的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 804,
+    "word": "talented",
+    "meaning": "有才華的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 805,
+    "word": "terrific",
+    "meaning": "很棒的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 806,
+    "word": "terrified",
+    "meaning": "非常害怕的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 807,
+    "word": "unique",
+    "meaning": "獨特的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 808,
+    "word": "urgent",
+    "meaning": "緊急的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 809,
+    "word": "valuable",
+    "meaning": "有價值的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 810,
+    "word": "violent",
+    "meaning": "暴力的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 811,
+    "word": "wealthy",
+    "meaning": "富有的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 812,
+    "word": "wonderful",
+    "meaning": "美好的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 813,
+    "word": "algorithm",
+    "meaning": "演算法",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 814,
+    "word": "browser",
+    "meaning": "瀏覽器",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 815,
+    "word": "database",
+    "meaning": "資料庫",
+    "level": 3,
+    "category": "things"
+  },
+  {
+    "id": 816,
+    "word": "device",
+    "meaning": "裝置",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 817,
+    "word": "digital",
+    "meaning": "數位的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 818,
+    "word": "download",
+    "meaning": "下載",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 819,
+    "word": "upload",
+    "meaning": "上傳",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 820,
+    "word": "keyboard",
+    "meaning": "鍵盤",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 821,
+    "word": "monitor",
+    "meaning": "螢幕",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 822,
+    "word": "password",
+    "meaning": "密碼",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 823,
+    "word": "privacy",
+    "meaning": "隱私",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 824,
+    "word": "software",
+    "meaning": "軟體",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 825,
+    "word": "website",
+    "meaning": "網站",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 826,
+    "word": "network",
+    "meaning": "網路",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 827,
+    "word": "online",
+    "meaning": "線上的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 828,
+    "word": "offline",
+    "meaning": "離線的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 829,
+    "word": "virtual",
+    "meaning": "虛擬的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 830,
+    "word": "automatic",
+    "meaning": "自動的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 831,
+    "word": "battery",
+    "meaning": "電池",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 832,
+    "word": "atom",
+    "meaning": "原子",
+    "level": 3,
+    "category": "nature"
+  },
+  {
+    "id": 833,
+    "word": "bacteria",
+    "meaning": "細菌",
+    "level": 3,
+    "category": "nature"
+  },
+  {
+    "id": 834,
+    "word": "carbon",
+    "meaning": "碳",
+    "level": 3,
+    "category": "nature"
+  },
+  {
+    "id": 835,
+    "word": "cell",
+    "meaning": "細胞",
+    "level": 3,
+    "category": "body"
+  },
+  {
+    "id": 836,
+    "word": "climate",
+    "meaning": "氣候",
+    "level": 2,
+    "category": "nature"
+  },
+  {
+    "id": 837,
+    "word": "energy",
+    "meaning": "能源",
+    "level": 2,
+    "category": "nature"
+  },
+  {
+    "id": 838,
+    "word": "experiment",
+    "meaning": "實驗",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 839,
+    "word": "gravity",
+    "meaning": "重力",
+    "level": 3,
+    "category": "nature"
+  },
+  {
+    "id": 840,
+    "word": "laboratory",
+    "meaning": "實驗室",
+    "level": 3,
+    "category": "school"
+  },
+  {
+    "id": 841,
+    "word": "oxygen",
+    "meaning": "氧氣",
+    "level": 2,
+    "category": "nature"
+  },
+  {
+    "id": 842,
+    "word": "planet",
+    "meaning": "行星",
+    "level": 2,
+    "category": "nature"
+  },
+  {
+    "id": 843,
+    "word": "plastic",
+    "meaning": "塑膠",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 844,
+    "word": "recycle",
+    "meaning": "回收再利用",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 845,
+    "word": "resource",
+    "meaning": "資源",
+    "level": 3,
+    "category": "nature"
+  },
+  {
+    "id": 846,
+    "word": "satellite",
+    "meaning": "衛星",
+    "level": 3,
+    "category": "things"
+  },
+  {
+    "id": 847,
+    "word": "temperature",
+    "meaning": "溫度",
+    "level": 2,
+    "category": "nature"
+  },
+  {
+    "id": 848,
+    "word": "universe",
+    "meaning": "宇宙",
+    "level": 3,
+    "category": "nature"
+  },
+  {
+    "id": 849,
+    "word": "volcano",
+    "meaning": "火山",
+    "level": 2,
+    "category": "nature"
+  },
+  {
+    "id": 850,
+    "word": "wildlife",
+    "meaning": "野生動物",
+    "level": 3,
+    "category": "animal"
+  },
+  {
+    "id": 851,
+    "word": "allergy",
+    "meaning": "過敏",
+    "level": 3,
+    "category": "body"
+  },
+  {
+    "id": 852,
+    "word": "ankle",
+    "meaning": "腳踝",
+    "level": 2,
+    "category": "body"
+  },
+  {
+    "id": 853,
+    "word": "appointment",
+    "meaning": "預約",
+    "level": 2,
+    "category": "time"
+  },
+  {
+    "id": 854,
+    "word": "bandage",
+    "meaning": "繃帶",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 855,
+    "word": "brain",
+    "meaning": "大腦",
+    "level": 2,
+    "category": "body"
+  },
+  {
+    "id": 856,
+    "word": "breathe",
+    "meaning": "呼吸",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 857,
+    "word": "clinic",
+    "meaning": "診所",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 858,
+    "word": "disease",
+    "meaning": "疾病",
+    "level": 2,
+    "category": "body"
+  },
+  {
+    "id": 859,
+    "word": "exercise",
+    "meaning": "運動鍛鍊",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 860,
+    "word": "fever",
+    "meaning": "發燒",
+    "level": 2,
+    "category": "body"
+  },
+  {
+    "id": 861,
+    "word": "heartbeat",
+    "meaning": "心跳",
+    "level": 2,
+    "category": "body"
+  },
+  {
+    "id": 862,
+    "word": "medicine",
+    "meaning": "藥物",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 863,
+    "word": "muscle",
+    "meaning": "肌肉",
+    "level": 2,
+    "category": "body"
+  },
+  {
+    "id": 864,
+    "word": "pill",
+    "meaning": "藥丸",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 865,
+    "word": "recover",
+    "meaning": "康復",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 866,
+    "word": "stress",
+    "meaning": "心理壓力",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 867,
+    "word": "surgery",
+    "meaning": "手術",
+    "level": 3,
+    "category": "body"
+  },
+  {
+    "id": 868,
+    "word": "vitamin",
+    "meaning": "維生素",
+    "level": 2,
+    "category": "food"
+  },
+  {
+    "id": 869,
+    "word": "account",
+    "meaning": "帳戶",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 870,
+    "word": "advertisement",
+    "meaning": "廣告內容",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 871,
+    "word": "budget",
+    "meaning": "預算",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 872,
+    "word": "career",
+    "meaning": "職涯",
+    "level": 3,
+    "category": "people"
+  },
+  {
+    "id": 873,
+    "word": "client",
+    "meaning": "客戶",
+    "level": 3,
+    "category": "people"
+  },
+  {
+    "id": 874,
+    "word": "colleague",
+    "meaning": "同事",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 875,
+    "word": "company",
+    "meaning": "公司",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 876,
+    "word": "contract",
+    "meaning": "合約",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 877,
+    "word": "customer",
+    "meaning": "顧客",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 878,
+    "word": "deadline",
+    "meaning": "截止期限",
+    "level": 3,
+    "category": "time"
+  },
+  {
+    "id": 879,
+    "word": "department",
+    "meaning": "部門",
+    "level": 3,
+    "category": "places"
+  },
+  {
+    "id": 880,
+    "word": "economy",
+    "meaning": "經濟",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 881,
+    "word": "employee",
+    "meaning": "員工",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 882,
+    "word": "employer",
+    "meaning": "雇主",
+    "level": 3,
+    "category": "people"
+  },
+  {
+    "id": 883,
+    "word": "interview",
+    "meaning": "面試",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 884,
+    "word": "manager",
+    "meaning": "經理",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 885,
+    "word": "product",
+    "meaning": "產品",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 886,
+    "word": "profit",
+    "meaning": "利潤",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 887,
+    "word": "citizen",
+    "meaning": "公民",
+    "level": 3,
+    "category": "people"
+  },
+  {
+    "id": 888,
+    "word": "election",
+    "meaning": "選舉",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 889,
+    "word": "equality",
+    "meaning": "平等",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 890,
+    "word": "freedom",
+    "meaning": "自由",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 891,
+    "word": "habit",
+    "meaning": "習慣",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 892,
+    "word": "identity",
+    "meaning": "身分認同",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 893,
+    "word": "law",
+    "meaning": "法律",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 894,
+    "word": "leader",
+    "meaning": "領導者",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 895,
+    "word": "poverty",
+    "meaning": "貧困",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 896,
+    "word": "public",
+    "meaning": "大眾",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 897,
+    "word": "volunteer",
+    "meaning": "志工",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 898,
+    "word": "youth",
+    "meaning": "青年",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 899,
+    "word": "abroad",
+    "meaning": "在國外",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 900,
+    "word": "arrival",
+    "meaning": "抵達",
+    "level": 2,
+    "category": "transport"
+  },
+  {
+    "id": 901,
+    "word": "baggage",
+    "meaning": "行李",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 902,
+    "word": "border",
+    "meaning": "邊界",
+    "level": 3,
+    "category": "places"
+  },
+  {
+    "id": 903,
+    "word": "capital",
+    "meaning": "首都",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 904,
+    "word": "compass",
+    "meaning": "指南針",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 905,
+    "word": "departure",
+    "meaning": "出發",
+    "level": 2,
+    "category": "transport"
+  },
+  {
+    "id": 906,
+    "word": "destination",
+    "meaning": "目的地",
+    "level": 3,
+    "category": "places"
+  },
+  {
+    "id": 907,
+    "word": "flight",
+    "meaning": "航班",
+    "level": 2,
+    "category": "transport"
+  },
+  {
+    "id": 908,
+    "word": "guide",
+    "meaning": "導遊",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 909,
+    "word": "harbor",
+    "meaning": "港口",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 910,
+    "word": "journey",
+    "meaning": "旅程",
+    "level": 2,
+    "category": "transport"
+  },
+  {
+    "id": 911,
+    "word": "passport",
+    "meaning": "護照",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 912,
+    "word": "platform",
+    "meaning": "月台",
+    "level": 2,
+    "category": "transport"
+  },
+  {
+    "id": 913,
+    "word": "reservation",
+    "meaning": "預訂",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 914,
+    "word": "route",
+    "meaning": "路線",
+    "level": 2,
+    "category": "transport"
+  },
+  {
+    "id": 915,
+    "word": "suitcase",
+    "meaning": "行李箱",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 916,
+    "word": "tourist",
+    "meaning": "遊客",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 917,
+    "word": "audience",
+    "meaning": "觀眾",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 918,
+    "word": "camera",
+    "meaning": "相機",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 919,
+    "word": "chapter",
+    "meaning": "章節",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 920,
+    "word": "concert",
+    "meaning": "音樂會",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 921,
+    "word": "design",
+    "meaning": "設計作品",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 922,
+    "word": "drama",
+    "meaning": "戲劇",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 923,
+    "word": "editor",
+    "meaning": "編輯者",
+    "level": 3,
+    "category": "people"
+  },
+  {
+    "id": 924,
+    "word": "exhibition",
+    "meaning": "展覽",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 925,
+    "word": "film",
+    "meaning": "電影影片",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 926,
+    "word": "headline",
+    "meaning": "標題新聞",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 927,
+    "word": "novel",
+    "meaning": "小說",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 928,
+    "word": "painting",
+    "meaning": "繪畫作品",
+    "level": 2,
+    "category": "other"
+  },
+  {
+    "id": 929,
+    "word": "poem",
+    "meaning": "詩",
+    "level": 2,
+    "category": "school"
+  },
+  {
+    "id": 930,
+    "word": "photograph",
+    "meaning": "照片",
+    "level": 2,
+    "category": "things"
+  },
+  {
+    "id": 931,
+    "word": "reporter",
+    "meaning": "記者",
+    "level": 2,
+    "category": "people"
+  },
+  {
+    "id": 932,
+    "word": "screen",
+    "meaning": "畫面螢幕",
+    "level": 1,
+    "category": "things"
+  },
+  {
+    "id": 933,
+    "word": "sculpture",
+    "meaning": "雕塑",
+    "level": 3,
+    "category": "other"
+  },
+  {
+    "id": 934,
+    "word": "stage",
+    "meaning": "舞台",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 935,
+    "word": "studio",
+    "meaning": "工作室",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 936,
+    "word": "theater",
+    "meaning": "劇院",
+    "level": 2,
+    "category": "places"
+  },
+  {
+    "id": 937,
+    "word": "absorb",
+    "meaning": "吸收",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 938,
+    "word": "accompany",
+    "meaning": "陪伴",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 939,
+    "word": "announce",
+    "meaning": "宣布",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 940,
+    "word": "approve",
+    "meaning": "核准",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 941,
+    "word": "attach",
+    "meaning": "附加",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 942,
+    "word": "attempt",
+    "meaning": "嘗試進行",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 943,
+    "word": "attract",
+    "meaning": "吸引",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 944,
+    "word": "belong",
+    "meaning": "屬於",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 945,
+    "word": "cancel",
+    "meaning": "取消",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 946,
+    "word": "connect",
+    "meaning": "連接",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 947,
+    "word": "contact",
+    "meaning": "聯絡",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 948,
+    "word": "contain",
+    "meaning": "包含在內",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 949,
+    "word": "contribute",
+    "meaning": "貢獻",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 950,
+    "word": "deliver",
+    "meaning": "遞送",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 951,
+    "word": "demand",
+    "meaning": "強烈要求",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 952,
+    "word": "destroy",
+    "meaning": "摧毀",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 953,
+    "word": "discover",
+    "meaning": "發現新事物",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 954,
+    "word": "divide",
+    "meaning": "分開",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 955,
+    "word": "escape",
+    "meaning": "逃脫",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 956,
+    "word": "exchange",
+    "meaning": "交換",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 957,
+    "word": "expand",
+    "meaning": "擴大",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 958,
+    "word": "focus",
+    "meaning": "集中注意",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 959,
+    "word": "gather",
+    "meaning": "聚集",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 960,
+    "word": "handle",
+    "meaning": "處理應對",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 961,
+    "word": "identify",
+    "meaning": "辨認",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 962,
+    "word": "influence",
+    "meaning": "影響",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 963,
+    "word": "measure",
+    "meaning": "測量",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 964,
+    "word": "observe",
+    "meaning": "觀察",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 965,
+    "word": "prove",
+    "meaning": "證明",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 966,
+    "word": "release",
+    "meaning": "釋放",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 967,
+    "word": "remain",
+    "meaning": "保持不變",
+    "level": 3,
+    "category": "verb"
+  },
+  {
+    "id": 968,
+    "word": "replace",
+    "meaning": "取代",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 969,
+    "word": "respond",
+    "meaning": "回應",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 970,
+    "word": "solve",
+    "meaning": "解決問題",
+    "level": 2,
+    "category": "verb"
+  },
+  {
+    "id": 971,
+    "word": "accurate",
+    "meaning": "準確的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 972,
+    "word": "available",
+    "meaning": "可取得的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 973,
+    "word": "aware",
+    "meaning": "察覺的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 974,
+    "word": "calm",
+    "meaning": "沉著的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 975,
+    "word": "certain",
+    "meaning": "確定的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 976,
+    "word": "comfortable",
+    "meaning": "舒適的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 977,
+    "word": "complex",
+    "meaning": "複雜的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 978,
+    "word": "convenient",
+    "meaning": "方便的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 979,
+    "word": "crowded",
+    "meaning": "擁擠的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 980,
+    "word": "daily",
+    "meaning": "每日的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 981,
+    "word": "direct",
+    "meaning": "直接的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 982,
+    "word": "effective",
+    "meaning": "有效的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 983,
+    "word": "electric",
+    "meaning": "電動的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 984,
+    "word": "equal",
+    "meaning": "相等的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 985,
+    "word": "familiar",
+    "meaning": "熟悉的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 986,
+    "word": "formal",
+    "meaning": "正式的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 987,
+    "word": "global",
+    "meaning": "全球的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 988,
+    "word": "legal",
+    "meaning": "合法的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 989,
+    "word": "local",
+    "meaning": "當地的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 990,
+    "word": "medical",
+    "meaning": "醫療的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 991,
+    "word": "mental",
+    "meaning": "心理的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 992,
+    "word": "modern",
+    "meaning": "現代的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 993,
+    "word": "natural",
+    "meaning": "自然的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 994,
+    "word": "negative",
+    "meaning": "負面的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 995,
+    "word": "obvious",
+    "meaning": "明顯的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 996,
+    "word": "official",
+    "meaning": "官方的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 997,
+    "word": "personal",
+    "meaning": "個人的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 998,
+    "word": "physical",
+    "meaning": "身體的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 999,
+    "word": "positive",
+    "meaning": "正面的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 1000,
+    "word": "private",
+    "meaning": "私人的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 1001,
+    "word": "professional",
+    "meaning": "專業的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 1002,
+    "word": "proper",
+    "meaning": "適當的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 1003,
+    "word": "regular",
+    "meaning": "規律的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 1004,
+    "word": "responsible",
+    "meaning": "負責任的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 1005,
+    "word": "social",
+    "meaning": "社交的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 1006,
+    "word": "specific",
+    "meaning": "特定的",
+    "level": 3,
+    "category": "adjective"
+  },
+  {
+    "id": 1007,
+    "word": "successful",
+    "meaning": "成功的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 1008,
+    "word": "traditional",
+    "meaning": "傳統的",
+    "level": 2,
+    "category": "adjective"
+  },
+  {
+    "id": 1009,
+    "word": "useful",
+    "meaning": "有用的",
+    "level": 2,
+    "category": "adjective"
+  }
+]
