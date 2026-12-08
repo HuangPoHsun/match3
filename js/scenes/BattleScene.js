@@ -426,6 +426,17 @@ class BattleScene extends Phaser.Scene {
                 break;
         }
         this.updateHpBar();
+        if (window.ThreeVFX) {
+            let auraTargets = [];
+            if (['ember', 'shadow'].includes(this.playerChar?.id) && target) {
+                auraTargets = [{ x: target._card?.x ?? target.x, y: target._card?.y ?? target.y }];
+            } else if (this.playerChar?.id === 'volt') {
+                auraTargets = this.enemies.filter(e => !e.isDead).map(e => ({ x: e._card?.x ?? e.x, y: e._card?.y ?? e.y }));
+            } else {
+                auraTargets = party.map(c => this._charCards?.[c.id]).filter(Boolean).map(card => ({ x: card.x, y: card.y }));
+            }
+            window.ThreeVFX.playSkillAura(this, this.playerChar?.element || 'wood', auraTargets);
+        }
         this.ui.showBattleMessage(`${skill.name} · ${skill.detail}`, '#ffe58a');
         if (typeof SFX !== 'undefined') SFX.skillActivate(this.playerChar?.element);
         this.refreshActiveSkillControl();
@@ -1160,10 +1171,14 @@ class BattleScene extends Phaser.Scene {
         else if (resolvedDamage >= 25) slashLevel = 'normal';
         // else 'light'
 
-        // Step 1：先播砍劈特效
+        // Step 1：先播砍劈特效（致命一擊追加 3D 碎裂光爆與震動）
         const slashX = target._card ? target._card.x : target.x;
         const slashY = target._card ? target._card.y : target.y;
         this.showSlashEffect(slashX, slashY, slashLevel, isFatal);
+        if (isFatal) {
+            window.ThreeVFX?.playFatalFinish(this, target.element || 'light', slashX, slashY);
+            if (getEffectsMode() === 'full') this.cameras?.main?.shake?.(200, 0.007);
+        }
 
         // Step 2：延遲 400ms 後才造成傷害（讓砍劈圖先顯示）
         this.time.delayedCall(400, () => {
@@ -1349,7 +1364,7 @@ class BattleScene extends Phaser.Scene {
                     this.player.hp = target.currentHp ?? Math.max(0, this.player.hp - damage);
                 }
 
-                // 砍劈動畫（連擊時強度升一級）
+                // 砍劈動畫（連擊時強度升一級）+ 敵方 3D 反擊彈道
                 const card = this._charCards && this._charCards[target.id];
                 if (card) {
                     const isCharFatal = (target.currentHp ?? this.player.hp) <= 0;
@@ -1357,6 +1372,18 @@ class BattleScene extends Phaser.Scene {
                     // 連擊時動畫升一級（最高 fatal 不變）
                     if (hitCount >= 2 && slashLevel === 'light')   slashLevel = 'normal';
                     if (hitCount >= 2 && slashLevel === 'normal')  slashLevel = 'heavy';
+                    const enemyOrigin = firstEnemy._card || firstEnemy;
+                    window.ThreeVFX?.playSpellCast(
+                        this,
+                        firstEnemy.element || 'dark',
+                        enemyOrigin.x,
+                        enemyOrigin.y,
+                        card.x,
+                        card.y,
+                        () => {
+                            if (getEffectsMode() === 'full') this.cameras?.main?.shake?.(120, 0.0045);
+                        }
+                    );
                     this.showSlashEffect(card.x, card.y, slashLevel, isCharFatal);
                     this.shakeCard(card);
                     this.showCharDamageNumber(card.x, card.y, damage);

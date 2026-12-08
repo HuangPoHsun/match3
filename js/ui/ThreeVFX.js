@@ -1,0 +1,784 @@
+// ============================================
+// 英文單字魔法師 - Three.js 3D 魔法特效圖層
+// ============================================
+(function (global) {
+    'use strict';
+
+    const PALETTES = Object.freeze({
+        fire:  { primary: 0xff5a2a, secondary: 0xffc14d, css: '#ff7038' },
+        water: { primary: 0x38a8ff, secondary: 0xa6ecff, css: '#52b8ff' },
+        grass: { primary: 0x45e675, secondary: 0xc2ff9e, css: '#5be27a' },
+        wood:  { primary: 0x45e675, secondary: 0xc2ff9e, css: '#5be27a' },
+        dark:  { primary: 0x9b52ff, secondary: 0xe3a8ff, css: '#b175ff' },
+        light: { primary: 0xffe066, secondary: 0xffffff, css: '#fff099' }
+    });
+
+    class ThreeVFXManager {
+        constructor() {
+            this.renderer = null;
+            this.scene = null;
+            this.camera = null;
+            this.canvas = null;
+            this.glowTexture = null;
+            this._effects = [];
+            this._rafId = null;
+            this._lastTime = 0;
+            this._disabled = false;
+            this._resizeHandler = null;
+        }
+
+        isSupported() {
+            if (this._disabled) return false;
+            if (typeof THREE === 'undefined') return false;
+            if (typeof MATCH3_SAFE_RENDERER !== 'undefined' && MATCH3_SAFE_RENDERER) return false;
+            return true;
+        }
+
+        _ensureInit() {
+            if (this.renderer) return true;
+            if (!this.isSupported()) return false;
+
+            try {
+                const w = window.innerWidth || 1280;
+                const h = window.innerHeight || 720;
+                const renderer = new THREE.WebGLRenderer({
+                    alpha: true,
+                    antialias: true,
+                    powerPreference: 'high-performance'
+                });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.setSize(w, h);
+                renderer.setClearColor(0x000000, 0);
+
+                const canvas = renderer.domElement;
+                canvas.id = 'three-vfx-canvas';
+                canvas.style.cssText = [
+                    'position: fixed',
+                    'inset: 0',
+                    'width: 100%',
+                    'height: 100%',
+                    'pointer-events: none',
+                    'z-index: 60'
+                ].join('; ');
+                document.body.appendChild(canvas);
+
+                const scene = new THREE.Scene();
+                const camera = new THREE.OrthographicCamera(-w / 2, w / 2, h / 2, -h / 2, -1000, 1000);
+                camera.position.z = 500;
+
+                this.renderer = renderer;
+                this.scene = scene;
+                this.camera = camera;
+                this.canvas = canvas;
+                this.glowTexture = this._createGlowTexture();
+
+                this._resizeHandler = () => this._onResize();
+                window.addEventListener('resize', this._resizeHandler);
+                return true;
+            } catch (_err) {
+                this._disabled = true;
+                return false;
+            }
+        }
+
+        _createGlowTexture() {
+            const size = 128;
+            const c = document.createElement('canvas');
+            c.width = size;
+            c.height = size;
+            const ctx = c.getContext('2d');
+            const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+            g.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
+            g.addColorStop(0.25, 'rgba(255, 255, 255, 0.85)');
+            g.addColorStop(0.55, 'rgba(255, 255, 255, 0.28)');
+            g.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, size, size);
+            const tex = new THREE.CanvasTexture(c);
+            tex.needsUpdate = true;
+            return tex;
+        }
+
+        _onResize() {
+            if (!this.renderer || !this.camera) return;
+            const w = window.innerWidth || 1280;
+            const h = window.innerHeight || 720;
+            this.renderer.setSize(w, h);
+            this.camera.left = -w / 2;
+            this.camera.right = w / 2;
+            this.camera.top = h / 2;
+            this.camera.bottom = -h / 2;
+            this.camera.updateProjectionMatrix();
+        }
+
+        _phaserToWorld(phaserScene, gameX, gameY) {
+            const w = window.innerWidth || 1280;
+            const h = window.innerHeight || 720;
+            const gameCanvas = document.querySelector('#game-container canvas');
+            if (!gameCanvas || !phaserScene?.scale) {
+                return { x: 0, y: 0, scale: 1 };
+            }
+            const rect = gameCanvas.getBoundingClientRect();
+            const scale = Math.min(rect.width / phaserScene.scale.width, rect.height / phaserScene.scale.height);
+            const drawW = phaserScene.scale.width * scale;
+            const drawH = phaserScene.scale.height * scale;
+            const offsetX = rect.left + (rect.width - drawW) / 2;
+            const offsetY = rect.top + (rect.height - drawH) / 2;
+            const pxX = offsetX + gameX * scale;
+            const pxY = offsetY + gameY * scale;
+            return {
+                x: pxX - w / 2,
+                y: h / 2 - pxY,
+                scale: Math.max(0.25, scale)
+            };
+        }
+
+        _startLoop() {
+            if (this._rafId !== null) return;
+            this._lastTime = performance.now();
+            const tick = (now) => {
+                const dt = Math.min(0.05, Math.max(0.001, (now - this._lastTime) / 1000));
+                this._lastTime = now;
+
+                for (let i = this._effects.length - 1; i >= 0; i--) {
+                    const fx = this._effects[i];
+                    fx.elapsed += dt;
+                    const alive = fx.update(dt, fx.elapsed);
+                    if (!alive) {
+                        fx.dispose();
+                        this._effects.splice(i, 1);
+                    }
+                }
+
+                this.renderer.render(this.scene, this.camera);
+
+                if (this._effects.length > 0) {
+                    this._rafId = requestAnimationFrame(tick);
+                } else {
+                    this._rafId = null;
+                    this.renderer.clear();
+                }
+            };
+            this._rafId = requestAnimationFrame(tick);
+        }
+
+        _makeGlowSprite(color, size) {
+            const mat = new THREE.SpriteMaterial({
+                map: this.glowTexture,
+                color,
+                transparent: true,
+                opacity: 1,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            const sprite = new THREE.Sprite(mat);
+            sprite.scale.set(size, size, 1);
+            return sprite;
+        }
+
+        _disposeGroup(group) {
+            this.scene.remove(group);
+            group.traverse((obj) => {
+                if (obj.geometry) obj.geometry.dispose();
+                if (obj.material) obj.material.dispose();
+            });
+        }
+
+        playSpellCharge(phaserScene, spellType, gameX, gameY, onComplete) {
+            if (!this._ensureInit()) return false;
+            const palette = PALETTES[spellType] || PALETTES.fire;
+            const pos = this._phaserToWorld(phaserScene, gameX, gameY);
+            const s = pos.scale;
+            const isCompact = typeof getEffectsMode === 'function' && getEffectsMode() === 'compact';
+
+            const group = new THREE.Group();
+            group.position.set(pos.x, pos.y, 0);
+
+            const outerRingGeo = new THREE.TorusGeometry(130 * s, 4 * s, 10, 48);
+            const outerRingMat = new THREE.MeshBasicMaterial({
+                color: palette.primary,
+                transparent: true,
+                opacity: 0.9,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
+            outerRing.rotation.x = 0.85;
+            group.add(outerRing);
+
+            const innerRingGeo = new THREE.TorusGeometry(84 * s, 3 * s, 8, 36);
+            const innerRingMat = new THREE.MeshBasicMaterial({
+                color: palette.secondary,
+                transparent: true,
+                opacity: 0.85,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
+            innerRing.rotation.x = 0.85;
+            group.add(innerRing);
+
+            const core = this._makeGlowSprite(palette.secondary, 95 * s);
+            core.material.opacity = 0.2;
+            group.add(core);
+
+            const particleCount = isCompact ? 10 : 22;
+            const motes = [];
+            for (let i = 0; i < particleCount; i++) {
+                const angle = (Math.PI * 2 * i) / particleCount;
+                const radius = (150 + (i % 3) * 35) * s;
+                const mote = this._makeGlowSprite(i % 2 === 0 ? palette.primary : palette.secondary, (18 + (i % 4) * 5) * s);
+                mote.userData = { angle, radius, spin: 3.2 + (i % 3) * 0.8 };
+                mote.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius * 0.65, (i % 5 - 2) * 12);
+                group.add(mote);
+                motes.push(mote);
+            }
+
+            this.scene.add(group);
+            const duration = 0.36;
+            let doneFired = false;
+
+            this._effects.push({
+                elapsed: 0,
+                update: (dt, t) => {
+                    const p = Math.min(1, t / duration);
+                    const ease = 1 - Math.pow(1 - p, 2);
+
+                    outerRing.rotation.z += dt * 4.5;
+                    innerRing.rotation.z -= dt * 6.0;
+                    const ringScale = 1.15 - ease * 0.85;
+                    outerRing.scale.setScalar(ringScale);
+                    innerRing.scale.setScalar(ringScale * 1.1);
+                    outerRingMat.opacity = (1 - p) * 0.95;
+                    innerRingMat.opacity = (1 - p) * 0.9;
+
+                    core.material.opacity = Math.sin(p * Math.PI) * 0.95;
+                    core.scale.setScalar((70 + ease * 110) * s);
+
+                    for (const m of motes) {
+                        const a = m.userData.angle + t * m.userData.spin;
+                        const r = m.userData.radius * (1 - ease * 0.92);
+                        m.position.x = Math.cos(a) * r;
+                        m.position.y = Math.sin(a) * r * 0.65;
+                        m.material.opacity = 1 - p * 0.85;
+                    }
+
+                    if (p >= 1) {
+                        if (!doneFired) {
+                            doneFired = true;
+                            if (onComplete) onComplete();
+                        }
+                        return false;
+                    }
+                    return true;
+                },
+                dispose: () => this._disposeGroup(group)
+            });
+
+            this._startLoop();
+            return true;
+        }
+
+        playSpellCast(phaserScene, spellType, startGameX, startGameY, targetGameX, targetGameY, onImpact) {
+            if (!this._ensureInit()) return false;
+            const palette = PALETTES[spellType] || PALETTES.fire;
+            const start = this._phaserToWorld(phaserScene, startGameX, startGameY);
+            const target = this._phaserToWorld(phaserScene, targetGameX, targetGameY);
+            const s = start.scale;
+            const isCompact = typeof getEffectsMode === 'function' && getEffectsMode() === 'compact';
+
+            const group = new THREE.Group();
+
+            // 3D 核心多面體 + 旋轉光環 + 光暈
+            const projectile = new THREE.Group();
+            projectile.position.set(start.x, start.y, 40);
+
+            const coreGeo = new THREE.OctahedronGeometry(26 * s, 0);
+            const coreMat = new THREE.MeshBasicMaterial({
+                color: palette.secondary,
+                transparent: true,
+                opacity: 0.95,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+            projectile.add(coreMesh);
+
+            const haloRingGeo = new THREE.TorusGeometry(42 * s, 3.2 * s, 8, 32);
+            const haloRingMat = new THREE.MeshBasicMaterial({
+                color: palette.primary,
+                transparent: true,
+                opacity: 0.9,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            const haloRing = new THREE.Mesh(haloRingGeo, haloRingMat);
+            haloRing.rotation.x = 0.75;
+            projectile.add(haloRing);
+
+            const outerGlow = this._makeGlowSprite(palette.primary, 135 * s);
+            const innerGlow = this._makeGlowSprite(palette.secondary, 75 * s);
+            projectile.add(outerGlow);
+            projectile.add(innerGlow);
+            group.add(projectile);
+
+            // 弧線控制點（微偏左/右增加魔法飛行張力）
+            const midX = (start.x + target.x) * 0.5 + (start.x <= target.x ? -55 : 55) * s;
+            const midY = (start.y + target.y) * 0.5 + 35 * s;
+
+            const trailParticles = [];
+            let trailTimer = 0;
+            const flightDuration = 0.44;
+            let impacted = false;
+
+            this.scene.add(group);
+
+            this._effects.push({
+                elapsed: 0,
+                update: (dt, t) => {
+                    const p = Math.min(1, t / flightDuration);
+                    const ease = p * p * (2.2 - 1.2 * p);
+                    const inv = 1 - ease;
+
+                    // 二次貝茲曲線位置
+                    const px = inv * inv * start.x + 2 * inv * ease * midX + ease * ease * target.x;
+                    const py = inv * inv * start.y + 2 * inv * ease * midY + ease * ease * target.y;
+                    projectile.position.set(px, py, 40 + Math.sin(p * Math.PI) * 80);
+
+                    coreMesh.rotation.x += dt * 9;
+                    coreMesh.rotation.y += dt * 11;
+                    haloRing.rotation.z += dt * 8;
+                    haloRing.rotation.y += dt * 4;
+                    const pulse = 0.85 + Math.sin(t * 28) * 0.15 + p * 0.35;
+                    projectile.scale.setScalar(pulse);
+
+                    // 拖尾發光粒子
+                    trailTimer += dt;
+                    const interval = isCompact ? 0.036 : 0.018;
+                    if (trailTimer >= interval && p < 0.98) {
+                        trailTimer = 0;
+                        const spark = this._makeGlowSprite(
+                            Math.random() > 0.35 ? palette.primary : palette.secondary,
+                            (28 + Math.random() * 24) * s
+                        );
+                        spark.position.set(
+                            px + (Math.random() - 0.5) * 18 * s,
+                            py + (Math.random() - 0.5) * 18 * s,
+                            projectile.position.z - 10
+                        );
+                        spark.userData = {
+                            vx: (Math.random() - 0.5) * 60 * s,
+                            vy: (Math.random() - 0.5) * 60 * s,
+                            life: 0,
+                            maxLife: 0.28
+                        };
+                        group.add(spark);
+                        trailParticles.push(spark);
+                    }
+
+                    for (let i = trailParticles.length - 1; i >= 0; i--) {
+                        const tp = trailParticles[i];
+                        tp.userData.life += dt;
+                        const lp = tp.userData.life / tp.userData.maxLife;
+                        tp.position.x += tp.userData.vx * dt;
+                        tp.position.y += tp.userData.vy * dt;
+                        tp.material.opacity = Math.max(0, 1 - lp);
+                        tp.scale.multiplyScalar(0.95);
+                        if (lp >= 1) {
+                            group.remove(tp);
+                            tp.material.dispose();
+                            trailParticles.splice(i, 1);
+                        }
+                    }
+
+                    if (p >= 1) {
+                        if (!impacted) {
+                            impacted = true;
+                            this.playImpactBurst(phaserScene, spellType, targetGameX, targetGameY);
+                            if (onImpact) onImpact();
+                        }
+                        if (trailParticles.length === 0) return false;
+                        projectile.visible = false;
+                    }
+                    return true;
+                },
+                dispose: () => this._disposeGroup(group)
+            });
+
+            this._startLoop();
+            return true;
+        }
+
+        playImpactBurst(phaserScene, spellType, gameX, gameY) {
+            if (!this._ensureInit()) return false;
+            const palette = PALETTES[spellType] || PALETTES.fire;
+            const pos = this._phaserToWorld(phaserScene, gameX, gameY);
+            const s = pos.scale;
+            const isCompact = typeof getEffectsMode === 'function' && getEffectsMode() === 'compact';
+
+            const group = new THREE.Group();
+            group.position.set(pos.x, pos.y, 50);
+
+            const flash = this._makeGlowSprite(palette.secondary, 190 * s);
+            group.add(flash);
+
+            const ring1 = new THREE.Mesh(
+                new THREE.TorusGeometry(48 * s, 4.5 * s, 8, 40),
+                new THREE.MeshBasicMaterial({
+                    color: palette.primary,
+                    transparent: true,
+                    opacity: 0.95,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                })
+            );
+            ring1.rotation.x = 0.72;
+            group.add(ring1);
+
+            const ring2 = new THREE.Mesh(
+                new THREE.TorusGeometry(34 * s, 3.5 * s, 8, 36),
+                new THREE.MeshBasicMaterial({
+                    color: palette.secondary,
+                    transparent: true,
+                    opacity: 0.9,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                })
+            );
+            ring2.rotation.x = -0.65;
+            ring2.rotation.y = 0.4;
+            group.add(ring2);
+
+            const shardCount = isCompact ? 14 : 28;
+            const shards = [];
+            for (let i = 0; i < shardCount; i++) {
+                const theta = Math.random() * Math.PI * 2;
+                const speed = (180 + Math.random() * 260) * s;
+                const sp = this._makeGlowSprite(i % 3 === 0 ? palette.secondary : palette.primary, (22 + Math.random() * 24) * s);
+                sp.userData = {
+                    vx: Math.cos(theta) * speed,
+                    vy: Math.sin(theta) * speed,
+                    vz: (Math.random() - 0.5) * 180
+                };
+                group.add(sp);
+                shards.push(sp);
+            }
+
+            this.scene.add(group);
+            const duration = 0.52;
+
+            this._effects.push({
+                elapsed: 0,
+                update: (dt, t) => {
+                    const p = Math.min(1, t / duration);
+                    const easeOut = 1 - Math.pow(1 - p, 3);
+
+                    flash.scale.setScalar((180 + easeOut * 140) * s);
+                    flash.material.opacity = Math.max(0, 1 - p * 1.7);
+
+                    ring1.scale.setScalar(0.5 + easeOut * 2.4);
+                    ring1.rotation.z += dt * 4;
+                    ring1.material.opacity = Math.max(0, (1 - p) * 0.95);
+
+                    ring2.scale.setScalar(0.4 + easeOut * 2.0);
+                    ring2.rotation.z -= dt * 5;
+                    ring2.material.opacity = Math.max(0, (1 - p) * 0.9);
+
+                    for (const sp of shards) {
+                        sp.position.x += sp.userData.vx * dt;
+                        sp.position.y += sp.userData.vy * dt;
+                        sp.position.z += sp.userData.vz * dt;
+                        sp.userData.vx *= 0.94;
+                        sp.userData.vy *= 0.94;
+                        sp.material.opacity = Math.max(0, 1 - p * 1.15);
+                    }
+
+                    return p < 1;
+                },
+                dispose: () => this._disposeGroup(group)
+            });
+
+            this._startLoop();
+            return true;
+        }
+
+        // ① 主動技能 3D 光環與符文粒子（支援單體或全隊多目標）
+        playSkillAura(phaserScene, spellType, gameTargets = []) {
+            if (!gameTargets.length || !this._ensureInit()) return false;
+            const palette = PALETTES[spellType] || PALETTES.light;
+            const isCompact = typeof getEffectsMode === 'function' && getEffectsMode() === 'compact';
+
+            for (const target of gameTargets) {
+                const pos = this._phaserToWorld(phaserScene, target.x, target.y);
+                const s = pos.scale;
+                const group = new THREE.Group();
+                group.position.set(pos.x, pos.y, 45);
+
+                const ring1 = new THREE.Mesh(
+                    new THREE.TorusGeometry(115 * s, 4 * s, 8, 44),
+                    new THREE.MeshBasicMaterial({
+                        color: palette.primary,
+                        transparent: true,
+                        opacity: 0.9,
+                        blending: THREE.AdditiveBlending,
+                        depthWrite: false
+                    })
+                );
+                ring1.rotation.x = 1.05;
+                group.add(ring1);
+
+                const ring2 = new THREE.Mesh(
+                    new THREE.TorusGeometry(78 * s, 3 * s, 8, 36),
+                    new THREE.MeshBasicMaterial({
+                        color: palette.secondary,
+                        transparent: true,
+                        opacity: 0.85,
+                        blending: THREE.AdditiveBlending,
+                        depthWrite: false
+                    })
+                );
+                ring2.rotation.x = 1.05;
+                group.add(ring2);
+
+                const core = this._makeGlowSprite(palette.secondary, 160 * s);
+                group.add(core);
+
+                const moteCount = isCompact ? 8 : 16;
+                const motes = [];
+                for (let i = 0; i < moteCount; i++) {
+                    const angle = (Math.PI * 2 * i) / moteCount;
+                    const r = (55 + (i % 3) * 28) * s;
+                    const sp = this._makeGlowSprite(i % 2 === 0 ? palette.secondary : palette.primary, (20 + (i % 3) * 6) * s);
+                    sp.position.set(Math.cos(angle) * r, -70 * s + (i % 4) * 18 * s, (i % 3 - 1) * 18);
+                    sp.userData = { vy: (150 + (i % 4) * 35) * s, angle, r };
+                    group.add(sp);
+                    motes.push(sp);
+                }
+
+                this.scene.add(group);
+                const duration = 0.78;
+                this._effects.push({
+                    elapsed: 0,
+                    update: (dt, t) => {
+                        const p = Math.min(1, t / duration);
+                        const ease = 1 - Math.pow(1 - p, 2);
+
+                        ring1.rotation.z += dt * 3.5;
+                        ring2.rotation.z -= dt * 5.0;
+                        ring1.scale.setScalar(0.6 + ease * 0.65);
+                        ring2.scale.setScalar(0.7 + ease * 0.55);
+                        ring1.material.opacity = Math.sin(p * Math.PI) * 0.95;
+                        ring2.material.opacity = Math.sin(p * Math.PI) * 0.9;
+                        core.material.opacity = Math.sin(p * Math.PI) * 0.65;
+
+                        for (const sp of motes) {
+                            sp.position.y += sp.userData.vy * dt;
+                            const a = sp.userData.angle + t * 2.4;
+                            sp.position.x = Math.cos(a) * sp.userData.r;
+                            sp.material.opacity = Math.max(0, (1 - p) * 0.95);
+                        }
+                        return p < 1;
+                    },
+                    dispose: () => this._disposeGroup(group)
+                });
+            }
+
+            this._startLoop();
+            return true;
+        }
+
+        // ③ 特殊寶石 3D 引爆特效（炸彈球體衝擊 / 閃電橫掃光束）
+        playSpecialBlast(phaserScene, specialType, gameX, gameY, boardLeftX, boardRightX) {
+            if (!this._ensureInit()) return false;
+            if (specialType === 'bomb') {
+                return this.playImpactBurst(phaserScene, 'fire', gameX, gameY);
+            }
+
+            // 閃電橫向電弧光束
+            const palette = PALETTES.light;
+            const left = this._phaserToWorld(phaserScene, boardLeftX, gameY);
+            const right = this._phaserToWorld(phaserScene, boardRightX, gameY);
+            const center = this._phaserToWorld(phaserScene, gameX, gameY);
+            const s = center.scale;
+            const width = Math.max(80, right.x - left.x);
+            const isCompact = typeof getEffectsMode === 'function' && getEffectsMode() === 'compact';
+
+            const group = new THREE.Group();
+            group.position.set((left.x + right.x) * 0.5, center.y, 55);
+
+            const beam = new THREE.Mesh(
+                new THREE.PlaneGeometry(width, 28 * s),
+                new THREE.MeshBasicMaterial({
+                    color: palette.secondary,
+                    transparent: true,
+                    opacity: 0.95,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                })
+            );
+            group.add(beam);
+
+            const aura = new THREE.Mesh(
+                new THREE.PlaneGeometry(width, 74 * s),
+                new THREE.MeshBasicMaterial({
+                    color: palette.primary,
+                    transparent: true,
+                    opacity: 0.55,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                })
+            );
+            group.add(aura);
+
+            const sparkCount = isCompact ? 10 : 20;
+            const sparks = [];
+            for (let i = 0; i < sparkCount; i++) {
+                const sp = this._makeGlowSprite(i % 2 === 0 ? palette.secondary : palette.primary, (26 + Math.random() * 20) * s);
+                sp.position.set((Math.random() - 0.5) * width, (Math.random() - 0.5) * 24 * s, 10);
+                sp.userData = { vy: (Math.random() - 0.5) * 240 * s };
+                group.add(sp);
+                sparks.push(sp);
+            }
+
+            this.scene.add(group);
+            const duration = 0.38;
+            this._effects.push({
+                elapsed: 0,
+                update: (dt, t) => {
+                    const p = Math.min(1, t / duration);
+                    beam.scale.y = Math.max(0.1, 1.3 - p * 1.1);
+                    aura.scale.y = 0.8 + p * 0.8;
+                    beam.material.opacity = Math.max(0, 1 - p * 1.1);
+                    aura.material.opacity = Math.max(0, 0.6 * (1 - p));
+                    for (const sp of sparks) {
+                        sp.position.y += sp.userData.vy * dt;
+                        sp.material.opacity = Math.max(0, 1 - p * 1.2);
+                    }
+                    return p < 1;
+                },
+                dispose: () => this._disposeGroup(group)
+            });
+
+            this._startLoop();
+            return true;
+        }
+
+        // ④ 致命一擊 / Boss 擊破 3D 碎裂光爆
+        playFatalFinish(phaserScene, spellType, gameX, gameY) {
+            if (!this._ensureInit()) return false;
+            const palette = PALETTES[spellType] || PALETTES.light;
+            const pos = this._phaserToWorld(phaserScene, gameX, gameY);
+            const s = pos.scale;
+            const isCompact = typeof getEffectsMode === 'function' && getEffectsMode() === 'compact';
+
+            const group = new THREE.Group();
+            group.position.set(pos.x, pos.y, 60);
+
+            const flash = this._makeGlowSprite(0xffffff, 260 * s);
+            group.add(flash);
+
+            const shardGeo = new THREE.OctahedronGeometry(14 * s, 0);
+            const shardCount = isCompact ? 10 : 18;
+            const shards = [];
+            for (let i = 0; i < shardCount; i++) {
+                const theta = (Math.PI * 2 * i) / shardCount + Math.random() * 0.3;
+                const speed = (240 + Math.random() * 280) * s;
+                const mat = new THREE.MeshBasicMaterial({
+                    color: i % 2 === 0 ? palette.secondary : palette.primary,
+                    transparent: true,
+                    opacity: 0.95,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                });
+                const mesh = new THREE.Mesh(shardGeo, mat);
+                mesh.userData = {
+                    vx: Math.cos(theta) * speed,
+                    vy: Math.sin(theta) * speed,
+                    vz: (Math.random() - 0.5) * 200,
+                    rx: (Math.random() - 0.5) * 14,
+                    ry: (Math.random() - 0.5) * 14
+                };
+                group.add(mesh);
+                shards.push(mesh);
+            }
+
+            this.scene.add(group);
+            const duration = 0.65;
+            this._effects.push({
+                elapsed: 0,
+                update: (dt, t) => {
+                    const p = Math.min(1, t / duration);
+                    flash.scale.setScalar((220 + p * 220) * s);
+                    flash.material.opacity = Math.max(0, 1 - p * 1.8);
+                    for (const m of shards) {
+                        m.position.x += m.userData.vx * dt;
+                        m.position.y += m.userData.vy * dt;
+                        m.position.z += m.userData.vz * dt;
+                        m.rotation.x += m.userData.rx * dt;
+                        m.rotation.y += m.userData.ry * dt;
+                        m.userData.vx *= 0.95;
+                        m.userData.vy *= 0.95;
+                        m.material.opacity = Math.max(0, 1 - p * 1.1);
+                    }
+                    return p < 1;
+                },
+                dispose: () => {
+                    shardGeo.dispose();
+                    this._disposeGroup(group);
+                }
+            });
+
+            this._startLoop();
+            return true;
+        }
+
+        // ⑤ 勝利結算 3D 金色星塵噴泉
+        playVictoryCelebration(phaserScene, centerGameX, centerGameY) {
+            if (!this._ensureInit()) return false;
+            const pos = this._phaserToWorld(phaserScene, centerGameX, centerGameY);
+            const s = pos.scale;
+            const isCompact = typeof getEffectsMode === 'function' && getEffectsMode() === 'compact';
+
+            const group = new THREE.Group();
+            group.position.set(pos.x, pos.y, 50);
+
+            const count = isCompact ? 20 : 42;
+            const stars = [];
+            for (let i = 0; i < count; i++) {
+                const sp = this._makeGlowSprite(i % 3 === 0 ? 0xffffff : 0xffe47a, (22 + Math.random() * 26) * s);
+                const angle = Math.random() * Math.PI * 2;
+                const speed = (110 + Math.random() * 240) * s;
+                sp.position.set((Math.random() - 0.5) * 180 * s, (Math.random() - 0.5) * 100 * s, 0);
+                sp.userData = {
+                    vx: Math.cos(angle) * speed * 0.75,
+                    vy: (180 + Math.random() * 260) * s,
+                    gravity: -320 * s
+                };
+                group.add(sp);
+                stars.push(sp);
+            }
+
+            this.scene.add(group);
+            const duration = 1.45;
+            this._effects.push({
+                elapsed: 0,
+                update: (dt, t) => {
+                    const p = Math.min(1, t / duration);
+                    for (const sp of stars) {
+                        sp.userData.vy += sp.userData.gravity * dt;
+                        sp.position.x += sp.userData.vx * dt;
+                        sp.position.y += sp.userData.vy * dt;
+                        sp.material.opacity = Math.max(0, 1 - p * 0.95);
+                    }
+                    return p < 1;
+                },
+                dispose: () => this._disposeGroup(group)
+            });
+
+            this._startLoop();
+            return true;
+        }
+    }
+
+    global.ThreeVFX = new ThreeVFXManager();
+})(typeof window !== 'undefined' ? window : globalThis);

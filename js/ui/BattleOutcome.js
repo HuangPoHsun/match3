@@ -96,6 +96,7 @@
             this.board.destroy();
             this.board = null;
         }
+        window.ThreeVFX?.playVictoryCelebration(this, this.scale.width / 2, this.scale.height * 0.42);
 
         // 最終關卡（stage_25）通關 → 特別演出
         if (!nextStageId) {

@@ -680,7 +680,7 @@ class Match3Board {
             const radius = type === 'water' ? 7 : type === 'grass' ? 8 : 6;
             const particle = type === 'grass'
                 ? this.scene.add.text(gem.x, gem.y, symbols[type], { fontSize: '28px', color: '#baffc8' }).setOrigin(0.5).setDepth(8)
-                : this.scene.add.circle(gem.x, gem.y, radius, color, 0.92).setDepth(8);
+                : this.scene.add.circle(gem.x, gem.y, radius, color, 0.92).setDepth(8).setBlendMode(Phaser.BlendModes.ADD);
             const distance = 45 + Math.random() * 42;
             this.scene.tweens.add({
                 targets: particle,
@@ -833,6 +833,14 @@ class Match3Board {
             processed.add(current);
 
             const { row, col, specialType } = current.gemData;
+            window.ThreeVFX?.playSpecialBlast(
+                this.scene,
+                specialType,
+                current.x,
+                current.y,
+                this.boardX,
+                this.boardX + this.COLS * this.GEM_SIZE
+            );
 
             if (specialType === 'lightning') {
                 for (let c = 0; c < this.COLS; c++) {

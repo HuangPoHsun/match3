@@ -987,12 +987,15 @@ class GameUI {
     // 消除完成後先把盤面能量聚集起來，答對後才真正飛向敵人。
     showSpellCharge(spellType, callback) {
         SFX.spellCharge(spellType);
-        const colors = { fire: 0xff5a32, water: 0x4aa8ff, grass: 0x5be27a, dark: 0xa66bff, light: 0xffef8a };
-        const color = colors[spellType] || colors.fire;
         const cx = this.scene.scale.width / 2;
         const cy = this.scene._boardRect
             ? this.scene._boardRect.y + this.scene._boardRect.h / 2
             : 1202;
+        if (window.ThreeVFX?.playSpellCharge(this.scene, spellType, cx, cy, callback)) {
+            return;
+        }
+        const colors = { fire: 0xff5a32, water: 0x4aa8ff, grass: 0x5be27a, dark: 0xa66bff, light: 0xffef8a };
+        const color = colors[spellType] || colors.fire;
         const count = getEffectsMode() === 'compact' ? 4 : 8;
         let finished = 0;
         for (let i = 0; i < count; i++) {
@@ -1014,49 +1017,54 @@ class GameUI {
         }
     }
 
-    // 顯示法術施放特效（答對後由棋盤飛向敵人）
+    // 顯示法術施放特效（優先使用 Three.js 3D 光球與魔法陣，安全降級為 2D 光球）
     showSpellEffect(spellType, targetX, targetY, callback) {
         const effects = {
-            'fire': { emoji: '🔥', color: 0xff5533, particles: 10, ease: 'Expo.easeIn' },
-            'water': { emoji: '💧', color: 0x55aaff, particles: 8, ease: 'Sine.easeIn' },
-            'grass': { emoji: '🌿', color: 0x55dd77, particles: 8, ease: 'Sine.easeInOut' },
-            'dark': { emoji: '◆', color: 0x9944ff, particles: 10, ease: 'Back.easeIn' },
-            'light': { emoji: '✦', color: 0xfff2a0, particles: 14, ease: 'Expo.easeIn' }
+            'fire':  { color: 0xff5533, glow: 0xffb84d, particles: 10, ease: 'Expo.easeIn' },
+            'water': { color: 0x38a8ff, glow: 0xa6ecff, particles: 8,  ease: 'Sine.easeIn' },
+            'grass': { color: 0x45e675, glow: 0xc2ff9e, particles: 8,  ease: 'Sine.easeInOut' },
+            'wood':  { color: 0x45e675, glow: 0xc2ff9e, particles: 8,  ease: 'Sine.easeInOut' },
+            'dark':  { color: 0x9b52ff, glow: 0xe3a8ff, particles: 10, ease: 'Back.easeIn' },
+            'light': { color: 0xffe066, glow: 0xffffff, particles: 14, ease: 'Expo.easeIn' }
         };
-        
+
         const effect = effects[spellType] || effects['fire'];
         const startX = this.scene.scale.width / 2;
         const startY = this.scene._boardRect
             ? this.scene._boardRect.y + this.scene._boardRect.h / 2
             : 1202;
+
+        if (window.ThreeVFX?.playSpellCast(this.scene, spellType, startX, startY, targetX, targetY, () => {
+            if (getEffectsMode() === 'full') this.scene?.cameras?.main?.shake?.(130, 0.004);
+            if (callback) callback();
+        })) {
+            return;
+        }
+
+        // 安全降級（例如 iOS Safe Renderer）：改用 2D 光球取代 Emoji
         this.createSpellTrail(startX, startY, targetX, targetY, effect.color);
-        
-        // 主要法術文字（從棋盤中央出發）
-        const spellText = this.scene.add.text(startX, startY, effect.emoji, {
-            fontSize: '112px'
-        }).setOrigin(0.5).setDepth(90).setScale(0);
-        
-        // 法術前進動畫
+        const coreOrb = this.scene.add.circle(startX, startY, 24, effect.glow, 0.95).setDepth(90).setScale(0.2);
+        const auraOrb = this.scene.add.circle(startX, startY, 42, effect.color, 0.42).setDepth(89).setScale(0.2);
+
         this.scene.tweens.add({
-            targets: spellText,
-            scale: 1.2,
-            duration: 200,
+            targets: [coreOrb, auraOrb],
+            scale: 1.1,
+            duration: 180,
             ease: 'Back.easeOut',
             onComplete: () => {
                 this.scene.tweens.add({
-                    targets: spellText,
+                    targets: [coreOrb, auraOrb],
                     x: targetX,
                     y: targetY,
-                    scale: 1.8,
-                    alpha: 0,
-                    duration: 400,
+                    scale: 1.4,
+                    alpha: 0.15,
+                    duration: 380,
                     ease: effect.ease,
                     onComplete: () => {
-                        spellText.destroy();
-                        // 爆炸效果 + 粒子都在怪物身上爆發
+                        coreOrb.destroy();
+                        auraOrb.destroy();
                         this.createExplosion(targetX, targetY, effect.color);
                         this.createSpellParticles(targetX, targetY, effect.color, effect.particles);
-                        // 法術額外：DOM 波紋
                         this.createSpellShockwave(targetX, targetY, effect.color);
                         if (callback) callback();
                     }
