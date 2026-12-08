@@ -109,13 +109,15 @@ class BattleScene extends Phaser.Scene {
         const worldId = this.stageData?.world || 'forest';
         const bgKey = `bg_${worldId}`;
         const worldVisual = {
-            forest: { tint: 0x143b2a, accent: 0x6fcf8d },
-            ice:    { tint: 0x12314b, accent: 0x7fd8ff },
-            lava:   { tint: 0x42180f, accent: 0xff8a55 },
-            castle: { tint: 0x241438, accent: 0xb986ef },
-            heaven: { tint: 0x3d3512, accent: 0xffdf75 }
-        }[worldId] || { tint: 0x143b2a, accent: 0x6fcf8d };
+            forest: { tint: 0x143b2a, accent: 0x6fcf8d, boardBase: 0x091c15, boardTile: 0x194734 },
+            ice:    { tint: 0x12314b, accent: 0x7fd8ff, boardBase: 0x0a1c2d, boardTile: 0x173e60 },
+            lava:   { tint: 0x42180f, accent: 0xff8a55, boardBase: 0x1d0f0c, boardTile: 0x3d1c14 },
+            castle: { tint: 0x241438, accent: 0xb986ef, boardBase: 0x150d23, boardTile: 0x2c1b47 },
+            heaven: { tint: 0x3d3512, accent: 0xffdf75, boardBase: 0x171c26, boardTile: 0x2d3544 }
+        }[worldId] || { tint: 0x143b2a, accent: 0x6fcf8d, boardBase: 0x091c15, boardTile: 0x194734 };
         this._battleAccent = worldVisual.accent;
+        this._boardBase = worldVisual.boardBase;
+        this._boardTile = worldVisual.boardTile;
         if (this.textures.exists(bgKey)) {
             this.add.image(W / 2, H / 2, bgKey)
                 .setDisplaySize(W, H).setDepth(-2).setAlpha(0.84);
@@ -142,32 +144,58 @@ class BattleScene extends Phaser.Scene {
         const boardTotalH = 7 * BATTLE_LAYOUT.boardCell;
         const boardLeftX  = Math.round((W - boardTotalW) / 2);
         const boardTopY   = BATTLE_LAYOUT.boardY;
-        const pad = 14;
+        const pad = 18;
         const boardPanel = this.add.graphics().setDepth(1);
-        boardPanel.fillStyle(0x020807, 0.42);
+        // 外層深陰影
+        boardPanel.fillStyle(0x020807, 0.52);
         boardPanel.fillRoundedRect(
             boardLeftX - pad + 8,
-            boardTopY - pad + 12,
+            boardTopY - pad + 14,
             boardTotalW + pad * 2,
             boardTotalH + pad * 2,
-            22
+            26
         );
-        boardPanel.fillStyle(0x11130f, 0.92);
+        // 主體石板底座
+        boardPanel.fillStyle(worldVisual.boardBase, 0.86);
         boardPanel.fillRoundedRect(
             boardLeftX - pad,
             boardTopY - pad,
             boardTotalW + pad * 2,
             boardTotalH + pad * 2,
-            22
+            26
         );
-        boardPanel.lineStyle(4, worldVisual.accent, 0.82);
+        // 雙層鑲金邊框（外暗金＋內亮高光）
+        boardPanel.lineStyle(5, 0xcbbd7a, 0.72);
         boardPanel.strokeRoundedRect(
             boardLeftX - pad,
             boardTopY - pad,
             boardTotalW + pad * 2,
             boardTotalH + pad * 2,
-            22
+            26
         );
+        boardPanel.lineStyle(3, worldVisual.accent, 0.85);
+        boardPanel.strokeRoundedRect(
+            boardLeftX - pad + 6,
+            boardTopY - pad + 6,
+            boardTotalW + pad * 2 - 12,
+            boardTotalH + pad * 2 - 12,
+            21
+        );
+        // 四角菱形金飾鉚釘
+        [
+            [boardLeftX - pad + 18, boardTopY - pad + 18],
+            [boardLeftX + boardTotalW + pad - 18, boardTopY - pad + 18],
+            [boardLeftX - pad + 18, boardTopY + boardTotalH + pad - 18],
+            [boardLeftX + boardTotalW + pad - 18, boardTopY + boardTotalH + pad - 18]
+        ].forEach(([rx, ry]) => {
+            boardPanel.fillStyle(0xf0dc89, 0.92);
+            boardPanel.fillPoints([
+                { x: rx, y: ry - 9 },
+                { x: rx + 9, y: ry },
+                { x: rx, y: ry + 9 },
+                { x: rx - 9, y: ry }
+            ], true);
+        });
 
         // 切換到戰鬥 BGM
         const menuBgm = this.sound.get('bgm_menu');
@@ -536,7 +564,9 @@ class BattleScene extends Phaser.Scene {
             const boardX = Math.round((this.scale.width - totalW) / 2);
             this.board = new Match3Board(this, boardX, BATTLE_LAYOUT.boardY, {
                 cols: 8, rows: 7, cellSize: BATTLE_LAYOUT.boardCell,
-                accent: this._battleAccent
+                accent: this._battleAccent,
+                baseColor: this._boardBase,
+                tileColor: this._boardTile
             });
             // 存棋盤座標供遮罩使用
             this._boardRect = {
@@ -743,7 +773,7 @@ class BattleScene extends Phaser.Scene {
             this.updateWordChargeDisplay();
 
             if (!shouldAskQuestion) {
-                const basicDamage = Math.max(5, Math.floor(totalDamage * 0.38));
+                const basicDamage = Math.max(4, Math.floor(totalDamage * 0.22));
                 const waveAtAttack = this.currentWave;
                 this.showBoardMask();
                 this.ui.showAttackResult({

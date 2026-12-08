@@ -7,7 +7,7 @@ const DIFFICULTY_BATTLE_TUNING = Object.freeze({
         attackScale: 0.90,
         minDamagePerHit: 2,
         baseTime: 12,
-        wordCharge: 3,
+        wordCharge: 2,
         partyPressurePerExtraMember: 0.03,
         streakMultipliers: Object.freeze([1.00, 1.05, 1.10, 1.20]),
         streakHits: Object.freeze([1, 1, 1, 1])
@@ -16,7 +16,7 @@ const DIFFICULTY_BATTLE_TUNING = Object.freeze({
         attackScale: 1.00,
         minDamagePerHit: 3,
         baseTime: 10,
-        wordCharge: 3,
+        wordCharge: 2,
         partyPressurePerExtraMember: 0.05,
         streakMultipliers: Object.freeze([1.00, 1.15, 1.30, 1.50]),
         streakHits: Object.freeze([1, 1, 2, 2])

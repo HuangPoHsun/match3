@@ -13,6 +13,8 @@ class Match3Board {
         this.COLS = config.cols || 6;
         this.GEM_SIZE = config.cellSize || 124;
         this.BOARD_ACCENT = config.accent || 0x739a7d;
+        this.BOARD_BASE = config.baseColor || 0x091c15;
+        this.BOARD_TILE = config.tileColor || 0x194734;
         
         // 5 種一般寶石屬性
         this.GEM_TYPES = [
@@ -194,23 +196,111 @@ class Match3Board {
         const totalH = this.ROWS * this.GEM_SIZE;
 
         const bgG = this.scene.add.graphics().setDepth(1);
-        bgG.fillStyle(0x100d0a, 0.96);
-        bgG.fillRoundedRect(this.boardX, this.boardY, totalW, totalH, 12);
-        bgG.lineStyle(4, this.BOARD_ACCENT, 0.78);
-        bgG.strokeRoundedRect(this.boardX, this.boardY, totalW, totalH, 12);
+        bgG.fillStyle(this.BOARD_BASE, 0.62);
+        bgG.fillRoundedRect(this.boardX, this.boardY, totalW, totalH, 16);
+        // 中央柔和魔法光暈，增加立體景深
+        bgG.fillStyle(this.BOARD_ACCENT, 0.08);
+        bgG.fillEllipse(this.boardX + totalW / 2, this.boardY + totalH / 2, totalW * 0.82, totalH * 0.78);
 
-        const g = this.scene.add.graphics().setDepth(2);
+        const hexToRgb = (hex) => ({
+            r: (hex >> 16) & 0xff,
+            g: (hex >> 8) & 0xff,
+            b: hex & 0xff
+        });
+        const makeSlotTexture = (key, isEven) => {
+            if (this.scene.textures.exists(key)) return;
+            const size = this.GEM_SIZE;
+            const canvasTex = this.scene.textures.createCanvas(key, size, size);
+            const ctx = canvasTex.getContext();
+            const pad = 6;
+            const w = size - pad * 2;
+            const r = 20;
+            const base = hexToRgb(this.BOARD_BASE);
+            const tile = hexToRgb(this.BOARD_TILE);
+            const acc = hexToRgb(this.BOARD_ACCENT);
+
+            const roundRectPath = (x, y, rw, rh, rad) => {
+                ctx.beginPath();
+                ctx.moveTo(x + rad, y);
+                ctx.lineTo(x + rw - rad, y);
+                ctx.quadraticCurveTo(x + rw, y, x + rw, y + rad);
+                ctx.lineTo(x + rw, y + rh - rad);
+                ctx.quadraticCurveTo(x + rw, y + rh, x + rw - rad, y + rh);
+                ctx.lineTo(x + rad, y + rh);
+                ctx.quadraticCurveTo(x, y + rh, x, y + rh - rad);
+                ctx.lineTo(x, y + rad);
+                ctx.quadraticCurveTo(x, y, x + rad, y);
+                ctx.closePath();
+            };
+
+            // 1. 下右斜角外緣高光（營造凹槽下沉感）
+            roundRectPath(pad + 1, pad + 1.5, w, w, r);
+            ctx.strokeStyle = `rgba(${acc.r}, ${acc.g}, ${acc.b}, ${isEven ? 0.34 : 0.22})`;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // 2. 凹槽本體斜向深淺漸層
+            ctx.save();
+            roundRectPath(pad, pad, w, w, r);
+            ctx.clip();
+
+            const grad = ctx.createLinearGradient(pad, pad, pad + w, pad + w);
+            if (isEven) {
+                grad.addColorStop(0, `rgba(2, 7, 5, 0.84)`);
+                grad.addColorStop(0.45, `rgba(${tile.r}, ${tile.g}, ${tile.b}, 0.64)`);
+                grad.addColorStop(1, `rgba(${Math.min(255, tile.r + 24)}, ${Math.min(255, tile.g + 28)}, ${Math.min(255, tile.b + 24)}, 0.72)`);
+            } else {
+                grad.addColorStop(0, `rgba(1, 5, 4, 0.90)`);
+                grad.addColorStop(0.55, `rgba(${base.r}, ${base.g}, ${base.b}, 0.74)`);
+                grad.addColorStop(1, `rgba(${tile.r}, ${tile.g}, ${tile.b}, 0.56)`);
+            }
+            ctx.fillStyle = grad;
+            ctx.fillRect(pad, pad, w, w);
+
+            // 3. 中央微弱魔法聚光
+            const radGrad = ctx.createRadialGradient(size / 2, size / 2, 4, size / 2, size / 2, w * 0.46);
+            radGrad.addColorStop(0, `rgba(${acc.r}, ${acc.g}, ${acc.b}, ${isEven ? 0.16 : 0.09})`);
+            radGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = radGrad;
+            ctx.fillRect(pad, pad, w, w);
+
+            // 4. 上左內緣深陰影（最關鍵的 3D 凹槽深度）
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.85)';
+            ctx.lineWidth = 8;
+            roundRectPath(pad + 3, pad + 4, w + 2, w + 2, r);
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
+            ctx.lineWidth = 4;
+            roundRectPath(pad + 2, pad + 3, w, w, r);
+            ctx.stroke();
+
+            ctx.restore();
+
+            // 5. 細緻外框邊線
+            roundRectPath(pad, pad, w, w, r);
+            ctx.strokeStyle = `rgba(${acc.r}, ${acc.g}, ${acc.b}, ${isEven ? 0.26 : 0.16})`;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            canvasTex.refresh();
+        };
+
+        const evenKey = `board_slot_e_${this.BOARD_BASE}_${this.BOARD_TILE}_${this.BOARD_ACCENT}`;
+        const oddKey = `board_slot_o_${this.BOARD_BASE}_${this.BOARD_TILE}_${this.BOARD_ACCENT}`;
+        makeSlotTexture(evenKey, true);
+        makeSlotTexture(oddKey, false);
+
+        const slotImages = [];
         for (let row = 0; row < this.ROWS; row++) {
             for (let col = 0; col < this.COLS; col++) {
-                const cx = this.boardX + col * this.GEM_SIZE;
-                const cy = this.boardY + row * this.GEM_SIZE;
-                g.fillStyle((row + col) % 2 === 0 ? 0x253027 : 0x171b17, 0.18);
-                g.fillRect(cx + 3, cy + 3, this.GEM_SIZE - 6, this.GEM_SIZE - 6);
-                g.lineStyle(1, 0xd9eadf, 0.055);
-                g.strokeRect(cx, cy, this.GEM_SIZE, this.GEM_SIZE);
+                const cx = this.boardX + col * this.GEM_SIZE + this.GEM_SIZE / 2;
+                const cy = this.boardY + row * this.GEM_SIZE + this.GEM_SIZE / 2;
+                const key = (row + col) % 2 === 0 ? evenKey : oddKey;
+                slotImages.push(this.scene.add.image(cx, cy, key).setDepth(2));
             }
         }
-        this._boardGraphics = [bgG, g];
+        this._boardGraphics = [bgG, ...slotImages];
 
         for (let row = 0; row < this.ROWS; row++) {
             this.grid[row] = [];

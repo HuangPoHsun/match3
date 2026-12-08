@@ -16,9 +16,9 @@ const BATTLE_LAYOUT = Object.freeze({
 // 舊分頁可能快取了尚未載入 balance.js 的 index.html；主程式必須仍可獨立啟動。
 // 這組 fallback 與 balance.js 相同，避免版本更新期間卡在世界地圖或 Boss 入口。
 const MATCH3_FALLBACK_TUNING = Object.freeze({
-    1: Object.freeze({ attackScale: 0.90, minDamagePerHit: 2, baseTime: 12, wordCharge: 3,
+    1: Object.freeze({ attackScale: 0.90, minDamagePerHit: 2, baseTime: 12, wordCharge: 2,
         partyPressurePerExtraMember: 0.03, streakMultipliers: [1.00, 1.05, 1.10, 1.20], streakHits: [1, 1, 1, 1] }),
-    2: Object.freeze({ attackScale: 1.00, minDamagePerHit: 3, baseTime: 10, wordCharge: 3,
+    2: Object.freeze({ attackScale: 1.00, minDamagePerHit: 3, baseTime: 10, wordCharge: 2,
         partyPressurePerExtraMember: 0.05, streakMultipliers: [1.00, 1.15, 1.30, 1.50], streakHits: [1, 1, 2, 2] }),
     3: Object.freeze({ attackScale: 1.12, minDamagePerHit: 4, baseTime: 8, wordCharge: 2,
         partyPressurePerExtraMember: 0.06, streakMultipliers: [1.00, 1.25, 1.50, 2.00], streakHits: [1, 2, 2, 3] })

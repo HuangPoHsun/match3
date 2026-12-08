@@ -311,37 +311,47 @@ class GameUI {
         hud.fillStyle(0xd8c36e, 0.78);
         hud.fillRect(0, HUD_H - 5, W, 5);
 
-        this.scene.add.text(44, 38, 'BATTLE', {
+        const leftCenterX = 22 + 252 / 2;
+        const midW = W - 754;
+        const midCenterX = 292 + midW / 2;
+        const eyebrowY = 48;
+        const valueY = 104;
+
+        this.scene.add.text(leftCenterX, eyebrowY, 'BATTLE', {
             fontSize: TYPE_SCALE.micro, fontFamily: LATIN_DISPLAY_FONT, color: '#a8bdb2', letterSpacing: 4
-        }).setOrigin(0, 0.5).setDepth(21);
-        this.scene.add.text(W / 2, 38, 'MISSION', {
+        }).setOrigin(0.5, 0.5).setDepth(21);
+        this.scene.add.text(midCenterX, eyebrowY, 'MISSION', {
             fontSize: TYPE_SCALE.micro, fontFamily: LATIN_DISPLAY_FONT, color: '#a8bdb2', letterSpacing: 4
         }).setOrigin(0.5, 0.5).setDepth(21);
 
-        // 左：波次
-        this.elements.waveText = this.scene.add.text(44, 102, '波次 1 / 1', {
+        // 左：波次（置中於左欄框內）
+        this.elements.waveText = this.scene.add.text(leftCenterX, valueY, '波次 1 / 1', {
             fontSize: TYPE_SCALE.body, fontFamily: F, fontStyle: 'bold', color: '#f0f5f2'
-        }).setOrigin(0, 0.5).setDepth(21);
+        }).setOrigin(0.5, 0.5).setDepth(21);
 
-        // 中：顯示真正的關卡編號與名稱，不再固定寫「第1關」。
+        // 中：置中於中欄框內（修正原本誤用 W/2 導致偏右的問題）
         const stage = this.scene.stageData;
         const stageNumber = Number(String(stage?.id || 'stage_1').replace(/\D/g, '')) || 1;
         const stageLabel = `${String(stageNumber).padStart(2, '0')}  ·  ${stage?.name || '冒險'}`;
-        this.elements.stageText = this.scene.add.text(W / 2, 102, stageLabel, {
+        this.elements.stageText = this.scene.add.text(midCenterX, valueY, stageLabel, {
             fontSize: TYPE_SCALE.body, fontFamily: F, fontStyle: 'bold', color: '#f5da7b'
         }).setOrigin(0.5, 0.5).setDepth(21);
+        if (this.elements.stageText.width > midW - 44) {
+            this.elements.stageText.setScale((midW - 44) / this.elements.stageText.width);
+        }
 
-        // 右：金幣顯示
+        // 右：金幣顯示（依數字寬度動態推開「金幣」，避免 4 位數以上重疊）
         const gold = this.scene.charManager ? this.scene.charManager.getGold() : 0;
-        this.scene.add.text(W - 414, 38, 'REWARD', {
+        this.scene.add.text(W - 418, eyebrowY, 'REWARD', {
             fontSize: TYPE_SCALE.micro, fontFamily: LATIN_DISPLAY_FONT, color: '#a8bdb2', letterSpacing: 4
         }).setOrigin(0, 0.5).setDepth(21);
-        this.elements.goldText = this.scene.add.text(W - 414, 102, `${gold}`, {
+        this.elements.goldText = this.scene.add.text(W - 418, valueY, `${gold}`, {
             fontSize: TYPE_SCALE.body, fontFamily: F, fontStyle: 'bold', color: '#f5da7b'
         }).setOrigin(0, 0.5).setDepth(21);
-        this.scene.add.text(W - 326, 102, '金幣', {
+        this.elements.goldUnitText = this.scene.add.text(W - 330, valueY, '金幣', {
             fontSize: TYPE_SCALE.micro, fontFamily: F, color: '#c1d0c8'
         }).setOrigin(0, 0.5).setDepth(21);
+        this._layoutGoldDisplay();
 
         // 右：⏸ 暫停 + 🔊 靜音
         const muteBtn = this.scene.add.text(W - 62, 84,
@@ -746,9 +756,27 @@ class GameUI {
     }
     
     // 顯示連鎖提示文字（chainCount >= 2 時呼叫）
+    _layoutGoldDisplay() {
+        const gText = this.elements.goldText;
+        const uText = this.elements.goldUnitText;
+        if (!gText || !uText) return;
+        gText.setScale(1);
+        uText.setScale(1);
+        const maxTotalW = 205;
+        const gap = 10;
+        const rawW = gText.width + gap + uText.width;
+        if (rawW > maxTotalW) {
+            const s = maxTotalW / rawW;
+            gText.setScale(s);
+            uText.setScale(s);
+        }
+        uText.setX(gText.x + gText.displayWidth + gap * gText.scaleX);
+    }
+
     updateGoldDisplay() {
         if (this.elements.goldText && this.scene.charManager) {
             this.elements.goldText.setText(`${this.scene.charManager.getGold()}`);
+            this._layoutGoldDisplay();
         }
     }
 
@@ -919,69 +947,68 @@ class GameUI {
         }, 1650);
     }
 
-    // 顯示戰鬥訊息
+    // 顯示戰鬥訊息（自動避開中央攻擊/反擊面板，且使用膠囊樣式避免巨大字體重疊）
     showBattleMessage(text, color = '#ffffff') {
         const isBoardPhase = this._useBoardCenter;
+        const canvas = document.querySelector('#game-container canvas');
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const scaleY = rect.height / this.scene.scale.height;
+        const board = this.scene._boardRect || {
+            x: 60, y: 684, w: this.scene.scale.width - 120, h: 7 * 158
+        };
 
-        if (isBoardPhase) {
-            // 攻擊動畫期間：用 DOM element 顯示在遮罩上方
-            const canvas = document.querySelector('#game-container canvas');
-            if (!canvas) return;
-            const rect = canvas.getBoundingClientRect();
-            const scaleY = rect.height / this.scene.scale.height;
-            const boardCenterYPx = rect.top + (this._boardCenterY || 1202) * scaleY;
-
-            const div = document.createElement('div');
-            div.style.cssText = [
-                'position:fixed',
-                `left:0`, `right:0`,
-                `top:${boardCenterYPx - 60}px`,
-                'text-align:center',
-                'font-size:52px',
-                `font-family:${FONT}`,
-                'font-weight:900',
-                `color:${color}`,
-                'text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000',
-                'z-index:95',
-                'pointer-events:none',
-                'opacity:0',
-                'white-space:pre-line',
-                'line-height:1.4',
-                'transition:opacity 0.2s',
-                'line-height:1.2',
-            ].join(';');
-            div.textContent = text;
-            document.body.appendChild(div);
-
-            // 淡入
-            requestAnimationFrame(() => { div.style.opacity = '1'; });
-
-            // 停留後上飄淡出（停留 2.5 秒）
-            setTimeout(() => {
-                div.style.transition = 'opacity 0.8s, top 0.8s';
-                div.style.opacity = '0';
-                div.style.top = `${boardCenterYPx - 130}px`;
-                setTimeout(() => { if (div.parentNode) div.parentNode.removeChild(div); }, 900);
-            }, 2500);
-
-        } else {
-            // 非攻擊期間：Phaser text（HUD 上方）
-            const cx = this.scene.scale.width / 2;
-            const msg = this.scene.add.text(cx, 480, text, {
-                fontSize: TYPE_SCALE.subheading, fontFamily: FONT, fontStyle: 'bold',
-                color: color, stroke: '#000000', strokeThickness: 3, align: 'center'
-            }).setOrigin(0.5).setDepth(50).setAlpha(0);
-
-            this.scene.tweens.add({
-                targets: msg, alpha: 1, duration: 200,
-                onComplete: () => {
-                    this.scene.tweens.add({
-                        targets: msg, alpha: 0, y: 440, duration: 800, delay: 1500,
-                        onComplete: () => msg.destroy()
-                    });
-                }
-            });
+        if (this._battleMsgEl?.parentNode) {
+            this._battleMsgEl.parentNode.removeChild(this._battleMsgEl);
+            this._battleMsgEl = null;
         }
+
+        // 若中央已有攻擊/反擊面板，訊息改顯示在棋盤下方區域，完全不重疊
+        const hasCenterPanel = Boolean(this._attackResultEl?.parentNode);
+        const targetGameY = hasCenterPanel
+            ? board.y + board.h * 0.78
+            : (isBoardPhase ? (this._boardCenterY || (board.y + board.h * 0.5)) : board.y + 110);
+        const topPx = rect.top + targetGameY * scaleY;
+
+        const div = document.createElement('div');
+        div.style.cssText = [
+            'position:fixed',
+            'left:50%',
+            `top:${topPx}px`,
+            'transform:translate(-50%, -50%)',
+            'max-width:86vw',
+            'padding:8px 20px',
+            'border-radius:999px',
+            'background:rgba(7, 23, 21, 0.92)',
+            `border:1.5px solid ${color}`,
+            'box-shadow:0 8px 24px rgba(0,0,0,0.45)',
+            'text-align:center',
+            'font-size:clamp(15px, 3vw, 20px)',
+            `font-family:${FONT}`,
+            'font-weight:700',
+            `color:${color}`,
+            'z-index:96',
+            'pointer-events:none',
+            'opacity:0',
+            'white-space:pre-line',
+            'line-height:1.35',
+            'transition:opacity 0.2s ease, top 0.6s ease'
+        ].join(';');
+        div.textContent = text;
+        document.body.appendChild(div);
+        this._battleMsgEl = div;
+
+        requestAnimationFrame(() => { div.style.opacity = '1'; });
+
+        setTimeout(() => {
+            if (this._battleMsgEl !== div) return;
+            div.style.opacity = '0';
+            div.style.top = `${topPx - 28}px`;
+            setTimeout(() => {
+                if (div.parentNode) div.parentNode.removeChild(div);
+                if (this._battleMsgEl === div) this._battleMsgEl = null;
+            }, 600);
+        }, 2100);
     }
 
     // 消除完成後先把盤面能量聚集起來，答對後才真正飛向敵人。
@@ -1293,6 +1320,10 @@ class GameUI {
             this._attackResultEl.parentNode.removeChild(this._attackResultEl);
         }
         this._attackResultEl = null;
+        if (this._battleMsgEl?.parentNode) {
+            this._battleMsgEl.parentNode.removeChild(this._battleMsgEl);
+        }
+        this._battleMsgEl = null;
         if (window.speechSynthesis) window.speechSynthesis.cancel();
         SFX.duckBgm(false);
 
