@@ -194,7 +194,7 @@
                     y - h / 2 + Math.round(8 * scale),
                     role.label,
                     {
-                        fontSize: `${Math.max(34, Math.round(36 * scale))}px`, fontFamily: FONT,
+                        fontSize: `${Math.max(22, Math.round(32 * scale))}px`, fontFamily: FONT,
                         fontStyle: 'bold', color: role.color || '#ffffff', backgroundColor: '#07110edd',
                         padding: { x: Math.round(9 * scale), y: Math.round(6 * scale) }
                     }
@@ -208,7 +208,7 @@
                     y - h / 2 + Math.round(8 * scale),
                     `弱點 ${ELEMENT_EMOJI[weakness] || ''}`,
                     {
-                        fontSize: `${Math.max(36, Math.round(38 * scale))}px`, fontFamily: FONT,
+                        fontSize: `${Math.max(24, Math.round(34 * scale))}px`, fontFamily: FONT,
                         fontStyle: 'bold',
                         color: '#fff5bd', backgroundColor: '#5a221fcc',
                         padding: { x: Math.round(9 * scale), y: Math.round(6 * scale) }

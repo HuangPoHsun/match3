@@ -1,7 +1,7 @@
 // 英文單字魔法師：所有模組共用的安全視覺主題。
 // 使用 var 是刻意的：此檔在其他遊戲模組前載入，讓舊式 script 都能可靠存取。
 var FONT = "-apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', Arial, sans-serif";
-var DISPLAY_FONT = "'Iowan Old Style', 'Songti TC', STSong, Georgia, serif";
+var DISPLAY_FONT = "'Iowan Old Style', 'Songti TC', STSong, 'Noto Serif TC', 'PMingLiU', Georgia, serif";
 var LATIN_DISPLAY_FONT = "Georgia, 'Times New Roman', serif";
 
 var TYPE_SCALE = Object.freeze({

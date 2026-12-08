@@ -11,68 +11,25 @@
     <!-- © 2026 小魚爹學習樂園 All Rights Reserved. 未經授權禁止複製、修改或散佈。 -->
     <script src="/shared/copyright-protection.js"></script>
     <link rel="stylesheet" href="/shared/site-shell.css?v=1">
-    <link rel="stylesheet" href="css/style.css?v=20260825-56">
+    <link rel="stylesheet" href="css/style.css?v=20261208-04">
 </head>
 
 <body>
     <div id="game-container"></div>
 
     <!-- 題目 HTML overlay（取代 Phaser Canvas 文字，解決模糊問題）-->
-    <div id="question-overlay" role="dialog" aria-modal="true" aria-label="英文單字題目" style="
-        display: none;
-        position: absolute;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        pointer-events: none;
-        z-index: 100;
-    ">
-        <div id="question-card" style="
-            position: absolute;
-            top: 22.3%; left: 50%;
-            transform: translateX(-50%);
-            width: 85%;
-            max-width: 480px;
-            background: rgba(20, 20, 50, 0.95);
-            border: 3px solid #ffd700;
-            border-radius: 16px;
-            padding: 20px 16px;
-            text-align: center;
-            pointer-events: all;
-            font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', Arial, sans-serif;
-        ">
-            <div id="q-prompt" style="font-size: 40px; color: #ffd700; margin-bottom: 8px;"></div>
-            <div id="q-text"
-                style="font-size: 40px; font-weight: 900; color: #ffffff; margin-bottom: 8px; letter-spacing: 2px;">
-            </div>
-            <button id="q-replay" style="
-                background: transparent;
-                border: 1px solid #ffd700;
-                border-radius: 20px;
-                color: #ffd700;
-                font-size: 40px;
-                padding: 8px 20px;
-                margin-bottom: 12px;
-                cursor: pointer;
-                -webkit-tap-highlight-color: transparent;
-            ">🔊 再聽一次</button>
-            <div id="q-buttons" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"></div>
-            <div id="q-feedback" aria-live="polite" style="font-size: 22px; margin-top: 12px; min-height: 30px;"></div>
-            <div id="q-feedback-card" aria-live="polite" style="display:none; margin-top: 10px;">
-                <div id="q-feedback-icon" style="font-size: 40px; margin-bottom: 6px;"></div>
-                <div id="q-feedback-word"
-                    style="font-size: 40px; font-weight: 900; color: #ffffff; letter-spacing: 2px;"></div>
-                <div id="q-feedback-meaning" style="font-size: 40px; color: #aaddff; margin: 4px 0 12px;"></div>
-                <button id="q-continue" style="
-                    background: #3a5a3a;
-                    border: 2px solid #44ff88;
-                    border-radius: 10px;
-                    color: #44ff88;
-                    font-size: 40px;
-                    font-weight: 700;
-                    padding: 10px 24px;
-                    cursor: pointer;
-                    -webkit-tap-highlight-color: transparent;
-                ">繼續遊戲 →</button>
+    <div id="question-overlay" role="dialog" aria-modal="true" aria-label="英文單字題目">
+        <div id="question-card">
+            <div id="q-prompt"></div>
+            <div id="q-text"></div>
+            <button id="q-replay">🔊 再聽一次</button>
+            <div id="q-buttons"></div>
+            <div id="q-feedback" aria-live="polite"></div>
+            <div id="q-feedback-card" aria-live="polite">
+                <div id="q-feedback-icon"></div>
+                <div id="q-feedback-word"></div>
+                <div id="q-feedback-meaning"></div>
+                <button id="q-continue">繼續遊戲 →</button>
             </div>
         </div>
     </div>
@@ -81,7 +38,7 @@
     <script src="js/vendor/phaser.min.js?v=3.88.2"></script>
 
     <!-- Game Modules -->
-    <script src="js/theme.js?v=20260822-25"></script>
+    <script src="js/theme.js?v=20261208-04"></script>
     <script src="js/balance.js?v=20260822-41"></script>
     <script src="js/strategy.js?v=20260825-52"></script>
     <script src="js/levels.js?v=20260827-62"></script>
@@ -97,7 +54,7 @@
     <script src="js/ui/MenuPanels.js?v=20261208-03"></script>
     <script src="js/scenes/WorldMapScene.js?v=20261208-03"></script>
     <script src="js/scenes/BattleScene.js?v=20261208-03"></script>
-    <script src="js/ui/BattleFX.js?v=20261208-03"></script>
+    <script src="js/ui/BattleFX.js?v=20261208-04"></script>
     <script src="js/ui/BattleOutcome.js?v=20261208-03"></script>
     <script src="js/main.js?v=20261208-03"></script>
     <script src="/shared/site-manager.js?v=1"></script>
