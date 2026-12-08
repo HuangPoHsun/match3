@@ -492,6 +492,13 @@
         const cy = this.scale.height / 2;
         const total = this.totalWaves || 1;
         if (typeof SFX !== 'undefined' && SFX.wave) SFX.wave(Boolean(this.stageData?.isBoss));
+        window.ThreeVFX?.playWaveSummon(
+            this,
+            this.stageData?.world || 'forest',
+            cx,
+            BATTLE_LAYOUT.enemyY,
+            Boolean(this.stageData?.isBoss && waveNum === total)
+        );
 
         // 鎖棋盤
         if (this.board) this.board.disable();

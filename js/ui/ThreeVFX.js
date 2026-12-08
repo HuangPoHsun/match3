@@ -279,6 +279,70 @@
             return true;
         }
 
+        _buildElementProjectile(projectile, spellType, palette, s) {
+            const makeMat = (color, opacity = 0.92) => new THREE.MeshBasicMaterial({
+                color,
+                transparent: true,
+                opacity,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            let coreMesh = null;
+            let haloRing = null;
+            let extraRing = null;
+
+            if (spellType === 'water') {
+                coreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(24 * s, 1), makeMat(palette.secondary, 0.92));
+                haloRing = new THREE.Mesh(new THREE.TorusGeometry(42 * s, 3.2 * s, 8, 32), makeMat(palette.primary, 0.88));
+                haloRing.rotation.x = 0.85;
+                extraRing = new THREE.Mesh(new THREE.TorusGeometry(54 * s, 2.2 * s, 8, 32), makeMat(palette.secondary, 0.65));
+                extraRing.rotation.x = 1.15;
+            } else if (spellType === 'grass' || spellType === 'wood') {
+                coreMesh = new THREE.Mesh(new THREE.DodecahedronGeometry(25 * s, 0), makeMat(palette.secondary, 0.94));
+                haloRing = new THREE.Mesh(new THREE.TorusGeometry(44 * s, 3.0 * s, 8, 28), makeMat(palette.primary, 0.88));
+                haloRing.rotation.x = 0.72;
+                extraRing = new THREE.Group();
+                for (let i = 0; i < 3; i++) {
+                    const leaf = new THREE.Mesh(new THREE.OctahedronGeometry(10 * s, 0), makeMat(palette.secondary, 0.9));
+                    const a = (Math.PI * 2 * i) / 3;
+                    leaf.position.set(Math.cos(a) * 44 * s, Math.sin(a) * 44 * s, 0);
+                    extraRing.add(leaf);
+                }
+            } else if (spellType === 'dark') {
+                coreMesh = new THREE.Group();
+                const starA = new THREE.Mesh(new THREE.OctahedronGeometry(26 * s, 0), makeMat(palette.primary, 0.95));
+                const starB = new THREE.Mesh(new THREE.OctahedronGeometry(22 * s, 0), makeMat(palette.secondary, 0.85));
+                starB.rotation.set(0.7, 0.7, 0.4);
+                coreMesh.add(starA);
+                coreMesh.add(starB);
+                haloRing = new THREE.Mesh(new THREE.TorusGeometry(46 * s, 3.4 * s, 8, 24), makeMat(palette.primary, 0.9));
+                haloRing.rotation.x = 0.65;
+            } else if (spellType === 'light') {
+                coreMesh = new THREE.Group();
+                const barV = new THREE.Mesh(new THREE.OctahedronGeometry(14 * s, 0), makeMat(0xffffff, 0.98));
+                barV.scale.set(0.65, 2.4, 0.65);
+                const barH = new THREE.Mesh(new THREE.OctahedronGeometry(14 * s, 0), makeMat(palette.primary, 0.95));
+                barH.scale.set(2.2, 0.65, 0.65);
+                coreMesh.add(barV);
+                coreMesh.add(barH);
+                haloRing = new THREE.Mesh(new THREE.TorusGeometry(46 * s, 3.2 * s, 8, 36), makeMat(palette.secondary, 0.9));
+                haloRing.rotation.x = 0.55;
+            } else {
+                // fire（預設）：熾熱四面體核心＋交叉雙炎環
+                coreMesh = new THREE.Mesh(new THREE.TetrahedronGeometry(28 * s, 0), makeMat(palette.secondary, 0.96));
+                haloRing = new THREE.Mesh(new THREE.TorusGeometry(42 * s, 3.6 * s, 8, 32), makeMat(palette.primary, 0.92));
+                haloRing.rotation.x = 0.75;
+                extraRing = new THREE.Mesh(new THREE.TorusGeometry(34 * s, 2.6 * s, 8, 28), makeMat(palette.secondary, 0.8));
+                extraRing.rotation.x = -0.75;
+                extraRing.rotation.y = 0.5;
+            }
+
+            if (coreMesh) projectile.add(coreMesh);
+            if (haloRing) projectile.add(haloRing);
+            if (extraRing) projectile.add(extraRing);
+            return { coreMesh, haloRing, extraRing };
+        }
+
         playSpellCast(phaserScene, spellType, startGameX, startGameY, targetGameX, targetGameY, onImpact) {
             if (!this._ensureInit()) return false;
             const palette = PALETTES[spellType] || PALETTES.fire;
@@ -289,32 +353,11 @@
 
             const group = new THREE.Group();
 
-            // 3D 核心多面體 + 旋轉光環 + 光暈
+            // 依屬性建立專屬 3D 核心＋光環＋發光光暈
             const projectile = new THREE.Group();
             projectile.position.set(start.x, start.y, 40);
 
-            const coreGeo = new THREE.OctahedronGeometry(26 * s, 0);
-            const coreMat = new THREE.MeshBasicMaterial({
-                color: palette.secondary,
-                transparent: true,
-                opacity: 0.95,
-                blending: THREE.AdditiveBlending,
-                depthWrite: false
-            });
-            const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-            projectile.add(coreMesh);
-
-            const haloRingGeo = new THREE.TorusGeometry(42 * s, 3.2 * s, 8, 32);
-            const haloRingMat = new THREE.MeshBasicMaterial({
-                color: palette.primary,
-                transparent: true,
-                opacity: 0.9,
-                blending: THREE.AdditiveBlending,
-                depthWrite: false
-            });
-            const haloRing = new THREE.Mesh(haloRingGeo, haloRingMat);
-            haloRing.rotation.x = 0.75;
-            projectile.add(haloRing);
+            const { coreMesh, haloRing, extraRing } = this._buildElementProjectile(projectile, spellType, palette, s);
 
             const outerGlow = this._makeGlowSprite(palette.primary, 135 * s);
             const innerGlow = this._makeGlowSprite(palette.secondary, 75 * s);
@@ -345,10 +388,18 @@
                     const py = inv * inv * start.y + 2 * inv * ease * midY + ease * ease * target.y;
                     projectile.position.set(px, py, 40 + Math.sin(p * Math.PI) * 80);
 
-                    coreMesh.rotation.x += dt * 9;
-                    coreMesh.rotation.y += dt * 11;
-                    haloRing.rotation.z += dt * 8;
-                    haloRing.rotation.y += dt * 4;
+                    if (coreMesh) {
+                        coreMesh.rotation.x += dt * 9;
+                        coreMesh.rotation.y += dt * 11;
+                    }
+                    if (haloRing) {
+                        haloRing.rotation.z += dt * 8;
+                        haloRing.rotation.y += dt * 4;
+                    }
+                    if (extraRing) {
+                        extraRing.rotation.z -= dt * 7;
+                        extraRing.rotation.x += dt * 3;
+                    }
                     const pulse = 0.85 + Math.sin(t * 28) * 0.15 + p * 0.35;
                     projectile.scale.setScalar(pulse);
 
@@ -1132,6 +1183,100 @@
                     ring2.scale.setScalar(0.35 + ease * 1.1);
                     ring1.material.opacity = Math.max(0, 1 - p);
                     ring2.material.opacity = Math.max(0, 1 - p);
+                    return p < 1;
+                },
+                dispose: () => this._disposeGroup(group)
+            });
+
+            this._startLoop();
+            return true;
+        }
+
+        // 波次切換 / Boss 登場 3D 召喚法陣與壓迫光柱
+        playWaveSummon(phaserScene, worldId, gameX, gameY, isBoss = false) {
+            if (!this._ensureInit()) return false;
+            const worldMap = { forest: 'grass', ice: 'water', lava: 'fire', castle: 'dark', heaven: 'light' };
+            const palette = isBoss ? PALETTES.dark : (PALETTES[worldMap[worldId]] || PALETTES.light);
+            const pos = this._phaserToWorld(phaserScene, gameX, gameY);
+            const s = pos.scale * (isBoss ? 1.25 : 1.0);
+            const isCompact = typeof getEffectsMode === 'function' && getEffectsMode() === 'compact';
+
+            const group = new THREE.Group();
+            group.position.set(pos.x, pos.y, 45);
+
+            const ring1 = new THREE.Mesh(
+                new THREE.TorusGeometry(175 * s, 4.5 * s, 8, 48),
+                new THREE.MeshBasicMaterial({
+                    color: isBoss ? 0xff4d6d : palette.primary,
+                    transparent: true,
+                    opacity: 0.9,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                })
+            );
+            ring1.rotation.x = 1.05;
+            group.add(ring1);
+
+            const ring2 = new THREE.Mesh(
+                new THREE.TorusGeometry(122 * s, 3.2 * s, 8, 40),
+                new THREE.MeshBasicMaterial({
+                    color: isBoss ? 0xffe066 : palette.secondary,
+                    transparent: true,
+                    opacity: 0.85,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                })
+            );
+            ring2.rotation.x = 1.05;
+            group.add(ring2);
+
+            const pillar = new THREE.Mesh(
+                new THREE.CylinderGeometry(58 * s, 96 * s, 320 * s, 24, 1, true),
+                new THREE.MeshBasicMaterial({
+                    color: isBoss ? 0xff6688 : palette.primary,
+                    transparent: true,
+                    opacity: 0.25,
+                    side: THREE.DoubleSide,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                })
+            );
+            pillar.position.y = 85 * s;
+            group.add(pillar);
+
+            const moteCount = isCompact ? 10 : (isBoss ? 24 : 16);
+            const motes = [];
+            for (let i = 0; i < moteCount; i++) {
+                const a = (Math.PI * 2 * i) / moteCount;
+                const r = (75 + (i % 3) * 35) * s;
+                const sp = this._makeGlowSprite(i % 2 === 0 ? palette.secondary : palette.primary, (22 + (i % 3) * 7) * s);
+                sp.position.set(Math.cos(a) * r, -60 * s, (i % 4 - 1.5) * 20);
+                sp.userData = { vy: (170 + (i % 4) * 45) * s, angle: a, r };
+                group.add(sp);
+                motes.push(sp);
+            }
+
+            this.scene.add(group);
+            const duration = isBoss ? 1.1 : 0.82;
+            this._effects.push({
+                elapsed: 0,
+                update: (dt, t) => {
+                    const p = Math.min(1, t / duration);
+                    const fade = Math.sin(p * Math.PI);
+                    ring1.rotation.z += dt * 3.8;
+                    ring2.rotation.z -= dt * 5.2;
+                    ring1.scale.setScalar(0.55 + p * 0.65);
+                    ring2.scale.setScalar(0.65 + p * 0.55);
+                    ring1.material.opacity = fade * 0.92;
+                    ring2.material.opacity = fade * 0.88;
+                    pillar.scale.set(1.15 - p * 0.35, 0.7 + p * 0.5, 1.15 - p * 0.35);
+                    pillar.material.opacity = fade * (isBoss ? 0.36 : 0.24);
+                    for (const sp of motes) {
+                        sp.position.y += sp.userData.vy * dt;
+                        const a = sp.userData.angle + t * 2.5;
+                        sp.position.x = Math.cos(a) * sp.userData.r;
+                        sp.material.opacity = Math.max(0, (1 - p) * 0.95);
+                    }
                     return p < 1;
                 },
                 dispose: () => this._disposeGroup(group)
