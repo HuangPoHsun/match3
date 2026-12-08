@@ -56,6 +56,16 @@ function match3GetCounterHitDamage(options = {}) {
     return Math.max(Number(options.minimumDamage) || 1, rawHit - Math.max(0, Number(options.defense) || 0));
 }
 
+// 特殊寶石傷害百分比 fallback：與 balance.js 相同，避免舊快取分頁載入不到 balance.js 時出錯。
+const MATCH3_FALLBACK_SPECIAL_PCT = Object.freeze({ lightning: 0.60, bomb: 0.75, combo: 1.00 });
+
+function match3GetSpecialGemDamage(type, maxHp) {
+    if (typeof window.getSpecialGemDamage === 'function') return window.getSpecialGemDamage(type, maxHp);
+    const pct = MATCH3_FALLBACK_SPECIAL_PCT[type] ?? MATCH3_FALLBACK_SPECIAL_PCT.lightning;
+    const hp = Math.max(1, Math.floor(Number(maxHp) || 0));
+    return Math.max(1, Math.floor(hp * pct));
+}
+
 function match3SplitDamageAcrossHits(totalDamage, hitCount) {
     if (typeof window.Match3Strategy?.splitDamageAcrossHits === 'function') {
         return window.Match3Strategy.splitDamageAcrossHits(totalDamage, hitCount);

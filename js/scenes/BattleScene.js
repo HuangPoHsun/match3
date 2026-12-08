@@ -921,8 +921,12 @@ class BattleScene extends Phaser.Scene {
             if (this.board) this.board.disable();
             const waveAtActivation = this.currentWave;
             
-            const baseDamage = this.board.calculateDamage(data.count); // 基於實際消除數量
-            const totalDamage = Math.floor(baseDamage * data.damageMultiplier);
+            // 特殊寶石傷害：目標血量上限的百分比（雷電 60%、炸彈 75%、連鎖 100%）。
+            // 找不到目標時才退回舊的固定傷害公式。
+            const specialTarget = this.getTargetEnemy();
+            const totalDamage = specialTarget
+                ? match3GetSpecialGemDamage(data.type, specialTarget.maxHp)
+                : Math.floor(this.board.calculateDamage(data.count) * data.damageMultiplier);
             
             const emoji = data.type === 'lightning' ? '⚡' : '●';
             this.showBoardMask();

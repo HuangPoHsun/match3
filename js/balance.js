@@ -64,13 +64,29 @@ function getCounterHitDamage({ rawDamageTotal, hitCount = 1, hitIndex = 0, defen
     return Math.max(Number(minimumDamage) || 1, rawHitDamage - Math.max(0, Number(defense) || 0));
 }
 
+// 特殊寶石傷害：以目標怪物血量上限的百分比計算。
+// 前期關卡不一擊秒殺，後期血量高了一樣痛；波次與難度已反映在 maxHp 裡，不用另外調。
+const SPECIAL_GEM_DAMAGE_PCT = Object.freeze({
+    lightning: 0.60, // 雷電（4 連）：60%
+    bomb: 0.75,      // 炸彈（5 連）：75%
+    combo: 1.00      // 連鎖（一次引爆 2 顆以上）：100%，直接秒，當作中大獎
+});
+
+function getSpecialGemDamage(type, maxHp) {
+    const pct = SPECIAL_GEM_DAMAGE_PCT[type] ?? SPECIAL_GEM_DAMAGE_PCT.lightning;
+    const hp = Math.max(1, Math.floor(Number(maxHp) || 0));
+    return Math.max(1, Math.floor(hp * pct));
+}
+
 if (typeof window !== 'undefined') {
     window.DIFFICULTY_BATTLE_TUNING = DIFFICULTY_BATTLE_TUNING;
     window.getBattleTuning = getBattleTuning;
     window.getEnemyCounterProfile = getEnemyCounterProfile;
     window.getCounterHitDamage = getCounterHitDamage;
+    window.SPECIAL_GEM_DAMAGE_PCT = SPECIAL_GEM_DAMAGE_PCT;
+    window.getSpecialGemDamage = getSpecialGemDamage;
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { DIFFICULTY_BATTLE_TUNING, getBattleTuning, getEnemyCounterProfile, getCounterHitDamage };
+    module.exports = { DIFFICULTY_BATTLE_TUNING, getBattleTuning, getEnemyCounterProfile, getCounterHitDamage, SPECIAL_GEM_DAMAGE_PCT, getSpecialGemDamage };
 }
