@@ -1171,7 +1171,7 @@ class BattleScene extends Phaser.Scene {
         else if (resolvedDamage >= 25) slashLevel = 'normal';
         // else 'light'
 
-        // Step 1：先播砍劈特效（致命一擊追加 3D 碎裂光爆與震動）
+        // Step 1：先播紅色砍劈特效（致命一擊追加 3D 碎裂光爆與震動）
         const slashX = target._card ? target._card.x : target.x;
         const slashY = target._card ? target._card.y : target.y;
         this.showSlashEffect(slashX, slashY, slashLevel, isFatal);

@@ -142,6 +142,8 @@ class Match3Board {
     _showSelectionFeedback(gem) {
         this._clearSelectionFeedback();
         if (!gem) return;
+        // 3D 光環脈衝（若未啟用 WebGL 則安全退回 2D）
+        window.ThreeVFX?.playGemSelectPulse(this.scene, gem.gemData?.type || 'light', gem.x, gem.y, this.GEM_SIZE);
         const ring = this.scene.add.circle(gem.x, gem.y, this.GEM_SIZE * 0.40, 0xe8fff1, 0.08)
             .setStrokeStyle(5, 0xb8ffd0, 0.95).setDepth(5);
         this.scene.tweens.add({
@@ -167,6 +169,9 @@ class Match3Board {
         const now = performance.now();
         if (this._lastTrailAt && now - this._lastTrailAt < 48) return;
         this._lastTrailAt = now;
+        if (window.ThreeVFX?.playDragSpark(this.scene, gem.gemData?.type || 'light', x, y)) {
+            return;
+        }
         const mote = this.scene.add.circle(x, y, 7, gem.gemData?.color || 0xffffff, 0.58).setDepth(7);
         this.scene.tweens.add({
             targets: mote, alpha: 0, scale: 0.2, duration: 240,
@@ -673,6 +678,9 @@ class Match3Board {
         if (!gem?.active) return;
         const color = gem.gemData?.color || 0xffffff;
         const type = gem.gemData?.type || 'light';
+        if (window.ThreeVFX?.playGemBurst(this.scene, type, gem.x, gem.y)) {
+            return;
+        }
         const count = this.effectsMode === 'compact' ? 2 : 5;
         const symbols = { fire: '✦', water: '●', grass: '❧', dark: '◆', light: '✧' };
         for (let i = 0; i < count; i++) {
@@ -697,6 +705,9 @@ class Match3Board {
     _showSpecialMatchSigil(gem, specialType) {
         if (!gem?.active) return;
         if (typeof SFX !== 'undefined' && SFX.specialCreate) SFX.specialCreate(specialType);
+        if (window.ThreeVFX?.playSpecialSigil(this.scene, specialType, gem.x, gem.y)) {
+            return;
+        }
         const color = specialType === 'bomb' ? 0xffa43b : 0xfff18a;
         const ringCount = this.effectsMode === 'compact' ? 1 : 3;
         for (let i = 0; i < ringCount; i++) {

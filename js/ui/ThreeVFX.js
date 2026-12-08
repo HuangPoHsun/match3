@@ -778,6 +778,368 @@
             this._startLoop();
             return true;
         }
+
+        // 3D 紅色光刃斬擊（保留經典紅橘白高對比刀痕，以 Three.js 3D 傾斜光刃與火花呈現）
+        playRedSlash(phaserScene, gameX, gameY, level = 'normal') {
+            if (!this._ensureInit()) return false;
+            const pos = this._phaserToWorld(phaserScene, gameX, gameY);
+            const s = pos.scale;
+
+            const cfg = {
+                light:  {
+                    sw: 155, thickness: 11,
+                    defs: [{ angle: -0.44, dx: 0, dy: 0, delay: 0 }]
+                },
+                normal: {
+                    sw: 215, thickness: 14,
+                    defs: [
+                        { angle: -0.49, dx: -6, dy: -10, delay: 0 },
+                        { angle: 0.35,  dx: 6,  dy: 10,  delay: 0.065 },
+                        { angle: -0.84, dx: 0,  dy: -22, delay: 0.13 }
+                    ]
+                },
+                heavy:  {
+                    sw: 280, thickness: 18,
+                    defs: [
+                        { angle: -0.52, dx: -10, dy: -16, delay: 0 },
+                        { angle: 0.32,  dx: 10,  dy: 12,  delay: 0.055 },
+                        { angle: -0.87, dx: 0,   dy: -30, delay: 0.11 },
+                        { angle: 0.62,  dx: 6,   dy: 20,  delay: 0.165 },
+                        { angle: -1.12, dx: -6,  dy: 6,   delay: 0.22 }
+                    ]
+                },
+                fatal:  {
+                    sw: 350, thickness: 22,
+                    defs: [
+                        { angle: -0.52, dx: -12, dy: -18, delay: 0 },
+                        { angle: 0.32,  dx: 12,  dy: 14,  delay: 0.055 },
+                        { angle: -0.87, dx: 0,   dy: -34, delay: 0.11 },
+                        { angle: 0.62,  dx: 8,   dy: 22,  delay: 0.165 },
+                        { angle: -1.12, dx: -8,  dy: 8,   delay: 0.22 }
+                    ]
+                }
+            };
+            const c = cfg[level] || cfg.normal;
+            const isCompact = typeof getEffectsMode === 'function' && getEffectsMode() === 'compact';
+            const defs = isCompact ? c.defs.slice(0, level === 'light' ? 1 : 2) : c.defs;
+
+            const group = new THREE.Group();
+            group.position.set(pos.x, pos.y, 70);
+
+            // 建立兩端尖銳的 3D 菱形刀刃幾何體
+            const makeBladeGeo = (length, width) => {
+                const halfL = (length * s) * 0.5;
+                const halfW = (width * s) * 0.5;
+                const geo = new THREE.BufferGeometry();
+                const verts = new Float32Array([
+                    -halfL, 0, 0,
+                     0, -halfW, 8 * s,
+                     halfL, 0, 0,
+                    -halfL, 0, 0,
+                     halfL, 0, 0,
+                     0,  halfW, 8 * s
+                ]);
+                geo.setAttribute('position', new THREE.BufferAttribute(verts, 3));
+                return geo;
+            };
+
+            const slashes = [];
+            const sparks = [];
+            let maxDelay = 0;
+
+            for (let i = 0; i < defs.length; i++) {
+                const d = defs[i];
+                maxDelay = Math.max(maxDelay, d.delay);
+                const slashGroup = new THREE.Group();
+                slashGroup.position.set(d.dx * s, -d.dy * s, i * 6);
+                slashGroup.rotation.set(
+                    (i % 2 === 0 ? 0.38 : -0.32),
+                    (i % 2 === 0 ? -0.25 : 0.28),
+                    -d.angle
+                );
+
+                const outerGeo = makeBladeGeo(c.sw * 1.15, c.thickness * 2.1);
+                const outerMat = new THREE.MeshBasicMaterial({
+                    color: 0xff2200,
+                    transparent: true,
+                    opacity: 0,
+                    side: THREE.DoubleSide,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                });
+
+                const midGeo = makeBladeGeo(c.sw, c.thickness * 1.15);
+                const midMat = new THREE.MeshBasicMaterial({
+                    color: 0xff7722,
+                    transparent: true,
+                    opacity: 0,
+                    side: THREE.DoubleSide,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                });
+
+                const coreGeo = makeBladeGeo(c.sw * 0.88, c.thickness * 0.45);
+                const coreMat = new THREE.MeshBasicMaterial({
+                    color: 0xffffff,
+                    transparent: true,
+                    opacity: 0,
+                    side: THREE.DoubleSide,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                });
+
+                slashGroup.add(new THREE.Mesh(outerGeo, outerMat));
+                slashGroup.add(new THREE.Mesh(midGeo, midMat));
+                slashGroup.add(new THREE.Mesh(coreGeo, coreMat));
+
+                // 沿著斬擊方向噴出紅色火花
+                const sparkCount = isCompact ? 2 : 5;
+                for (let k = 0; k < sparkCount; k++) {
+                    const sp = this._makeGlowSprite(k % 2 === 0 ? 0xff4422 : 0xffbb55, (18 + Math.random() * 14) * s);
+                    const dir = k % 2 === 0 ? 1 : -1;
+                    const spd = (170 + Math.random() * 160) * s * dir;
+                    sp.position.set(d.dx * s, -d.dy * s, 12);
+                    sp.material.opacity = 0;
+                    sp.userData = {
+                        delay: d.delay + 0.04,
+                        vx: Math.cos(-d.angle) * spd + (Math.random() - 0.5) * 60 * s,
+                        vy: Math.sin(-d.angle) * spd + (Math.random() - 0.5) * 60 * s
+                    };
+                    group.add(sp);
+                    sparks.push(sp);
+                }
+
+                slashGroup.userData = { delay: d.delay, outerMat, midMat, coreMat };
+                group.add(slashGroup);
+                slashes.push(slashGroup);
+            }
+
+            this.scene.add(group);
+            const singleDur = 0.38;
+            const totalDur = singleDur + maxDelay + 0.08;
+
+            this._effects.push({
+                elapsed: 0,
+                update: (dt, t) => {
+                    for (const sg of slashes) {
+                        const lt = t - sg.userData.delay;
+                        if (lt < 0) continue;
+                        const p = Math.min(1, lt / singleDur);
+                        const grow = Math.min(1, p * 3.4);
+                        const fade = p < 0.25 ? p / 0.25 : Math.max(0, 1 - (p - 0.25) / 0.75);
+                        sg.scale.set(0.25 + grow * 0.9, 1.35 - p * 0.75, 1);
+                        sg.userData.outerMat.opacity = fade * 0.95;
+                        sg.userData.midMat.opacity = fade * 0.95;
+                        sg.userData.coreMat.opacity = fade;
+                    }
+                    for (const sp of sparks) {
+                        const lt = t - sp.userData.delay;
+                        if (lt < 0) continue;
+                        const p = Math.min(1, lt / 0.30);
+                        sp.position.x += sp.userData.vx * dt;
+                        sp.position.y += sp.userData.vy * dt;
+                        sp.material.opacity = Math.max(0, 1 - p);
+                    }
+                    return t < totalDur;
+                },
+                dispose: () => this._disposeGroup(group)
+            });
+
+            this._startLoop();
+            return true;
+        }
+
+        // 選取寶石時的 3D 光環脈衝
+        playGemSelectPulse(phaserScene, gemType, gameX, gameY, gemSize = 158) {
+            if (!this._ensureInit()) return false;
+            const palette = PALETTES[gemType] || PALETTES.light;
+            const pos = this._phaserToWorld(phaserScene, gameX, gameY);
+            const s = pos.scale;
+
+            const group = new THREE.Group();
+            group.position.set(pos.x, pos.y, 20);
+
+            const ring = new THREE.Mesh(
+                new THREE.TorusGeometry(gemSize * 0.43 * s, 3.2 * s, 8, 32),
+                new THREE.MeshBasicMaterial({
+                    color: palette.secondary,
+                    transparent: true,
+                    opacity: 0.9,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                })
+            );
+            ring.rotation.x = 0.45;
+            group.add(ring);
+
+            this.scene.add(group);
+            const duration = 0.42;
+            this._effects.push({
+                elapsed: 0,
+                update: (dt, t) => {
+                    const p = Math.min(1, t / duration);
+                    ring.rotation.z += dt * 5.0;
+                    ring.scale.setScalar(0.85 + p * 0.35);
+                    ring.material.opacity = Math.sin(p * Math.PI) * 0.85;
+                    return p < 1;
+                },
+                dispose: () => this._disposeGroup(group)
+            });
+
+            this._startLoop();
+            return true;
+        }
+
+        // 拖曳寶石時的 3D 發光軌跡
+        playDragSpark(phaserScene, gemType, gameX, gameY) {
+            if (!this._ensureInit()) return false;
+            const palette = PALETTES[gemType] || PALETTES.light;
+            const pos = this._phaserToWorld(phaserScene, gameX, gameY);
+            const s = pos.scale;
+
+            const group = new THREE.Group();
+            group.position.set(pos.x, pos.y, 25);
+
+            const core = this._makeGlowSprite(palette.secondary, 36 * s);
+            const aura = this._makeGlowSprite(palette.primary, 54 * s);
+            group.add(aura);
+            group.add(core);
+
+            const vx = (Math.random() - 0.5) * 35 * s;
+            const vy = (Math.random() - 0.5) * 35 * s;
+
+            this.scene.add(group);
+            const duration = 0.25;
+            this._effects.push({
+                elapsed: 0,
+                update: (dt, t) => {
+                    const p = Math.min(1, t / duration);
+                    group.position.x += vx * dt;
+                    group.position.y += vy * dt;
+                    const scale = Math.max(0.15, 1 - p * 0.85);
+                    group.scale.setScalar(scale);
+                    core.material.opacity = Math.max(0, 1 - p);
+                    aura.material.opacity = Math.max(0, 0.75 * (1 - p));
+                    return p < 1;
+                },
+                dispose: () => this._disposeGroup(group)
+            });
+
+            this._startLoop();
+            return true;
+        }
+
+        // 一般三消的 3D 屬性粒子爆散
+        playGemBurst(phaserScene, gemType, gameX, gameY) {
+            if (!this._ensureInit()) return false;
+            const palette = PALETTES[gemType] || PALETTES.light;
+            const pos = this._phaserToWorld(phaserScene, gameX, gameY);
+            const s = pos.scale;
+            const isCompact = typeof getEffectsMode === 'function' && getEffectsMode() === 'compact';
+
+            const group = new THREE.Group();
+            group.position.set(pos.x, pos.y, 30);
+
+            const flash = this._makeGlowSprite(palette.secondary, 86 * s);
+            group.add(flash);
+
+            const count = isCompact ? 3 : 6;
+            const motes = [];
+            for (let i = 0; i < count; i++) {
+                const theta = (Math.PI * 2 * i) / count + Math.random() * 0.45;
+                const speed = (130 + Math.random() * 120) * s;
+                const sp = this._makeGlowSprite(i % 2 === 0 ? palette.primary : palette.secondary, (24 + Math.random() * 14) * s);
+                sp.userData = {
+                    vx: Math.cos(theta) * speed,
+                    vy: Math.sin(theta) * speed,
+                    vz: (Math.random() - 0.5) * 90
+                };
+                group.add(sp);
+                motes.push(sp);
+            }
+
+            this.scene.add(group);
+            const duration = 0.34;
+            this._effects.push({
+                elapsed: 0,
+                update: (dt, t) => {
+                    const p = Math.min(1, t / duration);
+                    flash.scale.setScalar((70 + p * 75) * s);
+                    flash.material.opacity = Math.max(0, 1 - p * 1.8);
+                    for (const sp of motes) {
+                        sp.position.x += sp.userData.vx * dt;
+                        sp.position.y += sp.userData.vy * dt;
+                        sp.position.z += sp.userData.vz * dt;
+                        sp.userData.vx *= 0.93;
+                        sp.userData.vy *= 0.93;
+                        sp.material.opacity = Math.max(0, 1 - p * 1.15);
+                    }
+                    return p < 1;
+                },
+                dispose: () => this._disposeGroup(group)
+            });
+
+            this._startLoop();
+            return true;
+        }
+
+        // 生成特殊寶石（4/5 消）時的 3D 雙層法陣提示
+        playSpecialSigil(phaserScene, specialType, gameX, gameY) {
+            if (!this._ensureInit()) return false;
+            const palette = specialType === 'bomb' ? PALETTES.fire : PALETTES.light;
+            const pos = this._phaserToWorld(phaserScene, gameX, gameY);
+            const s = pos.scale;
+
+            const group = new THREE.Group();
+            group.position.set(pos.x, pos.y, 40);
+
+            const ring1 = new THREE.Mesh(
+                new THREE.TorusGeometry(68 * s, 3.5 * s, 8, 36),
+                new THREE.MeshBasicMaterial({
+                    color: palette.primary,
+                    transparent: true,
+                    opacity: 0.95,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                })
+            );
+            ring1.rotation.x = 0.72;
+            group.add(ring1);
+
+            const ring2 = new THREE.Mesh(
+                new THREE.TorusGeometry(45 * s, 2.8 * s, 8, 32),
+                new THREE.MeshBasicMaterial({
+                    color: palette.secondary,
+                    transparent: true,
+                    opacity: 0.9,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                })
+            );
+            ring2.rotation.x = -0.58;
+            group.add(ring2);
+
+            this.scene.add(group);
+            const duration = 0.50;
+            this._effects.push({
+                elapsed: 0,
+                update: (dt, t) => {
+                    const p = Math.min(1, t / duration);
+                    const ease = 1 - Math.pow(1 - p, 2);
+                    ring1.rotation.z += dt * 5.2;
+                    ring2.rotation.z -= dt * 6.4;
+                    ring1.scale.setScalar(0.4 + ease * 1.2);
+                    ring2.scale.setScalar(0.35 + ease * 1.1);
+                    ring1.material.opacity = Math.max(0, 1 - p);
+                    ring2.material.opacity = Math.max(0, 1 - p);
+                    return p < 1;
+                },
+                dispose: () => this._disposeGroup(group)
+            });
+
+            this._startLoop();
+            return true;
+        }
     }
 
     global.ThreeVFX = new ThreeVFXManager();

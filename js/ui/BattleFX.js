@@ -314,10 +314,13 @@
         });
     }
 
-    // 砍劈動畫（右上→左下的刀痕）
+    // 砍劈動畫（優先使用 Three.js 3D 紅色光刃斬擊，安全降級為 CSS 紅色刀痕）
     // level: 'light' | 'normal' | 'heavy' | 'fatal'
     // 特效範圍以目標螢幕座標為中心，依等級由小到大
     showSlashEffect(x, y, level = 'normal', isFatal = false) {
+        if (window.ThreeVFX?.playRedSlash(this, x, y, isFatal ? 'fatal' : level)) {
+            return;
+        }
         // 把 Phaser 邏輯座標轉成螢幕像素座標（考慮 FIT 縮放 + 置中 letterbox）
         const canvas = document.querySelector('#game-container canvas');
         let pxX = window.innerWidth * 0.5;
