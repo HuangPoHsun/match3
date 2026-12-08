@@ -13,9 +13,14 @@ const SFX = (() => {
     const _lastPlayed = new Map();
     const WAV_KEYS = Object.freeze(['correct','wrong','gem_match','enemy_hit','victory','defeat','level_up']);
 
-    // Web Audio API fallback
+    // 共用 Phaser WebAudio Context（無場景時才建立備援 AudioContext），避免雙 Context 競爭
     let ctx = null;
     const getCtx = () => {
+        const shared = _scene?.sound?.context;
+        if (shared) {
+            if (shared.state === 'suspended') shared.resume().catch(() => {});
+            return shared;
+        }
         if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
         if (ctx.state === 'suspended') ctx.resume().catch(() => {});
         return ctx;
@@ -35,40 +40,39 @@ const SFX = (() => {
         _lastPlayed.set(key, now);
         return true;
     };
-    function playTone(freq, type, duration, vol = 0.3, fadeOut = true) {
+    function playTone(freq, type, duration, vol = 0.3, fadeOut = true, delaySec = 0) {
         if (localStorage.getItem('match3Muted') === 'true') return;
         try {
             const ac = getCtx();
+            const startTime = ac.currentTime + Math.max(0, delaySec);
             const osc = ac.createOscillator();
             const gain = ac.createGain();
             osc.connect(gain);
             gain.connect(ac.destination);
             osc.type = type;
-            osc.frequency.setValueAtTime(freq, ac.currentTime);
-            gain.gain.setValueAtTime(vol, ac.currentTime);
-            if (fadeOut) gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duration);
-            osc.start(ac.currentTime);
-            osc.stop(ac.currentTime + duration);
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(vol, startTime);
+            if (fadeOut) gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            osc.start(startTime);
+            osc.stop(startTime + duration);
         } catch(e) {}
     }
 
-    // 播放 .wav，若不存在則跑 fallback
+    // 播放 .wav（允許短音效重疊播放，不互相打斷）；若不存在則跑 fallback
     function playWav(key, fallbackFn, volume = 0.5, config = {}) {
         if (localStorage.getItem('match3Muted') === 'true') return;
-        if (!canPlay(key, config.cooldown ?? 55)) return;
-        const cachedSound = _scene?.sound?.get('sfx_' + key);
-        if (cachedSound) {
-            cachedSound.play({ volume, rate: config.rate || 1, detune: config.detune || 0 });
-        } else if (_scene?.cache?.audio?.exists('sfx_' + key)) {
-            _scene.sound.add('sfx_' + key).play({ volume, rate: config.rate || 1, detune: config.detune || 0 });
+        if (!canPlay(key, config.cooldown ?? 40)) return;
+        const soundKey = 'sfx_' + key;
+        if (_scene?.cache?.audio?.exists(soundKey) && _scene?.sound?.play) {
+            _scene.sound.play(soundKey, { volume, rate: config.rate || 1, detune: config.detune || 0 });
         } else {
             fallbackFn();
         }
     }
 
-    function playNotes(notes, type = 'sine', duration = 0.16, volume = 0.2, spacing = 65) {
+    function playNotes(notes, type = 'sine', duration = 0.16, volume = 0.2, spacing = 65, fadeOut = true) {
         notes.forEach((frequency, index) => {
-            setTimeout(() => playTone(frequency, type, duration, volume), index * spacing);
+            playTone(frequency, type, duration, volume, fadeOut, (index * spacing) / 1000);
         });
     }
 
@@ -99,10 +103,7 @@ const SFX = (() => {
 
         gemMatch(count = 3) {
             playWav('gem_match', () => {
-                const notes = [523, 659, 784, 1047];
-                notes.slice(0, Math.min(count, 4)).forEach((f, i) => {
-                    setTimeout(() => playTone(f, 'sine', 0.15, 0.2), i * 60);
-                });
+                playNotes([523, 659, 784, 1047].slice(0, Math.min(count, 4)), 'sine', 0.15, 0.2, 60);
             }, 0.4);
         },
         chain(chainNum = 1) {
@@ -113,26 +114,22 @@ const SFX = (() => {
         },
         correct() {
             playWav('correct', () => {
-                [523, 659, 784, 1047].forEach((f, i) => {
-                    setTimeout(() => playTone(f, 'sine', 0.25, 0.3), i * 80);
-                });
+                playNotes([523, 659, 784, 1047], 'sine', 0.25, 0.3, 80);
             }, 0.5);
         },
         wrong() {
             playWav('wrong', () => {
-                [330, 277, 220].forEach((f, i) => {
-                    setTimeout(() => playTone(f, 'sawtooth', 0.2, 0.25, true), i * 100);
-                });
+                playNotes([330, 277, 220], 'sawtooth', 0.2, 0.25, 100);
             }, 0.5);
         },
         enemyHit() {
             playWav('enemy_hit', () => this.impactNoise(2300, 0.12, 0.34), 0.46, { cooldown: 70 });
         },
-        impactNoise(frequency = 2200, duration = 0.12, volume = 0.35) {
+        impactNoise(frequency = 2200, duration = 0.12, volume = 0.35, delaySec = 0) {
             if (localStorage.getItem('match3Muted') === 'true') return;
             try {
                 const ac = getCtx();
-                const t = ac.currentTime;
+                const t = ac.currentTime + Math.max(0, delaySec);
                 const bufLen = Math.floor(ac.sampleRate * duration);
                 const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
                 const d = buf.getChannelData(0);
@@ -171,7 +168,7 @@ const SFX = (() => {
             const bases = { fire: 220, water: 330, wood: 262, grass: 262, dark: 165, light: 523 };
             const base = bases[type] || 262;
             playNotes([base, base * 1.5, base * 2, base * 2.5], 'triangle', 0.2, 0.16, 60);
-            setTimeout(() => this.impactNoise(base * 3, 0.1, 0.18), 190);
+            this.impactNoise(base * 3, 0.1, 0.18, 0.19);
         },
         wave(isBoss = false) {
             if (!canPlay('wave', 500)) return;
@@ -188,24 +185,17 @@ const SFX = (() => {
         },
         victory() {
             playWav('victory', () => {
-                const melody = [523,659,784,1047,784,1047,1047*1.5];
-                melody.forEach((f, i) => {
-                    setTimeout(() => playTone(f, 'sine', 0.3, 0.35), i * 100);
-                });
+                playNotes([523, 659, 784, 1047, 784, 1047, 1047 * 1.5], 'sine', 0.3, 0.35, 100);
             }, 0.6);
         },
         defeat() {
             playWav('defeat', () => {
-                [330,294,262,220].forEach((f, i) => {
-                    setTimeout(() => playTone(f, 'triangle', 0.35, 0.4), i * 150);
-                });
+                playNotes([330, 294, 262, 220], 'triangle', 0.35, 0.4, 150);
             }, 0.5);
         },
         levelUp() {
             playWav('level_up', () => {
-                [523, 659, 784, 1047, 1319].forEach((f, i) => {
-                    setTimeout(() => playTone(f, 'sine', 0.3, 0.3), i * 80);
-                });
+                playNotes([523, 659, 784, 1047, 1319], 'sine', 0.3, 0.3, 80);
             }, 0.5);
         }
     };

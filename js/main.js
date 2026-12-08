@@ -3,14 +3,14 @@
 // ============================================
 // 字型、字級與語意色彩由 theme.js 在所有模組前建立，避免跨檔載入順序中斷。
 const BATTLE_LAYOUT = Object.freeze({
-    boardCell: 165,
-    boardY: 625,
-    cardW: 315,
-    cardH: 420,
-    cardSpacing: 322,
-    enemyY: 370,
-    playerY: 2010,
-    timerY: 608
+    boardCell: 158,
+    boardY: 684,
+    cardW: 285,
+    cardH: 370,
+    cardSpacing: 300,
+    enemyY: 385,
+    playerY: 2039,
+    timerY: 652
 });
 
 // 舊分頁可能快取了尚未載入 balance.js 的 index.html；主程式必須仍可獨立啟動。
@@ -2337,11 +2337,11 @@ class BattleScene extends Phaser.Scene {
         // 敵我卡牌各自有一塊低對比舞台，讓背景仍可辨識、卡牌不會漂浮。
         const zones = this.add.graphics().setDepth(0);
         zones.fillStyle(worldVisual.tint, 0.30);
-        zones.fillRoundedRect(54, 174, W - 108, 420, 30);
-        zones.fillRoundedRect(54, 1788, W - 108, 456, 30);
+        zones.fillRoundedRect(54, 150, W - 108, 434, 30);
+        zones.fillRoundedRect(54, 1824, W - 108, 430, 30);
         zones.lineStyle(2, worldVisual.accent, 0.24);
-        zones.strokeRoundedRect(54, 174, W - 108, 420, 30);
-        zones.strokeRoundedRect(54, 1788, W - 108, 456, 30);
+        zones.strokeRoundedRect(54, 150, W - 108, 434, 30);
+        zones.strokeRoundedRect(54, 1824, W - 108, 430, 30);
 
         // 棋盤外框必須和實際 8×7 棋盤完全一致，避免手機版出現大片棕色空區。
         const boardTotalW = 8 * BATTLE_LAYOUT.boardCell;
@@ -3222,7 +3222,7 @@ class BattleScene extends Phaser.Scene {
         if (!enemy || enemy.isDead || !enemy._card) return;
         this.selectedEnemy = enemy;
         const card = enemy._card;
-        const markerY = card.y - card.h / 2 - 48;
+        const markerY = card.y - card.h / 2 - 42;
         if (!this._targetGlow) this._targetGlow = this.add.graphics().setDepth(17);
         this._targetGlow.clear();
         this._targetGlow.lineStyle(8, 0xffe477, 0.96);
