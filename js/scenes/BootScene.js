@@ -96,9 +96,9 @@ class BootScene extends Phaser.Scene {
 
         // 初始化音效物件（還不播，等使用者互動），短音效也先建立播放器。
         if (this.cache.audio.exists('bgm_menu') && !this.sound.get('bgm_menu')) {
-            this.sound.add('bgm_menu', { loop: true, volume: 0.11 });
+            this.sound.add('bgm_menu', { loop: true, volume: 0.07 });
         } else if (this.sound.get('bgm_menu')) {
-            this.sound.get('bgm_menu').volume = 0.11;
+            this.sound.get('bgm_menu').volume = 0.07;
         }
         if (typeof SFX !== 'undefined') SFX.init(this);
         this.sound.mute = isMatch3Muted();
@@ -136,7 +136,7 @@ class BootScene extends Phaser.Scene {
                 this.scene.start('BattleScene', { stageId: directStageId });
             } else {
                 const bgm = this.sound.get('bgm_menu');
-                if (bgm) { bgm.volume = 0.11; if (!bgm.isPlaying) bgm.play(); }
+                if (bgm) { bgm.volume = 0.07; if (!bgm.isPlaying) bgm.play(); }
                 this.scene.start('MenuScene');
             }
         };

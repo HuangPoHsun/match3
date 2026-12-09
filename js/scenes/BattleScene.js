@@ -201,10 +201,10 @@ class BattleScene extends Phaser.Scene {
         const menuBgm = this.sound.get('bgm_menu');
         if (menuBgm && menuBgm.isPlaying) menuBgm.stop();
         if (!this.sound.get('bgm_battle') && this.cache.audio.exists('bgm_battle')) {
-            this.sound.add('bgm_battle', { loop: true, volume: 0.13 });
+            this.sound.add('bgm_battle', { loop: true, volume: 0.08 });
         }
         const battleBgm = this.sound.get('bgm_battle');
-        if (battleBgm) { battleBgm.volume = 0.13; if (!battleBgm.isPlaying) battleBgm.play(); }
+        if (battleBgm) { battleBgm.volume = 0.08; if (!battleBgm.isPlaying) battleBgm.play(); }
 
         // 使用全域 singleton，跨關卡持續追蹤出題，不重複
         this.wordSystem = window.getWordSystem();

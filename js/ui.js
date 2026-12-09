@@ -181,7 +181,7 @@ const SFX = (() => {
             const bgm = _scene?.sound?.get('bgm_battle');
             if (!bgm) return;
             _scene.tweens?.killTweensOf(bgm);
-            _scene.tweens?.add({ targets: bgm, volume: ducked ? 0.035 : 0.13, duration: ducked ? 180 : 420, ease: 'Sine.easeOut' });
+            _scene.tweens?.add({ targets: bgm, volume: ducked ? 0.02 : 0.08, duration: ducked ? 180 : 420, ease: 'Sine.easeOut' });
         },
         gemSelect() {
             playTone(880, 'sine', 0.08, 0.15);

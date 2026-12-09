@@ -26,7 +26,7 @@ class MenuScene extends Phaser.Scene {
         const battleBgm = this.sound.get('bgm_battle');
         if (battleBgm && battleBgm.isPlaying) battleBgm.stop();
         const menuBgm = this.sound.get('bgm_menu');
-        if (menuBgm) { menuBgm.volume = 0.11; if (!menuBgm.isPlaying) menuBgm.play(); }
+        if (menuBgm) { menuBgm.volume = 0.07; if (!menuBgm.isPlaying) menuBgm.play(); }
 
         this.createBackground();
         this.createTitle();

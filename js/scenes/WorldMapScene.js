@@ -58,7 +58,7 @@ class WorldMapScene extends Phaser.Scene {
         const battleBgm = this.sound.get('bgm_battle');
         if (battleBgm && battleBgm.isPlaying) battleBgm.stop();
         const menuBgm = this.sound.get('bgm_menu');
-        if (menuBgm) { menuBgm.volume = 0.11; if (!menuBgm.isPlaying) menuBgm.play(); }
+        if (menuBgm) { menuBgm.volume = 0.07; if (!menuBgm.isPlaying) menuBgm.play(); }
 
         this.worldMap = new WorldMap(this);
         // 確保 stage_1 永遠解鎖（防止存檔格式問題）
